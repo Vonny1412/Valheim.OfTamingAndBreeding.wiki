@@ -1,5 +1,3 @@
-# Configuration
-
 This page documents the **server-relevant settings** in
 `Vonny1412.OfTamingAndBreeding.cfg`.
 
