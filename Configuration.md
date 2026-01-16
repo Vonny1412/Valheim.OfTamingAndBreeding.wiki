@@ -63,6 +63,8 @@ BepInEx/cache/Vonny1412.OfTamingAndBreeding/OTABTestServer.cache
 **Recommendation:**
 Use a unique name per server (e.g. server name or identifier).
 
+---
+
 ### CacheFileName Placeholders
 
 `CacheFileName` supports **dynamic placeholders** that are resolved on the server when a client connects.
