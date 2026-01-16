@@ -41,7 +41,7 @@ Disabling the cache increases network traffic.
 ## CacheFileName
 
 ```
-CacheFileName = MyServer
+CacheFileName = local-{world}-{seed}
 ```
 
 Defines the **name of the cache file on the client**.
@@ -62,6 +62,45 @@ BepInEx/cache/Vonny1412.OfTamingAndBreeding/OTABTestServer.cache
 
 **Recommendation:**
 Use a unique name per server (e.g. server name or identifier).
+
+### CacheFileName Placeholders
+
+`CacheFileName` supports **dynamic placeholders** that are resolved on the server when a client connects.
+
+Available placeholders:
+
+* `{world}`
+  Replaced with the current Valheim world name
+* `{seed}`
+  Replaced with the world seed name
+
+The resolved value is then used as the **cache file name on the client**.
+
+---
+
+#### Examples
+
+```
+CacheFileName = local-{world}-{seed}
+```
+
+Resulting cache file (example):
+
+```
+BepInEx/cache/Vonny1412.OfTamingAndBreeding/local-NewWorld-E95BmcBNP5.cache
+```
+
+---
+
+```
+CacheFileName = Private_{world}
+```
+
+Resulting cache file (example):
+
+```
+BepInEx/cache/Vonny1412.OfTamingAndBreeding/Private_E95BmcBNP5.cache
+```
 
 ---
 
