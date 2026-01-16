@@ -6,7 +6,7 @@ Clients automatically receive all required values from the server and should **n
 
 ---
 
-## Cache Settings
+# Cache Settings
 
 ```
 [Cache]
@@ -20,7 +20,7 @@ The cache system is used to synchronize **world data** (creatures, eggs, offspri
 
 ---
 
-### UseCache
+## UseCache
 
 ```
 UseCache = true
@@ -38,7 +38,7 @@ Disabling the cache increases network traffic.
 
 ---
 
-### CacheFileName
+## CacheFileName
 
 ```
 CacheFileName = MyServer
@@ -61,7 +61,7 @@ Use a unique name per server (e.g. server name or identifier).
 
 ---
 
-### CacheFileCryptKey
+## CacheFileCryptKey
 
 ```
 CacheFileCryptKey = MySecretKey
@@ -84,7 +84,7 @@ It is **not** intended as strong security.
 
 ---
 
-### CacheFileHash
+## CacheFileHash
 
 ```
 CacheFileHash =
@@ -98,7 +98,7 @@ This value is **automatically generated**.
 
 ---
 
-## Policy Settings
+# Policy Settings
 
 ```
 [Policy]
@@ -114,7 +114,7 @@ Only the server administrator can change them.
 
 ---
 
-### RequireFoodDroppedByPlayer
+## RequireFoodDroppedByPlayer
 
 ```
 RequireFoodDroppedByPlayer = true
@@ -143,7 +143,7 @@ This prevents unintended taming chains and allows controlled ecosystems.
 
 ---
 
-### ShowEggGrowProgress
+## ShowEggGrowProgress
 
 ```
 ShowEggGrowProgress = true
@@ -153,7 +153,7 @@ Displays egg growth progress as a percentage in the hover text.
 
 ---
 
-### ShowTamingProgress
+## ShowTamingProgress
 
 ```
 ShowTamingProgress = true
@@ -163,7 +163,7 @@ Displays taming progress of wild creatures as a percentage in the hover text.
 
 ---
 
-### ShowOffspringGrowProgress
+## ShowOffspringGrowProgress
 
 ```
 ShowOffspringGrowProgress = true
@@ -173,7 +173,7 @@ Displays growth progress of offspring creatures as a percentage in the hover tex
 
 ---
 
-### HoverProgressPrecision
+## HoverProgressPrecision
 
 ```
 HoverProgressPrecision = 1
@@ -193,7 +193,7 @@ Acceptable values:
 
 ---
 
-## Notes
+# Notes
 
 * Clients automatically receive all policy and data values
 * Editing the config on clients has no effect
