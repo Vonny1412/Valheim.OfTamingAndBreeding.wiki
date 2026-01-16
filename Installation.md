@@ -35,9 +35,9 @@ That is all that is required for the mod itself.
 
 ---
 
-## Translations (Required on both)
+## Translations (Required on Client)
 
-Both **server and clients** must have the following folder:
+The **clients** must have the following folder:
 
 ```
 Vonny1412.OfTamingAndBreeding/
