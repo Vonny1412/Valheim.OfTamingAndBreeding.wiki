@@ -1,0 +1,2 @@
+Of Taming and Breeding is a data-driven Valheim mod that reworks taming, feeding, and breeding mechanics.
+The mod focuses on server-authoritative behavior, configurable creatures, and reproducible breeding rules.
