@@ -2,7 +2,7 @@
 
 - [[Home]]
 - [[Installation]]
-- [[Server Configuration]]
+- [[Configuration]]
 
 ---
 
