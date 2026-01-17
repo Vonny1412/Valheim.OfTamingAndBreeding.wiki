@@ -10,8 +10,8 @@ Clients automatically receive all required values from the server and should **n
 
 ```
 [Cache]
-(admin only) WriteCacheFile = false
-(admin only) WriteCacheDebugFiles = false
+(admin only) WriteClientCacheFile = false
+(admin only) WriteServerCacheDebugFiles = false
 (admin only) CacheFileName = MyServer
 (hidden) CacheFileCryptKey = MySecretKey
 ```
@@ -20,10 +20,10 @@ The cache system is used to synchronize **world data** (creatures, eggs, offspri
 
 ---
 
-## WriteCacheFile
+## WriteClientCacheFile
 
 ```
-WriteCacheFile = false
+WriteClientCacheFile = false
 ```
 
 Controls whether clients store a local cache file.
@@ -40,10 +40,10 @@ Cache files will always be writtin on server side.
 
 ---
 
-## WriteCacheDebugFiles
+## WriteServerCacheDebugFiles
 
 ```
-WriteCacheDebugFiles = false
+WriteServerCacheDebugFiles = false
 ```
 
 Write debug files when creating cache file on server side.  
