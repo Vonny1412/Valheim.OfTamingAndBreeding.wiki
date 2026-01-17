@@ -82,7 +82,7 @@ Use a unique name per server (e.g. server name or identifier).
 
 ### CacheFileName Placeholders
 
-`CacheFileName` supports **dynamic placeholders** that are resolved on the server when a client connects.
+`CacheFileName` supports **dynamic placeholders** that are resolved on the server.
 
 Available placeholders:
 
