@@ -10,21 +10,21 @@ Clients automatically receive all required values from the server and should **n
 
 ```
 [Cache]
-WriteCacheFile = true
+WriteCacheFile = false
+WriteCacheDebugFiles = false
 CacheFileName = MyServer
 CacheFileCryptKey = MySecretKey
 CacheFileHash =
 ```
 
 The cache system is used to synchronize **world data** (creatures, eggs, offsprings) from the server to clients.
-This should be set to true on Server.
 
 ---
 
 ## WriteCacheFile
 
 ```
-WriteCacheFile = true
+WriteCacheFile = false
 ```
 
 Controls whether clients store a local cache file.
@@ -35,7 +35,19 @@ Controls whether clients store a local cache file.
   Clients always request the data from the server.
   No cache file is written; all data stays in memory.
 
+This should be set to true on Server.
 Disabling the cache increases network traffic.
+
+---
+
+## WriteCacheDebugFiles
+
+```
+WriteCacheDebugFiles = false
+```
+
+Write debug files when creating cache file on server side.
+This should also be set to true on Server.
 
 ---
 
