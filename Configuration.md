@@ -46,8 +46,9 @@ Disabling the cache increases network traffic.
 WriteCacheDebugFiles = false
 ```
 
-Write debug files when creating cache file on server side.
-This should also be set to true on Server.
+Write debug files when creating cache file on server side.  
+This should also be set to true on Server.  
+Saving these debug files is a good way to cleanup the yaml data.
 
 ---
 
