@@ -14,7 +14,6 @@ Clients automatically receive all required values from the server and should **n
 (admin only) WriteCacheDebugFiles = false
 (admin only) CacheFileName = MyServer
 (hidden) CacheFileCryptKey = MySecretKey
-(admin only) CacheFileHash =
 ```
 
 The cache system is used to synchronize **world data** (creatures, eggs, offsprings) from the server to clients.
@@ -141,20 +140,6 @@ This feature exists only to:
 * make spoiling creature behavior harder
 
 It is **not** intended as strong security.
-
----
-
-## CacheFileHash
-
-```
-CacheFileHash =
-```
-
-This value is **automatically generated**.
-
-* Displays the current cache hash
-* Used for debugging and validation
-* Should **not** be manually edited
 
 ---
 
