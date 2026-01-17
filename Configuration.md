@@ -35,8 +35,9 @@ Controls whether clients store a local cache file.
   Clients always request the data from the server.
   No cache file is written; all data stays in memory.
 
-This should be set to true on Server.
-Disabling the cache increases network traffic.
+This should be set to true on Server.  
+Disabling the cache increases network traffic.  
+Cache files will always be writtin on server side.
 
 ---
 
