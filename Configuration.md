@@ -10,11 +10,11 @@ Clients automatically receive all required values from the server and should **n
 
 ```
 [Cache]
-WriteCacheFile = false
-WriteCacheDebugFiles = false
-CacheFileName = MyServer
-CacheFileCryptKey = MySecretKey
-CacheFileHash =
+(admin only) WriteCacheFile = false
+(admin only) WriteCacheDebugFiles = false
+(admin only) CacheFileName = MyServer
+(hidden) CacheFileCryptKey = MySecretKey
+(admin only) CacheFileHash =
 ```
 
 The cache system is used to synchronize **world data** (creatures, eggs, offsprings) from the server to clients.
@@ -160,11 +160,11 @@ This value is **automatically generated**.
 
 ```
 [Policy]
-RequireFoodDroppedByPlayer = true
-ShowEggGrowProgress = true
-ShowTamingProgress = true
-ShowOffspringGrowProgress = true
-HoverProgressPrecision = 1
+(admin only) RequireFoodDroppedByPlayer = true
+(admin only) ShowEggGrowProgress = true
+(admin only) ShowTamingProgress = true
+(admin only) ShowOffspringGrowProgress = true
+(admin only) HoverProgressPrecision = 1
 ```
 
 Policy settings define **server-side gameplay rules**.
