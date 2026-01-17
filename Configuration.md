@@ -10,20 +10,21 @@ Clients automatically receive all required values from the server and should **n
 
 ```
 [Cache]
-UseCache = true
+WriteCacheFile = true
 CacheFileName = MyServer
 CacheFileCryptKey = MySecretKey
 CacheFileHash =
 ```
 
 The cache system is used to synchronize **world data** (creatures, eggs, offsprings) from the server to clients.
+This should be set to true on Server.
 
 ---
 
-## UseCache
+## WriteCacheFile
 
 ```
-UseCache = true
+WriteCacheFile = true
 ```
 
 Controls whether clients store a local cache file.
