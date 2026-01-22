@@ -11,6 +11,6 @@
 
 - [[Creatures (YAML)]]
 - [[Eggs (YAML)]]
-- [[Offsprings]]
-- [[Recipes]]
-- [[Translations]]
+- [[Offsprings (YAML)]]
+- [[Recipes (YAML)]]
+- [[Translations (YAML)]]
