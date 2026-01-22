@@ -308,7 +308,7 @@ If **no special partner restriction exists**:
 
 So for the common case:
 
-> *Boar + Boar → Boar*
+> *Boar + Boar → Boar_piggy*
 
 this is **fully sufficient**:
 
