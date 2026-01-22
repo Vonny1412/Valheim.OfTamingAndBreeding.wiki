@@ -136,7 +136,7 @@ If no matching world folder is found, the mod will also log a warning:
 [Warning: Of Taming and Breeding] No data directory found for world '<worldname>' (or default).  
 
 The world name usually matches the `.db` file name found in:  
-*AppData\LocalLow\IronGate\Valheim\worlds_local\*
+`AppData\LocalLow\IronGate\Valheim\worlds_local\`
 
 ---
 
@@ -149,8 +149,15 @@ Data/
 └── __default/
 ```
 
-If **no folder matching the current world name exists**,
-`__default` is used automatically.
+If **no folder matching the current world name exists**, `__default` is used automatically.
+
+The `__default` folder is only loaded if **no folder matching the current world name exists**.  
+
+The mod will **never load multiple world folders at the same time**.  
+Either the world-specific folder *or* `__default` is used.  
+
+This makes `__default` useful as a fallback, or for setups where the same data should be used for all worlds.  
+For singleplayer or servers that always run a single world, using only `__default` is perfectly valid.  
 
 ---
 
@@ -175,6 +182,15 @@ Data/
 ```
 
 All `.yml` files inside these folders are loaded.
+
+---
+
+## Reloading Data Changes
+
+For performance reasons, the mod does **not** use a file watcher.
+
+Changes to YAML files are **only applied after a server restart or world reload**.
+Live reloading of data files is intentionally not supported.
 
 ---
 
