@@ -1,0 +1,451 @@
+
+This page documents the **`Creatures` YAML format** used by **Of Taming and Breeding (OTAB)**.
+
+Creature files allow you to **patch, extend, or remove behavior** of existing Valheim creature prefabs, including:
+
+* AI behavior
+* Taming
+* Procreation / breeding
+* OTAB-specific mechanics (partners, offspring chains, level inheritance, etc.)
+
+Each creature is defined by **one YAML file per prefab**.
+
+---
+
+## File Location
+
+Creature files must be placed inside a `Creatures` directory:
+
+```
+Data/<WorldName>/[...]/Creatures/
+```
+
+Example:
+
+```
+Data/MyWorld/MeadowsPack/Creatures/Boar.yml
+```
+
+The filename (without `.yml`) **must match the prefab name**.
+
+---
+
+## Basic Structure
+
+```yaml
+Components:
+  Character: Patch
+  MonsterAI: Patch
+  Tameable: Inherit
+  Procreation: Inherit
+
+Character:
+  ...
+
+MonsterAI:
+  ...
+
+Tameable:
+  ...
+
+Procreation:
+  ...
+```
+
+All sections are **optional**, but their behavior depends on the `Components` configuration.
+
+---
+
+## Components Section
+
+The `Components` section controls **how OTAB handles individual Unity components** on the creature prefab.
+
+```yaml
+Components:
+  Character: Patch
+  MonsterAI: Patch
+  Tameable: Inherit
+  Procreation: Inherit
+```
+
+### Available Values
+
+| Value     | Meaning                                              |
+| --------- | ---------------------------------------------------- |
+| `Patch`   | OTAB actively applies the YAML section to the prefab |
+| `Inherit` | Keep the prefab’s original component and values or ignore if it's not present |
+| `Remove`  | Remove the component from the prefab (if possible)   |
+
+### Defaults
+
+If `Components` is omitted:
+
+* `Character` → `Patch`
+* `MonsterAI` → `Patch`
+* `Tameable` → `Inherit`
+* `Procreation` → `Inherit`
+
+### Important Rules
+
+* `Character` and `MonsterAI` **cannot be removed**
+* `Tameable` and `Procreation` **can be removed**
+* If a component is set to `Patch`, **its corresponding section must exist**
+* If a section exists but the component is set to `Inherit`, the section is ignored
+
+---
+
+## Character Section
+
+Controls high-level creature behavior and OTAB-specific combat logic.
+
+```yaml
+Character:
+  Group: Boar
+  StickToFaction: true
+  CanAttackTames: false
+  CanBeAttackedByTames: false
+```
+
+### Fields
+
+| Field                  | Description                                                     |
+| ---------------------- | --------------------------------------------------------------- |
+| `Group`                | Sets the Valheim character group                                |
+| `StickToFaction`       | Forces the creature to stay loyal to its faction (OTAB feature) |
+| `CanAttackTames`       | Allows this creature to attack tamed creatures                  |
+| `CanBeAttackedByTames` | Allows tamed creatures to attack this creature                  |
+
+---
+
+## MonsterAI Section
+
+Controls feeding behavior and search parameters.
+
+```yaml
+MonsterAI:
+  ConsumeRange: 2
+  ConsumeSearchRange: 10
+  ConsumeSearchInterval: 4
+  ConsumeItems:
+    - Prefab: Raspberry
+      FedDurationMultiply: 1.2
+```
+
+### ConsumeItems
+
+Each entry defines **valid food** for the creature.
+
+| Field                 | Description                                       |
+| --------------------- | ------------------------------------------------- |
+| `Prefab`              | Item prefab name                                  |
+| `FedDurationMultiply` | Multiplier applied to fed duration (OTAB feature) |
+
+Notes:
+
+* `ConsumeItems: null` → keep original food list
+* `ConsumeItems: []` → creature eats nothing
+
+---
+
+### AnimalAI Compatibility (Pseudo-MonsterAI)
+
+Some creatures in Valheim do **not** use `MonsterAI`, but instead rely on `AnimalAI`.
+
+To ensure consistent behavior, **OTAB automatically creates a pseudo-MonsterAI** for such creatures **when the `MonsterAI` component is patched**.
+
+#### How it works
+
+* If a creature has **`AnimalAI` but no `MonsterAI`**
+* and `Components.MonsterAI` is set to `Patch`
+* OTAB injects an **internal MonsterAI-compatible wrapper**
+
+This pseudo-MonsterAI:
+
+* Reproduces Valheim’s **original consume behavior**
+* Fully supports:
+
+  * `ConsumeItems`
+  * `ConsumeRange`
+  * `ConsumeSearchRange`
+  * `ConsumeSearchInterval`
+* Behaves identically to native `MonsterAI` for feeding logic
+
+#### What this means for YAML authors
+
+* You can safely use the `MonsterAI` section **for animals and monsters alike**
+* No special handling is required in YAML
+* OTAB automatically selects the correct implementation at runtime
+
+In short:
+
+> **MonsterAI YAML works universally — regardless of whether the prefab uses MonsterAI or AnimalAI internally.**
+
+---
+
+## Tameable Section
+
+Controls taming behavior.
+
+```yaml
+Components:
+  Tameable: Patch
+
+Tameable:
+  TamingTime: 1800
+  FedDuration: 600
+  Commandable: true
+```
+
+### Fields
+
+| Field         | Description                                 |
+| ------------- | ------------------------------------------- |
+| `TamingTime`  | Time in seconds required to tame            |
+| `FedDuration` | Base fed duration (food may modify this)    |
+| `Commandable` | Allows player commands (follow, stay, etc.) |
+
+### Important
+
+* `Tameable: Patch` **requires** a `Tameable` section
+* OTAB does **not** rely on Valheim’s minimal defaults
+* Tameable without data is considered invalid
+
+---
+
+## Procreation Section
+
+Controls breeding, partners, offspring selection, and advanced OTAB features.
+
+```yaml
+Components:
+  Procreation: Patch
+
+Procreation:
+  Partner:
+    - Prefab: Boar
+      Weight: 1
+
+  Offspring:
+    - Prefab: Boar_piggy
+      Weight: 1
+      LevelUpChance: 0.25
+      MaxLevel: 3
+
+  PregnancyChance: 0.02
+  PregnancyDuration: 1800
+  RequiredLovePoints: 3
+  MaxCreatures: 5
+```
+
+## Partner Selection
+
+Defines **which prefabs can act as partners** during procreation.
+
+```yaml
+Procreation:
+  Partner:
+    - Prefab: Boar
+      Weight: 1
+```
+
+* Partners are selected dynamically
+* Weights are multiplied by nearby creature count
+* Partner choice persists and is stored in ZDO
+
+---
+
+### Offspring Selection
+
+```yaml
+Offspring:
+  - Prefab: Wolf_cub
+    Weight: 1
+    NeedPartner: true
+    NeedPartnerPrefab: Wolf
+```
+
+| Field               | Description                               |
+| ------------------- | ----------------------------------------- |
+| `NeedPartner`       | Whether a partner is required             |
+| `NeedPartnerPrefab` | Restricts offspring to a specific partner |
+| `LevelUpChance`     | Chance offspring gains +1 level           |
+| `MaxLevel`          | Maximum offspring level                   |
+
+### Important Rules
+
+#### 1. Partner list is mandatory for partner-based procreation
+
+If a creature **requires a partner** (`NeedPartner: true`, default):
+
+* The `Partner` list **must not be empty**
+* Every valid partner prefab **must be listed explicitly**
+
+Example (Boar breeds with Boar):
+
+```yaml
+Partner:
+  - Prefab: Boar
+```
+
+Even if a creature only breeds with **its own kind**, it **still must appear in the Partner list**.
+
+---
+
+#### 2. `NeedPartnerPrefab` is optional in common cases
+
+Inside the `Offspring` entries:
+
+```yaml
+Offspring:
+  - Prefab: Boar_piggy
+    NeedPartner: true
+```
+
+If **no special partner restriction exists**:
+
+* `NeedPartnerPrefab` does **not** need to be set
+* Any prefab listed in `Partner` is considered valid
+
+So for the common case:
+
+> *Boar + Boar → Boar*
+
+this is **fully sufficient**:
+
+```yaml
+Partner:
+  - Prefab: Boar
+
+Offspring:
+  - Prefab: Boar_piggy
+```
+
+---
+
+#### 3. When `NeedPartnerPrefab` is required
+
+`NeedPartnerPrefab` is only needed if:
+
+* The offspring requires **a specific partner prefab**
+* Even though multiple partners may exist
+
+Example:
+
+```yaml
+Offspring:
+  - Prefab: Wolf_cub
+    NeedPartner: true
+    NeedPartnerPrefab: Wolf
+```
+
+This means:
+
+> Only a **Wolf** can produce this offspring,
+> even if other partners are listed.
+
+---
+
+#### 4. Empty Partner list = no-partner procreation only
+
+An **empty or missing `Partner` list** only makes sense if:
+
+```yaml
+Offspring:
+  - Prefab: Slime
+    NeedPartner: false
+```
+
+In this case:
+
+* The creature can procreate **without any partner**
+* Self-targeting is used internally
+* No partner search is performed
+
+⚠️ **Important:**
+If `NeedPartner` is `true` and `Partner` is empty,
+**no procreation will ever occur**.
+
+---
+
+### Summary
+
+| Scenario               | Partner list | NeedPartner | NeedPartnerPrefab |
+| ---------------------- | ------------ | ----------- | ----------------- |
+| Same-species breeding  | required     | true        | not needed        |
+| Multiple partner types | required     | true        | optional          |
+| Specific partner only  | required     | true        | required          |
+| Self / solo breeding   | empty        | false       | ignored           |
+
+---
+
+## OTAB-Specific Procreation Features
+
+### Multiple Offspring (Siblings)
+
+```yaml
+ExtraOffspringChance: 0.3
+MaxOffspringsPerPregnancy: 3
+```
+
+Allows chained births from a single pregnancy.
+
+---
+
+### Partner Persistence
+
+```yaml
+PartnerRecheckSeconds: 60
+```
+
+Controls how long a creature waits before abandoning a missing partner.
+
+Set to `0` to disable partner loss.
+
+---
+
+### Swimming Rules
+
+```yaml
+ProcreateWhileSwimming: false
+```
+
+Prevents breeding while swimming.
+
+---
+
+### Population Control
+
+```yaml
+MaxCreatures: 6
+MaxCreaturesCountPrefabs:
+  - Boar
+  - Wolf
+```
+
+Counts **multiple prefabs together** instead of just partner + offspring.
+
+---
+
+## Notes & Behavior Guarantees
+
+* OTAB **fully replaces** Valheim’s procreation logic when `Procreation` is present
+* All partner and offspring decisions are **persistent and network-safe**
+* No file watcher is used — changes require a **restart**
+* Server is always authoritative
+
+---
+
+## Minimal Example
+
+```yaml
+Components:
+  Tameable: Patch
+  Procreation: Patch
+
+Tameable:
+  TamingTime: 1200
+
+Procreation:
+  Offspring:
+    - Prefab: Boar_piggy
+```
