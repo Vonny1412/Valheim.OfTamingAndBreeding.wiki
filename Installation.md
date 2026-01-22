@@ -32,12 +32,8 @@ The main difference between server and client is **where data is stored, loaded,
 
 Both **server and client** install the mod in the same way:
 
-1. Copy the folder
-   `Vonny1412.OfTamingAndBreeding`
-   into the BepInEx `plugins` directory.
-
-Example:
-
+Copy the folder `Vonny1412.OfTamingAndBreeding` into the BepInEx `plugins` directory.  
+Example:  
 ```
 BepInEx/
 └── plugins/
@@ -57,9 +53,9 @@ Vonny1412.OfTamingAndBreeding/
 └── Translations/
 ```
 
-This folder contains the mod’s **base/public translations** (UI strings like hover text and messages).
+This folder contains the mod’s **base/public translations** (UI strings like hover text and messages).  
 
-These plugin translations are **not synchronized over the network** and must exist locally on each client.
+These plugin translations are **not synchronized over the network** and must exist locally on each client.  
 
 **Note:** World-specific translations inside the server `Data/.../Translations` folder **are synchronized** (as part of the server data) and do **not** need to exist on clients.
 
@@ -73,14 +69,14 @@ Only the **server** needs the `Data` folder:
 Vonny1412.OfTamingAndBreeding/
 └── Data/
 ```
-This folder contains all **creature, egg, offspring, recipe, and data-specific translations** for the world.
+This folder contains all **creature, egg, offspring, recipe, and data-specific translations** for the world.  
 
-Clients **do not** need this folder.
-All data is synchronized from the server and cached automatically — **including translations inside the Data folder**.
+Clients **do not** need this folder.  
+All data is synchronized from the server and cached automatically — **including translations inside the Data folder**.  
 
-The `Data` folder must be located **next to the mod DLL**, inside the mod folder itself.
-In other words, `Data` and `Translations` must both be placed directly inside:
-Vonny1412.OfTamingAndBreeding/
+The `Data` folder must be located **next to the mod DLL**, inside the mod folder itself.  
+In other words, `Data` and `Translations` must both be placed directly inside:  
+`Vonny1412.OfTamingAndBreeding/`
 
 ---
 
@@ -129,11 +125,11 @@ World folders are **not created automatically** by the mod and must be created m
 If you are unsure about the exact world name, check the BepInEx console or the log file.  
 Valheim prints the world name when loading a world, for example:  
 
-[Info   : Unity Log] Load world: <worldname> (<worldseed>)  
+`[Info   : Unity Log] Load world: <worldname> (<worldseed>)`
 
 If no matching world folder is found, the mod will also log a warning:  
 
-[Warning: Of Taming and Breeding] No data directory found for world '<worldname>' (or default).  
+`[Warning: Of Taming and Breeding] No data directory found for world '<worldname>' (or default).`
 
 The world name usually matches the `.db` file name found in:  
 `AppData\LocalLow\IronGate\Valheim\worlds_local\`
