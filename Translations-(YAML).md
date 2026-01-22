@@ -103,9 +103,9 @@ Keys are case-sensitive.
 
 OTAB supports **multiple translation files per language**.
 
-* Files are merged by language
-* No overwrite protection — **last loaded value wins**
-* Subfolder paths are used internally to generate unique identifiers
+* Files are loaded separately (multiple files per language are supported)
+* OTAB uses the file path to create a unique internal identifier (namespacing)
+* This prevents file collisions when organizing translations in subfolders
 
 This allows clean organization:
 
@@ -119,6 +119,9 @@ Data/MyWorld/
     ├─ en.yml
     └─ de.yml
 ```
+
+> Note: If two files define the same translation key for the same language,
+> the final behavior depends on Jotunn/CustomLocalization handling of duplicates.
 
 ---
 
