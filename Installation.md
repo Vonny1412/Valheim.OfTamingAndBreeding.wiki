@@ -235,13 +235,3 @@ This is an easy way to temporarily disable specific data without deleting carefu
 * The server is always authoritative
 
 This guarantees consistent and deterministic behavior in multiplayer environments.
-
----
-
-Wenn du willst, können wir als Nächstes:
-
-* eine **separate Wiki-Seite nur für Cache & Synchronization** machen
-* oder eine **“Data Folder Cheat Sheet”** mit Diagramm/ASCII-Baum
-* oder die Seite direkt noch mit **Config-Verweisen** ergänzen („this setting affects …“)
-
-Sag einfach, wie tief wir gehen sollen 😊
