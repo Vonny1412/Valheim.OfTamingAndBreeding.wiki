@@ -9,7 +9,7 @@
 
 ## YAML Data
 
-- [[Creatures]]
+- [[Creatures (YAML)]]
 - [[Eggs]]
 - [[Offsprings]]
 - [[Recipes]]
