@@ -1,21 +1,36 @@
+# Installation & Data Handling
+
 This page explains how to install **Of Taming and Breeding** on a **server** and on **clients**.
 
 The installation itself is intentionally simple.
-The main difference between server and client is **where data is stored and loaded**.
+The main difference between server and client is **where data is stored, loaded, and synchronized**.
 
 ---
 
-# Requirements
+## Requirements
 
-* BepInEx (Valheim)
-* All required dependencies listed on the mod page
-* Same mod version on server and clients
+* **BepInEx (Valheim)**
+  [https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/](https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/)
+
+* **Jötunn**
+  [https://www.nexusmods.com/valheim/mods/1138](https://www.nexusmods.com/valheim/mods/1138)
+  [https://thunderstore.io/c/valheim/p/ValheimModding/Jotunn/](https://thunderstore.io/c/valheim/p/ValheimModding/Jotunn/)
+
+* **YamlDotNet**
+  [https://thunderstore.io/c/valheim/p/ValheimModding/YamlDotNet/](https://thunderstore.io/c/valheim/p/ValheimModding/YamlDotNet/)
+  [https://www.nexusmods.com/valheim/mods/1491](https://www.nexusmods.com/valheim/mods/1491)
+
+* *(optional, for recipes)* **WackysDatabase**
+  [https://www.nexusmods.com/valheim/mods/1825](https://www.nexusmods.com/valheim/mods/1825)
+  [https://thunderstore.io/c/valheim/p/WackyMole/WackysDatabase/](https://thunderstore.io/c/valheim/p/WackyMole/WackysDatabase/)
+
+* Same **OTAB mod version** on server and all clients
 
 ---
 
-# Basic Installation (Server & Client)
+## Basic Installation (Server & Client)
 
-Both **server and client** install the mod the same way:
+Both **server and client** install the mod in the same way:
 
 1. Copy the folder
    `Vonny1412.OfTamingAndBreeding`
@@ -33,21 +48,24 @@ That is all that is required for the mod itself.
 
 ---
 
-# Translations (Required on Client)
+## Translations (Required on Client)
 
-The **clients** must have the following folder:
+**Clients** must have the following folder:
 
 ```
 Vonny1412.OfTamingAndBreeding/
 └── Translations/
 ```
 
-This folder contains all language files used for hover text and messages.
-Clients do **not** receive translations over the network.
+This folder contains the mod’s **base/public translations** (UI strings like hover text and messages).
+
+These plugin translations are **not synchronized over the network** and must exist locally on each client.
+
+**Note:** World-specific translations inside the server `Data/.../Translations` folder **are synchronized** (as part of the server data) and do **not** need to exist on clients.
 
 ---
 
-# Server Data Folder (Server only)
+## Server Data Folder (Server Only)
 
 Only the **server** needs the `Data` folder:
 
@@ -56,20 +74,47 @@ Vonny1412.OfTamingAndBreeding/
 └── Data/
 ```
 
-This folder contains all **creature, egg, and offspring definitions** for the world.
+This folder contains all **creature, egg, offspring, recipe, and data-specific translations** for the world.
 
-Clients do **not** need this folder.
-All data is synchronized from the server and cached automatically.
+Clients **do not** need this folder.
+All data is synchronized from the server and cached automatically — **including translations inside the Data folder**.
 
 ---
 
-# World-Specific Data Structure
+## Local Singleplayer Worlds
+
+In **local singleplayer worlds**, the game effectively acts as **server and client at the same time**.
+
+Because of this, a local singleplayer installation requires **both**:
+
+* the **server-side data**
+* and the **client-side translations**
+
+### Required Setup for Local Singleplayer
+
+A local singleplayer setup must include:
+
+```
+Vonny1412.OfTamingAndBreeding/
+├── Data/
+└── Translations/
+```
+
+* The `Data` folder is required because the local game instance acts as the **server** and loads all YAML definitions.
+* The `Translations` folder is required because the local game instance also acts as the **client** and needs the base/public UI translations.
+
+In other words:
+**Local singleplayer worlds need everything that a dedicated server and a client would need combined.**
+
+---
+
+## World-Specific Data Structure
 
 Inside the `Data` folder, data is organized **per world**.
 
-## World Folder
+### World Folder
 
-Create a folder with the **world name**:
+Create a folder matching the **world name**:
 
 ```
 Data/
@@ -82,9 +127,11 @@ The world name usually matches the `.db` file name found in:
 AppData\LocalLow\IronGate\Valheim\worlds_local\
 ```
 
-## Default World Fallback
+---
 
-Alternatively, you can use:
+### Default World Fallback
+
+Alternatively, you can use a fallback folder:
 
 ```
 Data/
@@ -96,13 +143,15 @@ If **no folder matching the current world name exists**,
 
 ---
 
-# Data Categories
+## Data Categories
 
 Inside each world folder, the following directories are used:
 
 * `Creatures`
 * `Eggs`
 * `Offsprings`
+* `Recipes` *(requires WackysDatabase)*
+* `Translations`
 
 Example:
 
@@ -118,9 +167,9 @@ All `.yml` files inside these folders are loaded.
 
 ---
 
-# Using Subfolders (Packs)
+## Using Subfolders (Packs)
 
-You can freely organize your data using **packs** or **themes**.
+You can freely organize your data using **packs**, **themes**, or **modular structures**.
 
 Example:
 
@@ -129,11 +178,12 @@ Data/MyWorld/MeadowsPack/Creatures/Boar.yml
 Data/MyWorld/GreydwarfPack/Creatures/Greydwarf.yml
 ```
 
-This **works**, because the `.yml` files are located **directly inside** a `Creatures`, `Eggs`, or `Offsprings` folder.
+This works because the `.yml` files are located **directly inside** a
+`Creatures`, `Eggs`, or `Offsprings` folder.
 
-## Important Rule
+### Important Rule
 
-Only `.yml` files **directly inside** one of the three category folders are loaded.
+Only `.yml` files **directly inside** one of the category folders are loaded.
 
 ❌ **Invalid**
 
@@ -151,11 +201,47 @@ The folder depth **above** `Creatures`, `Eggs`, or `Offsprings` does not matter.
 
 ---
 
-# Client Data Handling
+## Excluding Files and Folders
+
+Files and folders can be excluded by prefixing them with an underscore (`_`).
+
+### Exclude a Single File
+
+```
+Data/MyWorld/Creatures/_AwesomeDeer.yml
+```
+
+### Exclude an Entire Directory Tree
+
+```
+Data/MyWorld/MeadowsPack1/_Creatures/...
+```
+
+or even:
+
+```
+Data/MyWorld/_MeadowsPack1/...
+```
+
+This is an easy way to temporarily disable specific data without deleting carefully created files.
+
+---
+
+## Client Data Handling
 
 * Clients do **not** load YAML files
 * Clients receive all data from the server
 * Data is cached locally for performance
-* Server is always authoritative
+* The server is always authoritative
 
-This guarantees consistent behavior in multiplayer environments.
+This guarantees consistent and deterministic behavior in multiplayer environments.
+
+---
+
+Wenn du willst, können wir als Nächstes:
+
+* eine **separate Wiki-Seite nur für Cache & Synchronization** machen
+* oder eine **“Data Folder Cheat Sheet”** mit Diagramm/ASCII-Baum
+* oder die Seite direkt noch mit **Config-Verweisen** ergänzen („this setting affects …“)
+
+Sag einfach, wie tief wir gehen sollen 😊
