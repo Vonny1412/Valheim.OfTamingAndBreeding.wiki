@@ -1,0 +1,243 @@
+
+This page documents the **`Eggs` YAML format** used by **Of Taming and Breeding (OTAB)**.
+
+Egg files define item properties (name, stack size, tinting, etc.) and how an egg **hatches** into one or more possible prefabs.
+
+One YAML file corresponds to one egg prefab.
+
+---
+
+## File Location
+
+Egg files must be placed inside an `Eggs` directory:
+
+Data/<WorldName>/Eggs/
+
+Example:
+
+Data/MyWorld/Eggs/ChickenEgg.yml
+
+The filename (without `.yml`) must match the egg prefab name.
+
+---
+
+## Basic Structure
+
+```yml
+Clone:
+  From: ChickenEgg   # optional (only needed if the prefab does not exist)
+
+Components:
+  Item: Patch
+  EggGrow: Patch
+
+Item:
+  ...
+
+EggGrow:
+  ...
+
+---
+
+## Clone Section (Optional)
+
+If the egg prefab **does not exist**, OTAB can create it by cloning an existing item prefab.
+
+```yml
+Clone:
+  From: ChickenEgg
+```
+
+* If the prefab already exists, `Clone` is ignored.
+* If the prefab does not exist, `Clone.From` is required.
+
+---
+
+## Components Section
+
+The `Components` section controls whether OTAB patches the existing egg or keeps the original behavior.
+
+```yml
+Components:
+  Item: Patch
+  EggGrow: Patch
+```
+
+### Values
+
+| Value     | Meaning                                                                                      |
+| --------- | -------------------------------------------------------------------------------------------- |
+| `Patch`   | OTAB applies the YAML section and overwrites the corresponding values (only fields you set). |
+| `Inherit` | OTAB keeps the prefab’s original values and ignores the YAML section.                        |
+
+### Notes
+
+* `Item` and `EggGrow` components **cannot be removed**.
+* `Inherit` only makes sense for eggs that are already proper Valheim egg prefabs (e.g. `ChickenEgg`, `AsksvinEgg`).
+* For custom eggs created via `Clone` (or non-egg prefabs like `Wood`), you normally want `Patch`.
+
+---
+
+## Item Section
+
+Defines the egg as an item (name, stack size, tooltip, tinting, etc.).
+
+```yml
+Item:
+  Name: $item_chicken_egg
+  Description: $item_chicken_egg_description
+  ItemType: Consumable
+  Weight: 1
+  MaxStackSize: 20
+  Teleportable: true
+  Value: 0
+
+  ItemTintRgb: "#FFFFFF"
+  ParticlesTintRgb: "#FFFFFF"
+  LightsTintRgb: "#FFFFFF"
+  LightsScale: 1
+  DisableParticles: false
+
+  Scale: 1.0
+  ScaleByQuality: 0.0
+  ScaleWeightByQuality: 0.0
+```
+
+### Common Fields
+
+| Field          | Description                                                     |
+| -------------- | --------------------------------------------------------------- |
+| `Name`         | Item name (can be localization key)                             |
+| `Description`  | Item description (can be localization key)                      |
+| `ItemType`     | Valheim item type (string enum, e.g. `Misc`, `Consumable`, ...) |
+| `Weight`       | Item weight                                                     |
+| `Value`        | Trader value                                                    |
+| `Teleportable` | Whether the item can be teleported                              |
+| `MaxStackSize` | Maximum stack size                                              |
+| `MaxQuality`   | Maximum quality level                                           |
+
+### Tinting
+
+The following fields tint the prefab visuals:
+
+* `ItemTintRgb`
+* `ParticlesTintRgb`
+* `LightsTintRgb`
+
+`LightsScale` scales light range (use `0` to disable lights).
+`DisableParticles` disables particle renderers.
+
+> Note: Tinting also affects the item icon (a tinted icon is generated automatically).
+
+### Scaling
+
+* `Scale` is handled separately (via OTAB scaling logic / quality scaling patches).
+* `ScaleByQuality` and `ScaleWeightByQuality` affect Valheim’s built-in quality scaling behavior.
+
+---
+
+## EggGrow Section
+
+Controls how the egg hatches over time.
+
+```yml
+EggGrow:
+  GrowTime: 1800
+  UpdateInterval: 10
+
+  RequireNearbyFire: true
+  RequireUnderRoof: false
+  RequireCoverPercentige: 0.0
+
+  Grown:
+    - Prefab: Chicken
+      Weight: 1
+      Tamed: true
+      ShowHatchEffect: true
+```
+
+### Fields
+
+| Field                    | Description                      |
+| ------------------------ | -------------------------------- |
+| `GrowTime`               | Time in seconds until hatching   |
+| `UpdateInterval`         | Update interval in seconds       |
+| `RequireNearbyFire`      | Requires nearby fire to progress |
+| `RequireUnderRoof`       | Requires roof/cover              |
+| `RequireCoverPercentige` | Required cover percentage (0..1) |
+
+---
+
+## Grown List (Required)
+
+`Grown` defines what the egg can hatch into.
+OTAB selects one entry using **weighted random selection**.
+
+```yml
+Grown:
+  - Prefab: Chicken
+    Weight: 1
+    Tamed: true
+    ShowHatchEffect: true
+```
+
+### Fields
+
+| Field             | Description                                        |
+| ----------------- | -------------------------------------------------- |
+| `Prefab`          | Prefab that will be spawned (creature or item)     |
+| `Weight`          | Weight for random selection (higher = more likely) |
+| `Tamed`           | Whether spawned creatures should be tamed          |
+| `ShowHatchEffect` | Whether hatch effects should be shown              |
+
+---
+
+## Minimal Example (Patch an existing egg)
+
+```yml
+Components:
+  Item: Inherit
+  EggGrow: Patch
+
+EggGrow:
+  GrowTime: 1200
+  Grown:
+    - Prefab: Chicken
+      Weight: 1
+      Tamed: true
+      ShowHatchEffect: true
+```
+
+---
+
+## Minimal Example (Create a new egg via cloning)
+
+```yml
+Clone:
+  From: ChickenEgg
+
+Components:
+  Item: Patch
+  EggGrow: Patch
+
+Item:
+  Name: $my_custom_egg
+  MaxStackSize: 50
+  ItemTintRgb: "#FF66AA"
+
+EggGrow:
+  GrowTime: 2400
+  Grown:
+    - Prefab: Boar
+      Weight: 1
+      Tamed: true
+      ShowHatchEffect: true
+```
+
+---
+
+```
+
+---
+
+> **Use `Inherit` only for eggs that are already eggs in vanilla Valheim (e.g. ChickenEgg, AsksvinEgg). For cloned/custom eggs, use `Patch`.**
