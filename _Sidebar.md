@@ -3,6 +3,7 @@
 - [[Home]]
 - [[Installation]]
 - [[Configuration]]
+- [[Mod Compatibility]]
 
 ---
 
@@ -11,3 +12,5 @@
 - [[Creatures]]
 - [[Eggs]]
 - [[Offsprings]]
+- [[Recipes]]
+- [[Translations]]
