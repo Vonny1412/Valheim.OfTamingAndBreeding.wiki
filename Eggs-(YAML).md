@@ -11,11 +11,11 @@ One YAML file corresponds to one egg prefab.
 
 Egg files must be placed inside an `Eggs` directory:
 
-Data/<WorldName>/Eggs/
+`Data/<WorldName>/Eggs/`
 
 Example:
 
-Data/MyWorld/Eggs/ChickenEgg.yml
+`Data/MyWorld/Eggs/ChickenEgg.yml`
 
 The filename (without `.yml`) must match the egg prefab name.
 
