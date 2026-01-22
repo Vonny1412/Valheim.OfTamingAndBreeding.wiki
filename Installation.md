@@ -73,11 +73,14 @@ Only the **server** needs the `Data` folder:
 Vonny1412.OfTamingAndBreeding/
 └── Data/
 ```
-
 This folder contains all **creature, egg, offspring, recipe, and data-specific translations** for the world.
 
 Clients **do not** need this folder.
 All data is synchronized from the server and cached automatically — **including translations inside the Data folder**.
+
+The `Data` folder must be located **next to the mod DLL**, inside the mod folder itself.
+In other words, `Data` and `Translations` must both be placed directly inside:
+Vonny1412.OfTamingAndBreeding/
 
 ---
 
@@ -110,7 +113,7 @@ In other words:
 
 ## World-Specific Data Structure
 
-Inside the `Data` folder, data is organized **per world**.
+Inside the `Data` folder, data is organized **per world**.  
 
 ### World Folder
 
@@ -121,11 +124,19 @@ Data/
 └── MyWorld/
 ```
 
-The world name usually matches the `.db` file name found in:
+World folders are **not created automatically** by the mod and must be created manually.  
 
-```
-AppData\LocalLow\IronGate\Valheim\worlds_local\
-```
+If you are unsure about the exact world name, check the BepInEx console or the log file.  
+Valheim prints the world name when loading a world, for example:  
+
+[Info   : Unity Log] Load world: <worldname> (<worldseed>)  
+
+If no matching world folder is found, the mod will also log a warning:  
+
+[Warning: Of Taming and Breeding] No data directory found for world '<worldname>' (or default).  
+
+The world name usually matches the `.db` file name found in:  
+*AppData\LocalLow\IronGate\Valheim\worlds_local\*
 
 ---
 
