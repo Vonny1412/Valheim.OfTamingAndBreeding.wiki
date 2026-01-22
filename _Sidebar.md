@@ -9,10 +9,8 @@
 
 ## YAML Data
 
-- [[Overview]]
-- Data Files
-  - [[Creatures]]
-  - [[Eggs]]
-  - [[Offsprings]]
-  - [[Recipes]]
-  - [[Translations]]
+- [[Creatures]]
+- [[Eggs]]
+- [[Offsprings]]
+- [[Recipes]]
+- [[Translations]]
