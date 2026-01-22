@@ -78,6 +78,8 @@ Components:
 * `Inherit` only makes sense for eggs that are already proper Valheim egg prefabs (e.g. `ChickenEgg`, `AsksvinEgg`).
 * For custom eggs created via `Clone` (or non-egg prefabs like `Wood`), you normally want `Patch`.
 
+> **Use `Inherit` only for eggs that are already eggs in vanilla Valheim (e.g. ChickenEgg, AsksvinEgg). For cloned/custom eggs, use `Patch`.**
+
 ---
 
 ## Item Section
@@ -235,11 +237,3 @@ EggGrow:
       Tamed: true
       ShowHatchEffect: true
 ```
-
----
-
-```
-
----
-
-> **Use `Inherit` only for eggs that are already eggs in vanilla Valheim (e.g. ChickenEgg, AsksvinEgg). For cloned/custom eggs, use `Patch`.**
