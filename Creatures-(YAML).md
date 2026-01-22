@@ -111,7 +111,7 @@ Character:
 | Field                  | Description                                                     |
 | ---------------------- | --------------------------------------------------------------- |
 | `Group`                | Sets the Valheim character group                                |
-| `StickToFaction`       | Forces the creature to stay loyal to its faction (OTAB feature) |
+| `StickToFaction`       | Forces the creature to stay loyal to its faction                |
 | `CanAttackTames`       | Allows this creature to attack tamed creatures                  |
 | `CanBeAttackedByTames` | Allows tamed creatures to attack this creature                  |
 
