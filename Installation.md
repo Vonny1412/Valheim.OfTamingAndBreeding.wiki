@@ -9,22 +9,22 @@ The main difference between server and client is **where data is stored, loaded,
 
 ## Requirements
 
-* **BepInEx (Valheim)**
-  [https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/](https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/)
+* **BepInEx (Valheim)**  
+  [https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/](https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/)  
 
-* **Jötunn**
-  [https://www.nexusmods.com/valheim/mods/1138](https://www.nexusmods.com/valheim/mods/1138)
-  [https://thunderstore.io/c/valheim/p/ValheimModding/Jotunn/](https://thunderstore.io/c/valheim/p/ValheimModding/Jotunn/)
+* **Jötunn**  
+  [https://www.nexusmods.com/valheim/mods/1138](https://www.nexusmods.com/valheim/mods/1138)  
+  [https://thunderstore.io/c/valheim/p/ValheimModding/Jotunn/](https://thunderstore.io/c/valheim/p/ValheimModding/Jotunn/)  
 
-* **YamlDotNet**
-  [https://thunderstore.io/c/valheim/p/ValheimModding/YamlDotNet/](https://thunderstore.io/c/valheim/p/ValheimModding/YamlDotNet/)
-  [https://www.nexusmods.com/valheim/mods/1491](https://www.nexusmods.com/valheim/mods/1491)
+* **YamlDotNet**  
+  [https://thunderstore.io/c/valheim/p/ValheimModding/YamlDotNet/](https://thunderstore.io/c/valheim/p/ValheimModding/YamlDotNet/)  
+  [https://www.nexusmods.com/valheim/mods/1491](https://www.nexusmods.com/valheim/mods/1491)  
 
-* *(optional, for recipes)* **WackysDatabase**
-  [https://www.nexusmods.com/valheim/mods/1825](https://www.nexusmods.com/valheim/mods/1825)
-  [https://thunderstore.io/c/valheim/p/WackyMole/WackysDatabase/](https://thunderstore.io/c/valheim/p/WackyMole/WackysDatabase/)
+* *(optional, for recipes)* **WackysDatabase**  
+  [https://www.nexusmods.com/valheim/mods/1825](https://www.nexusmods.com/valheim/mods/1825)  
+  [https://thunderstore.io/c/valheim/p/WackyMole/WackysDatabase/](https://thunderstore.io/c/valheim/p/WackyMole/WackysDatabase/)  
 
-* Same **OTAB mod version** on server and all clients
+* Same **OTAB mod version** on server and all clients  
 
 ---
 
