@@ -160,6 +160,9 @@ EggGrow:
       ShowHatchEffect: true
 ```
 
+> Eggs only grow while the stack size is **exactly 1**.
+> Stacked eggs will not progress until separated.
+
 ### Fields
 
 | Field                    | Description                      |
@@ -184,6 +187,12 @@ Grown:
     Tamed: true
     ShowHatchEffect: true
 ```
+
+> The selected `Grown` entry is chosen **once per egg** and stored internally.
+> The result is persistent and will not be re-rolled every update tick.
+
+> The egg's item quality is transferred to the spawned prefab
+> (creature level or item quality).
 
 ### Fields
 
