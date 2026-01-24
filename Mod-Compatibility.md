@@ -9,8 +9,6 @@ Using incompatible mods may result in unexpected behavior and is **not considere
 
 The following mods are known to work together with OTAB.
 
----
-
 ### Seasons
 
 * NexusMods:
@@ -20,8 +18,6 @@ The following mods are known to work together with OTAB.
 
 OTAB adapts to modified durations where applicable.
 
----
-
 ### WackysDatabase
 
 * NexusMods:
@@ -30,8 +26,6 @@ OTAB adapts to modified durations where applicable.
   [https://thunderstore.io/c/valheim/p/WackyMole/WackysDatabase/](https://thunderstore.io/c/valheim/p/WackyMole/WackysDatabase/)
 
 Required for late-registering of OTAB recipes.
-
----
 
 ### Creature Level & Loot Control (CLLC)
 
@@ -52,8 +46,6 @@ Using them together may cause conflicts or duplicated behavior.
 
 * Thunderstore:
   [https://thunderstore.io/c/valheim/p/OldManKatan/Tames_Follow/](https://thunderstore.io/c/valheim/p/OldManKatan/Tames_Follow/)
-
----
 
 ### Beyond The Pen
 
@@ -76,15 +68,5 @@ The following mods fundamentally alter taming and breeding mechanics and are **n
 ---
 
 ## Untested Mods
-
-The following mods have **not been tested yet**.
-They may work fully, partially, or not at all.
-
-### CreatureLevelAndLootControl
-
-* Thunderstore:
-  [https://thunderstore.io/c/valheim/p/Smoothbrain/CreatureLevelAndLootControl/](https://thunderstore.io/c/valheim/p/Smoothbrain/CreatureLevelAndLootControl/)
-
----
 
 If you have tested OTAB with additional mods, feel free to report the results so this list can be expanded.
