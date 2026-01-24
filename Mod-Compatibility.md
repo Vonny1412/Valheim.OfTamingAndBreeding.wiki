@@ -9,6 +9,8 @@ Using incompatible mods may result in unexpected behavior and is **not considere
 
 The following mods are known to work together with OTAB.
 
+---
+
 ### Seasons
 
 *(Can alter durations depending on the current season)*
@@ -32,6 +34,15 @@ OTAB adapts to modified durations where applicable.
   [https://thunderstore.io/c/valheim/p/WackyMole/WackysDatabase/](https://thunderstore.io/c/valheim/p/WackyMole/WackysDatabase/)
 
 Required if recipe support is enabled.
+
+---
+
+### Creature Level & Loot Control (CLLC)
+
+* Thunderstore:
+  [https://thunderstore.io/c/valheim/p/Smoothbrain/CreatureLevelAndLootControl/](https://thunderstore.io/c/valheim/p/Smoothbrain/CreatureLevelAndLootControl/)
+
+OTAB provides a lifecycle-aware CLLC inheritance system.
 
 ---
 
