@@ -36,7 +36,6 @@ Controls whether clients store a local cache file.
 
 This should be set to true on Server.  
 Disabling the cache increases network traffic.  
-Cache files will always be writtin on server side.
 
 ---
 
