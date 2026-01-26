@@ -208,13 +208,13 @@ This works because the `.yml` files are located **directly inside** a
 
 Only `.yml` files **directly inside** one of the category folders are loaded.
 
-❌ **Invalid**
+❌ **Invalid** (`Boar.yml` **is not** directly under `Creatures`)
 
 ```
 Data/MyWorld/Meadows/Creatures/Extra/Boar.yml
 ```
 
-✅ **Valid**
+✅ **Valid** (`Boar.yml` **is** directly under `Creatures`)
 
 ```
 Data/MyWorld/Pack1/Pack2/Creatures/Boar.yml
