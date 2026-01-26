@@ -108,7 +108,7 @@ BepInEx/cache/Vonny1412.OfTamingAndBreeding/local-NewWorld-E95BmcBNP5.cache
 ---
 
 ```
-CacheFileName = Private_{world}
+CacheFileName = Private_{seed}
 ```
 
 Resulting cache file (example):
