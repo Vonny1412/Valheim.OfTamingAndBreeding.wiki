@@ -46,7 +46,7 @@ If you want to use smaller but specific features instead of the whole OTAB packa
 
 ---
 
-## Completely Incompatible Mods
+## Incompatible/unsupported Mods
 
 The following mods fundamentally alter taming and breeding mechanics and are **not compatible** with OTAB.
 
@@ -56,6 +56,11 @@ The following mods fundamentally alter taming and breeding mechanics and are **n
   [https://www.nexusmods.com/valheim/mods/1571](https://www.nexusmods.com/valheim/mods/1571)
 * Thunderstore:
   [https://thunderstore.io/c/valheim/p/Meldurson/AllTameableTamingOverhaul/](https://thunderstore.io/c/valheim/p/Meldurson/AllTameableTamingOverhaul/)
+
+### NeckTamingMod
+
+* Thunderstore:
+  [https://thunderstore.io/c/valheim/p/MintTeamRu/NeckTamingMod/](https://thunderstore.io/c/valheim/p/MintTeamRu/NeckTamingMod/)
 
 ---
 
