@@ -104,6 +104,7 @@ Character:
   StickToFaction: true
   CanAttackTames: Never
   CanBeAttackedByTames: Never
+  CanAttackPlayer: Never
 ```
 
 ### Fields
@@ -114,6 +115,7 @@ Character:
 | `StickToFaction`       | Forces the creature to stay loyal to its faction                |
 | `CanAttackTames`       | Controls when this creature may attack tamed creatures          |
 | `CanBeAttackedByTames` | Controls when tamed creatures may attack this creature          |
+| `CanAttackPlayer`      | Controls when this creature may attack players                  |
 
 
 ### `CanAttackTames` / `CanBeAttackedByTames` – Condition Enum
@@ -173,6 +175,35 @@ This allows fine-grained asymmetric setups, for example:
 * *Hungry skeleton attacks others, but is not attacked back*
 * *Defensive animals attack hungry intruders*
 
+If `CanAttackPlayer` is **omitted or set to `Never`**, the creature behaves like vanilla Valheim tames:
+
+* tamed creatures never attack players
+* no change to vanilla safety rules
+
+#### `CanAttackPlayer`
+
+Controls **tamed creature → player aggression**.
+
+* `Never`
+  → The creature will **never** treat players as enemies.
+
+* `Always`
+  → The creature may treat players as enemies at all times.
+
+* `WhenHungry`
+  → The creature may treat players as enemies **only while hungry**
+  (i.e. fed timer expired).
+
+#### Important Notes
+
+* This rules applies **only if the creature is tamed**
+* Players are **never considered tamed**
+* Vanilla Valheim filters (group, faction, aggravated state, etc.) are **still respected**
+* OTAB temporarily adjusts the internal tame-state **only during enemy evaluation**, ensuring full compatibility
+
+> In other words:
+> **OTAB extends Valheim’s logic instead of replacing it.**
+
 ### Examples
 
 #### Hungry Skeleton That Turns Aggressive
@@ -209,6 +240,34 @@ Character:
 * Creature itself never attacks
 * Other tames may attack it **if it is hungry**
 
+#### Hungry Creature That Turns on Its Owner
+
+```yaml
+Character:
+  CanAttackPlayer: WhenHungry
+```
+
+* Creature is friendly while fed
+* Becomes hostile toward players when hungry
+* Stops attacking again once fed
+
+### Interaction between Aggression Rules
+
+* `CanAttackTames` controls **tame → tame**
+* `CanAttackPlayer` controls **tame → player**
+* These rules are evaluated independently
+* Asymmetric setups are fully supported
+
+Example:
+
+```yaml
+Character:
+  CanAttackTames: WhenHungry
+  CanAttackPlayer: Never
+```
+
+→ Hungry creature attacks other tames,
+→ but **never** attacks players.
 
 ---
 
