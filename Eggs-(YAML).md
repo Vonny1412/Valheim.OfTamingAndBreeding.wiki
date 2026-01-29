@@ -153,6 +153,12 @@ EggGrow:
   RequireUnderRoof: false
   RequireCoverPercentige: 0.0
 
+  RequireAnyBiome:
+    - Meadows
+    - BlackForest
+  RequireLiquid: Water
+  RequireLiquidDepth: 0.0
+
   Grown:
     - Prefab: Chicken
       Weight: 1
@@ -172,6 +178,85 @@ EggGrow:
 | `RequireNearbyFire`      | Requires nearby fire to progress |
 | `RequireUnderRoof`       | Requires roof/cover              |
 | `RequireCoverPercentige` | Required cover percentage (0..1) |
+| `RequireAnyBiome`        | Egg only grows if it is located in **any** of the listed biomes (OTAB feature)       |
+| `RequireLiquid`          | Egg only grows if it is inside the specified liquid (`Water` / `Tar`) (OTAB feature) |
+| `RequireLiquidDepth`     | Minimum depth below liquid surface required (default `0`) (OTAB feature)             |
+
+---
+
+## Environmental Requirements (OTAB)
+
+Egg growth can be restricted by **biome** and/or **liquid**.
+
+### RequireAnyBiome
+
+```yml
+RequireAnyBiome:
+  - Swamp
+  - Mistlands
+```
+
+The egg will only grow if its position is inside **any** of the listed biomes.
+
+Notes:
+
+* Biomes are taken from Valheim’s `Heightmap.Biome` enum.
+* Biome checks use Valheim’s own biome detection logic (`Heightmap.FindBiome`).
+* If `RequireAnyBiome` is omitted or `null`, biome does not matter.
+
+---
+
+### RequireLiquid / RequireLiquidDepth
+
+```yml
+RequireLiquid: Water
+RequireLiquidDepth: 1.5
+```
+
+The egg will only grow if it is inside the specified liquid type.
+
+* `RequireLiquidDepth` specifies how far **below the liquid surface** the egg must be.
+* `RequireLiquidDepth: 0` means: *must be in liquid, but does not need to be deep*.
+* If `RequireLiquid` is omitted or `null`, liquid does not matter.
+
+Currently supported values:
+
+* `Water`
+* `Tar`
+
+> Note: Lava support may be added in a future version.
+
+---
+
+## Examples
+
+### Egg that only hatches in Swamp water
+
+```yml
+EggGrow:
+  RequireAnyBiome:
+    - Swamp
+  RequireLiquid: Water
+  RequireLiquidDepth: 0.5
+  Grown:
+    - Prefab: Skeleton
+      Weight: 1
+      Tamed: true
+      ShowHatchEffect: true
+```
+
+### Egg that only hatches in Tar
+
+```yml
+EggGrow:
+  RequireLiquid: Tar
+  RequireLiquidDepth: 0.2
+  Grown:
+    - Prefab: Blob
+      Weight: 1
+      Tamed: true
+      ShowHatchEffect: true
+```
 
 ---
 
