@@ -102,8 +102,8 @@ Controls high-level creature behavior and OTAB-specific combat logic.
 Character:
   Group: Boar
   StickToFaction: true
-  CanAttackTames: false
-  CanBeAttackedByTames: false
+  CanAttackTames: Never
+  CanBeAttackedByTames: Never
 ```
 
 ### Fields
@@ -112,8 +112,103 @@ Character:
 | ---------------------- | --------------------------------------------------------------- |
 | `Group`                | Sets the Valheim character group                                |
 | `StickToFaction`       | Forces the creature to stay loyal to its faction                |
-| `CanAttackTames`       | Allows this creature to attack tamed creatures                  |
-| `CanBeAttackedByTames` | Allows tamed creatures to attack this creature                  |
+| `CanAttackTames`       | Controls when this creature may attack tamed creatures          |
+| `CanBeAttackedByTames` | Controls when tamed creatures may attack this creature          |
+
+
+### `CanAttackTames` / `CanBeAttackedByTames` – Condition Enum
+
+Both fields use the same **`Condition` enum** to describe *under which circumstances* aggression is allowed.
+
+#### Available Values
+
+| Value            | Meaning                                                               |
+| ---------------- | --------------------------------------------------------------------- |
+| `Never` (0)      | The creature never attacks / is attacked by tamed creatures (default) |
+| `Always` (1)     | The creature always attacks / can be attacked by tamed creatures      |
+| `WhenHungry` (2) | The behavior applies **only while the creature is not fed**           |
+
+#### Default Behavior
+
+If the field is **omitted or set to `Never`**, the creature behaves like vanilla Valheim tames:
+
+* no friendly fire
+* no inter-tame aggression
+
+### Behavior Semantics
+
+#### `CanAttackTames`
+
+Controls **outgoing aggression**:
+
+* `Never`
+  → This creature will **never** attack tamed creatures.
+
+* `Always`
+  → This creature may attack tamed creatures **regardless of hunger state**.
+
+* `WhenHungry`
+  → This creature may attack tamed creatures **only while it is hungry**
+  (i.e. not fed / fed timer expired).
+
+> This is a **one-sided behavior**:
+> other tamed creatures do **not automatically retaliate** unless their own
+> `CanAttackTames` / `CanBeAttackedByTames` settings allow it.
+
+#### `CanBeAttackedByTames`
+
+Controls **incoming aggression**:
+
+* `Never`
+  → Tamed creatures will never treat this creature as a valid target.
+
+* `Always`
+  → Tamed creatures may attack this creature normally.
+
+* `WhenHungry`
+  → Tamed creatures may attack this creature **only while it is hungry**.
+
+This allows fine-grained asymmetric setups, for example:
+
+* *Hungry skeleton attacks others, but is not attacked back*
+* *Defensive animals attack hungry intruders*
+
+### Examples
+
+#### Hungry Skeleton That Turns Aggressive
+
+```yaml
+Character:
+  CanAttackTames: WhenHungry
+  CanBeAttackedByTames: Never
+```
+
+* Skeleton is peaceful while fed
+* Becomes hostile toward other tamed creatures when hungry
+* Other tames will **not** retaliate automatically
+
+#### Permanent Inter-Tame Aggression
+
+```yaml
+Character:
+  CanAttackTames: Always
+  CanBeAttackedByTames: Always
+```
+
+* Full friendly-fire enabled
+* Useful for cursed, chaotic, or hostile tames
+
+#### Defensive Animals Against Hungry Intruders
+
+```yaml
+Character:
+  CanAttackTames: Never
+  CanBeAttackedByTames: WhenHungry
+```
+
+* Creature itself never attacks
+* Other tames may attack it **if it is hungry**
+
 
 ---
 
