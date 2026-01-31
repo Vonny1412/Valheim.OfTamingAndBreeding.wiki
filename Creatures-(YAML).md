@@ -101,10 +101,10 @@ Controls high-level creature behavior and OTAB-specific combat logic.
 ```yaml
 Character:
   Group: Boar
-  StickToFaction: true
-  CanAttackTames: Never
-  CanBeAttackedByTames: Never
-  CanAttackPlayer: Never
+  TamesStickToFaction: true
+  TamesCanAttackTames: Never
+  TamesCanBeAttackedByTames: Never
+  TamesCanAttackPlayer: Never
 ```
 
 ### Fields
@@ -112,13 +112,14 @@ Character:
 | Field                  | Description                                                     |
 | ---------------------- | --------------------------------------------------------------- |
 | `Group`                | Sets the Valheim character group                                |
-| `StickToFaction`       | Forces the creature to stay loyal to its faction                |
-| `CanAttackTames`       | Controls when this creature may attack tamed creatures          |
-| `CanBeAttackedByTames` | Controls when tamed creatures may attack this creature          |
-| `CanAttackPlayer`      | Controls when this creature may attack players                  |
+| `GroupWhenTamed`                | Sets the Valheim character group after beeing tamed     |
+| `TamesStickToFaction`       | Forces the creature to stay loyal to its faction                |
+| `TamesCanAttackTames`       | Controls when this creature may attack tamed creatures          |
+| `TamesCanBeAttackedByTames` | Controls when tamed creatures may attack this creature          |
+| `TamesCanAttackPlayer`      | Controls when this creature may attack players                  |
 
 
-### `CanAttackTames` / `CanBeAttackedByTames` – Condition Enum
+### `TamesCanAttackTames` / `TamesCanBeAttackedByTames` – Condition Enum
 
 Both fields use the same **`Condition` enum** to describe *under which circumstances* aggression is allowed.
 
@@ -139,7 +140,7 @@ If the field is **omitted or set to `Never`**, the creature behaves like vanilla
 
 ### Behavior Semantics
 
-#### `CanAttackTames`
+#### `TamesCanAttackTames`
 
 Controls **outgoing aggression**:
 
@@ -155,9 +156,9 @@ Controls **outgoing aggression**:
 
 > This is a **one-sided behavior**:
 > other tamed creatures do **not automatically retaliate** unless their own
-> `CanAttackTames` / `CanBeAttackedByTames` settings allow it.
+> `TamesCanAttackTames` / `TamesCanBeAttackedByTames` settings allow it.
 
-#### `CanBeAttackedByTames`
+#### `TamesCanBeAttackedByTames`
 
 Controls **incoming aggression**:
 
@@ -175,12 +176,12 @@ This allows fine-grained asymmetric setups, for example:
 * *Hungry skeleton attacks others, but is not attacked back*
 * *Defensive animals attack hungry intruders*
 
-If `CanAttackPlayer` is **omitted or set to `Never`**, the creature behaves like vanilla Valheim tames:
+If `TamesCanAttackPlayer` is **omitted or set to `Never`**, the creature behaves like vanilla Valheim tames:
 
 * tamed creatures never attack players
 * no change to vanilla safety rules
 
-#### `CanAttackPlayer`
+#### `TamesCanAttackPlayer`
 
 Controls **tamed creature → player aggression**.
 
@@ -210,8 +211,8 @@ Controls **tamed creature → player aggression**.
 
 ```yaml
 Character:
-  CanAttackTames: WhenHungry
-  CanBeAttackedByTames: Never
+  TamesCanAttackTames: WhenHungry
+  TamesCanBeAttackedByTames: Never
 ```
 
 * Skeleton is peaceful while fed
@@ -222,8 +223,8 @@ Character:
 
 ```yaml
 Character:
-  CanAttackTames: Always
-  CanBeAttackedByTames: Always
+  TamesCanAttackTames: Always
+  TamesCanBeAttackedByTames: Always
 ```
 
 * Full friendly-fire enabled
@@ -233,8 +234,8 @@ Character:
 
 ```yaml
 Character:
-  CanAttackTames: Never
-  CanBeAttackedByTames: WhenHungry
+  TamesCanAttackTames: Never
+  TamesCanBeAttackedByTames: WhenHungry
 ```
 
 * Creature itself never attacks
@@ -244,7 +245,7 @@ Character:
 
 ```yaml
 Character:
-  CanAttackPlayer: WhenHungry
+  TamesCanAttackPlayer: WhenHungry
 ```
 
 * Creature is friendly while fed
@@ -253,8 +254,8 @@ Character:
 
 ### Interaction between Aggression Rules
 
-* `CanAttackTames` controls **tame → tame**
-* `CanAttackPlayer` controls **tame → player**
+* `TamesCanAttackTames` controls **tame → tame**
+* `TamesCanAttackPlayer` controls **tame → player**
 * These rules are evaluated independently
 * Asymmetric setups are fully supported
 
@@ -262,8 +263,8 @@ Example:
 
 ```yaml
 Character:
-  CanAttackTames: WhenHungry
-  CanAttackPlayer: Never
+  TamesCanAttackTames: WhenHungry
+  TamesCanAttackPlayer: Never
 ```
 
 → Hungry creature attacks other tames,
