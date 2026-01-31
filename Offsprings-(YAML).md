@@ -107,7 +107,7 @@ Defines the offspring’s visible identity and some OTAB behavior rules.
 Character:
   Name: $my_baby_name
   Group: boar
-  StickToFaction: true
+  TamesStickToFaction: false
   Scale: 0.6
 ```
 
@@ -117,7 +117,7 @@ Character:
 | ---------------- | ------------------------------------------------------------------------ |
 | `Name`           | Overrides the character display name                                     |
 | `Group`          | Sets the Valheim character group                                         |
-| `StickToFaction` | OTAB feature: keep faction alignment                                     |
+| `TamesStickToFaction` | OTAB feature: keep faction alignment                                     |
 | `Scale`          | Scales the offspring model (and adjusts VFX/animation speed accordingly) |
 
 ### Scaling Notes
