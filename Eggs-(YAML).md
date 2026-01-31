@@ -62,6 +62,7 @@ The `Components` section controls whether OTAB patches the existing egg or keeps
 ```yml
 Components:
   Item: Patch
+  Floating: Patch
   EggGrow: Patch
 ```
 
@@ -74,7 +75,7 @@ Components:
 
 ### Notes
 
-* `Item` and `EggGrow` components **cannot be removed**.
+* `Item` component is **required** and **cannot be removed**.
 * `Inherit` only makes sense for eggs that are already proper Valheim egg prefabs (e.g. `ChickenEgg`, `AsksvinEgg`).
 * For custom eggs created via `Clone` (or non-egg prefabs like `Wood`), you normally want `Patch`.
 
@@ -290,12 +291,43 @@ Grown:
 
 ---
 
+## Floating Section (Optional)
+
+`Floating` controls whether the egg **floats on water** instead of sinking.
+
+This is useful for eggs that are meant to hatch while drifting (e.g. water creatures, swamp/tar setups, etc.).
+
+```yml
+Components:
+  Floating: Patch
+
+Floating:
+  WaterLevelOffset: 0.5
+```
+
+### Fields
+
+| Field              | Description                                                                                                      |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| `WaterLevelOffset` | Vertical offset relative to the water surface. Higher values place the item slightly higher above the waterline. |
+
+### Notes
+
+* Default starting point is `WaterLevelOffset: 0.5`.
+* The “best” value depends on the prefab (mesh/pivot/scale). In practice, different items may need values like `0.52` or `0.74`.
+* This setting is intentionally **trial-and-error**: start at `0.5`, then adjust until the egg visually sits right on the surface.
+
+---
+
 ## Minimal Example (Patch an existing egg)
 
 ```yml
 Components:
   Item: Inherit
+  Floating: Inherit
   EggGrow: Patch
+
+Floating:
 
 EggGrow:
   GrowTime: 1200
@@ -316,12 +348,16 @@ Clone:
 
 Components:
   Item: Patch
+  Floating: Patch
   EggGrow: Patch
 
 Item:
   Name: $my_custom_egg
   MaxStackSize: 50
   ItemTintRgb: "#FF66AA"
+
+Floating:
+  WaterLevelOffset: 0.66
 
 EggGrow:
   GrowTime: 2400
