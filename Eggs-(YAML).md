@@ -189,7 +189,7 @@ EggGrow:
 
 Egg growth can be restricted by **biome** and/or **liquid**.
 
-### RequireAnyBiome
+#### RequireAnyBiome
 
 ```yml
 RequireAnyBiome:
@@ -205,9 +205,7 @@ Notes:
 * Biome checks use Valheim’s own biome detection logic (`Heightmap.FindBiome`).
 * If `RequireAnyBiome` is omitted or `null`, biome does not matter.
 
----
-
-### RequireLiquid / RequireLiquidDepth
+#### RequireLiquid / RequireLiquidDepth
 
 ```yml
 RequireLiquid: Water
@@ -227,11 +225,9 @@ Currently supported values:
 
 > Note: Lava support may be added in a future version.
 
----
+#### Examples
 
-### Examples
-
-#### Egg that only hatches in Swamp water
+##### Egg that only hatches in Swamp water
 
 ```yml
 EggGrow:
@@ -246,7 +242,7 @@ EggGrow:
       ShowHatchEffect: true
 ```
 
-#### Egg that only hatches in Tar
+##### Egg that only hatches in Tar
 
 ```yml
 EggGrow:
