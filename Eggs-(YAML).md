@@ -185,7 +185,7 @@ EggGrow:
 
 ---
 
-## Environmental Requirements (OTAB)
+### Environmental Requirements (OTAB)
 
 Egg growth can be restricted by **biome** and/or **liquid**.
 
@@ -207,7 +207,7 @@ Notes:
 
 ---
 
-### RequireLiquid / RequireLiquidDepth
+#### RequireLiquid / RequireLiquidDepth
 
 ```yml
 RequireLiquid: Water
@@ -229,9 +229,9 @@ Currently supported values:
 
 ---
 
-## Examples
+#### Examples
 
-### Egg that only hatches in Swamp water
+##### Egg that only hatches in Swamp water
 
 ```yml
 EggGrow:
@@ -246,7 +246,7 @@ EggGrow:
       ShowHatchEffect: true
 ```
 
-### Egg that only hatches in Tar
+##### Egg that only hatches in Tar
 
 ```yml
 EggGrow:
@@ -261,7 +261,7 @@ EggGrow:
 
 ---
 
-## Grown List (Required)
+### Grown List (Required)
 
 `Grown` defines what the egg can hatch into.
 OTAB selects one entry using **weighted random selection**.
@@ -280,7 +280,7 @@ Grown:
 > The egg's item quality is transferred to the spawned prefab
 > (creature level or item quality).
 
-### Fields
+#### Fields
 
 | Field             | Description                                        |
 | ----------------- | -------------------------------------------------- |
