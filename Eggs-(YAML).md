@@ -207,7 +207,7 @@ Notes:
 
 ---
 
-#### RequireLiquid / RequireLiquidDepth
+### RequireLiquid / RequireLiquidDepth
 
 ```yml
 RequireLiquid: Water
@@ -229,9 +229,9 @@ Currently supported values:
 
 ---
 
-#### Examples
+### Examples
 
-##### Egg that only hatches in Swamp water
+#### Egg that only hatches in Swamp water
 
 ```yml
 EggGrow:
@@ -246,7 +246,7 @@ EggGrow:
       ShowHatchEffect: true
 ```
 
-##### Egg that only hatches in Tar
+#### Egg that only hatches in Tar
 
 ```yml
 EggGrow:
