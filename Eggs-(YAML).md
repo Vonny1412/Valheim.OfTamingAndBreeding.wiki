@@ -141,6 +141,34 @@ The following fields tint the prefab visuals:
 
 ---
 
+## Floating Section (Optional)
+
+`Floating` controls whether the egg **floats on water** instead of sinking.
+
+This is useful for eggs that are meant to hatch while drifting (e.g. water creatures, swamp/tar setups, etc.).
+
+```yml
+Components:
+  Floating: Patch
+
+Floating:
+  WaterLevelOffset: 0.5
+```
+
+### Fields
+
+| Field              | Description                                                                                                      |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| `WaterLevelOffset` | Vertical offset relative to the water surface. Higher values place the item slightly higher above the waterline. |
+
+### Notes
+
+* Default starting point is `WaterLevelOffset: 0.5`.
+* The “best” value depends on the prefab (mesh/pivot/scale). In practice, different items may need values like `0.52` or `0.74`.
+* This setting is intentionally **trial-and-error**: start at `0.5`, then adjust until the egg visually sits right on the surface.
+
+---
+
 ## EggGrow Section
 
 Controls how the egg hatches over time.
@@ -284,34 +312,6 @@ Grown:
 | `Weight`          | Weight for random selection (higher = more likely) |
 | `Tamed`           | Whether spawned creatures should be tamed          |
 | `ShowHatchEffect` | Whether hatch effects should be shown              |
-
----
-
-## Floating Section (Optional)
-
-`Floating` controls whether the egg **floats on water** instead of sinking.
-
-This is useful for eggs that are meant to hatch while drifting (e.g. water creatures, swamp/tar setups, etc.).
-
-```yml
-Components:
-  Floating: Patch
-
-Floating:
-  WaterLevelOffset: 0.5
-```
-
-### Fields
-
-| Field              | Description                                                                                                      |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| `WaterLevelOffset` | Vertical offset relative to the water surface. Higher values place the item slightly higher above the waterline. |
-
-### Notes
-
-* Default starting point is `WaterLevelOffset: 0.5`.
-* The “best” value depends on the prefab (mesh/pivot/scale). In practice, different items may need values like `0.52` or `0.74`.
-* This setting is intentionally **trial-and-error**: start at `0.5`, then adjust until the egg visually sits right on the surface.
 
 ---
 
