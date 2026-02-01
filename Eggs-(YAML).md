@@ -277,7 +277,7 @@ EggGrow:
   RequireLiquid: Tar
   RequireLiquidDepth: 0.2
   Grown:
-    - Prefab: Blob
+    - Prefab: BlobTar
       Weight: 1
       Tamed: true
       ShowHatchEffect: true
