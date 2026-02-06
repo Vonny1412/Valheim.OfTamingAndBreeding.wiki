@@ -367,6 +367,92 @@ Tameable:
 
 ---
 
+### Taming & Feeding Disable Semantics
+
+OTAB supports **explicitly disabling taming and/or feeding behavior** without removing the `Tameable` component itself.
+
+This is required for creatures that:
+
+* must remain **commandable**
+* use `Tameable` internally for AI reasons
+* but **must not be tameable or feedable** in gameplay
+
+#### Value Semantics
+
+Both `TamingTime` and `FedDuration` follow the same rule set:
+
+| Value     | Meaning                                                                 |
+| --------- | ----------------------------------------------------------------------- |
+| **`> 0`** | Feature enabled (normal behavior)                                       |
+| **`= 0`** | Feature enabled, but duration is zero (instant or mod-defined behavior) |
+| **`< 0`** | Feature **explicitly disabled**                                         |
+
+#### Disabled Behavior (`< 0`)
+
+If a value is **negative**, OTAB treats the feature as *logically disabled*:
+
+##### `TamingTime < 0`
+
+* Creature **cannot be tamed**
+* All taming logic is disabled
+* Taming progress is blocked
+* Taming-related hover text is removed
+* Creature may still be **commandable** if enabled
+
+##### `FedDuration < 0`
+
+* Creature **cannot eat**
+* Feeding timers are disabled
+* Hungry state is suppressed
+* Feeding-related hover text is removed
+* Consume logic is fully skipped
+
+> ⚠️ Important:
+> OTAB does **not** remove the `Tameable` component in this case.
+> This allows command handling and internal AI logic to continue working.
+
+#### Why This Exists
+
+Some OTAB creatures:
+
+* internally use `Tameable`
+* but are **not intended to be tameable**
+* or should never show *“wild”*, *“hungry”*, or taming UI
+
+Using negative values allows OTAB to:
+
+* preserve required backend components
+* while keeping the **gameplay semantics correct**
+* and avoiding misleading UI information
+
+#### Example: Commandable but Not Tameable
+
+```yaml
+Components:
+  Tameable: Patch
+
+Tameable:
+  TamingTime: -1
+  FedDuration: -1
+  Commandable: true
+```
+
+Result:
+
+* Creature is **never tameable**
+* Cannot be fed
+* Shows no “wild”, “hungry”, or taming status
+* Still accepts **follow / stay** commands
+
+#### Design Guarantee
+
+> **UI always reflects actual gameplay rules.**
+
+If OTAB disables taming or feeding,
+the hover text and interaction hints are adjusted accordingly.
+
+---
+
 ## Procreation Section
 
 Controls breeding, partners, offspring selection, and advanced OTAB features.
