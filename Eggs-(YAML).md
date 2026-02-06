@@ -121,6 +121,50 @@ Item:
 | `MaxStackSize` | Maximum stack size                                              |
 | `MaxQuality`   | Maximum quality level                                           |
 
+### ⚠️ Important: `MaxStackSize` for Upgradeable Eggs
+
+If an egg item is **upgradeable** (i.e. has quality levels and can be upgraded at a crafting station),
+its `MaxStackSize` **must be set to `1`**.
+
+```yml
+Item:
+  MaxQuality: 3
+  MaxStackSize: 1
+```
+
+#### Why this is required
+
+Valheim allows **upgrading an entire item stack at once**,
+but only charges the **upgrade cost for a single item**.
+
+This means:
+
+* `MaxStackSize: 20`
+* Egg is upgradeable
+* Upgrade costs 1 item
+
+→ **All 20 eggs are upgraded for the price of 1**
+
+This behavior is part of vanilla Valheim and **cannot be changed safely**.
+
+#### Recommendation
+
+For any egg that is intended to:
+
+* have quality levels
+* transfer quality to the spawned prefab
+* or be upgradeable in any way
+
+**Always use:**
+
+```yml
+Item:
+  MaxQuality: 3
+  MaxStackSize: 1
+```
+
+This prevents unintended mass-upgrades and keeps progression balanced.
+
 ### Tinting
 
 The following fields tint the prefab visuals:
@@ -132,7 +176,47 @@ The following fields tint the prefab visuals:
 `LightsScale` scales light range (use `0` to disable lights).
 `DisableParticles` disables particle renderers.
 
-> Note: Tinting also affects the item icon (a tinted icon is generated automatically).
+> Note: Tinting (ItemTintRgb) also affects the item icon (a tinted icon is generated automatically).
+
+#### Tinting Value Formats
+
+OTAB supports **two equivalent formats** for all `*TintRgb` fields:
+
+##### 1) RGB integer values
+
+```yml
+ItemTintRgb: 152, 217, 95
+```
+
+* Values range from `0` to `255`
+* Order is **Red, Green, Blue**
+
+##### 2) Hex color value
+
+```yml
+ItemTintRgb: "#ffcc00"
+```
+
+* Standard 6-digit hex format (`#RRGGBB`)
+* Case-insensitive
+
+#### Supported Fields
+
+The following fields accept **both formats**:
+
+* `ItemTintRgb`
+* `ParticlesTintRgb`
+* `LightsTintRgb`
+
+#### Notes
+
+* Both formats produce **identical results**
+* Choose whichever is more readable for your use case
+* Internally, all values are normalized to RGB
+
+> **Tip:**
+> Hex colors are usually more convenient when copying values from color pickers,
+> while RGB values can be easier to tweak numerically.
 
 ### Scaling
 
