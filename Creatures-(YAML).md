@@ -624,8 +624,8 @@ If `NeedPartner` is `true` and `Partner` is empty,
 ### Multiple Offspring (Siblings)
 
 ```yaml
-ExtraOffspringChance: 0.3
-MaxOffspringsPerPregnancy: 3
+ExtraSiblingChance: 0.3
+MaxSiblingsPerPregnancy: 2
 ```
 
 Allows chained births from a single pregnancy.
