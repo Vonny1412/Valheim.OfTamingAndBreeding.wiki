@@ -630,7 +630,12 @@ MaxSiblingsPerPregnancy: 2
 
 Allows chained births from a single pregnancy.
 
+- `MaxSiblingsPerPregnancy = -1` means unlimited siblings per pregnancy.
+- After each birth, `ExtraSiblingChance` is rolled to determine whether another sibling is born.
+- If the chance roll fails, the chained birth ends and a completely new procreation cycle starts (new partner and offspring selection).
+
 ---
+
 
 ### Partner Persistence
 
