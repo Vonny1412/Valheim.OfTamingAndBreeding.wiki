@@ -1,8 +1,6 @@
-This page documents the **server-relevant settings** in
-`Vonny1412.OfTamingAndBreeding.cfg`.
-
-These settings control **data caching, synchronization behavior, and gameplay policies**.
-Clients automatically receive all required values from the server and should **not** modify them.
+This page documents the settings in `Vonny1412.OfTamingAndBreeding.cfg`.  
+These settings control **data caching, synchronization behavior, and gameplay policies**.  
+Clients automatically receive all required values from the server and should **not** modify them.  
 
 ---
 
