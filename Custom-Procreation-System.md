@@ -1,4 +1,16 @@
 
+## Configuration Highlights
+
+Common procreation parameters:  
+
+- `Partner[]` – weighted list of possible partners
+- `PartnerRecheckSeconds` – mourning timeout before partner is forgotten
+- `Offspring[]` – weighted offspring pool
+- `NeedPartner` / `NeedPartnerPrefab` – make offspring depend on a specific partner
+- `ExtraSiblingChance` / `MaxSiblingsPerPregnancy` – sibling chain behavior
+
+---
+
 ## Overview: One Procreation Cycle
 
 A procreation cycle in OTAB consists of three phases:  
@@ -56,18 +68,6 @@ After a birth occurs:
 - `0` means: no siblings (always one birth)
 - `> 0` means: limited amount of chained siblings
 - `-1` means: unlimited
-
----
-
-## Configuration Highlights
-
-Common procreation parameters:  
-
-- `Partner[]` – weighted list of possible partners
-- `PartnerRecheckSeconds` – mourning timeout before partner is forgotten
-- `Offspring[]` – weighted offspring pool
-- `NeedPartner` / `NeedPartnerPrefab` – make offspring depend on a specific partner
-- `ExtraSiblingChance` / `MaxSiblingsPerPregnancy` – sibling chain behavior
 
 ---
 
