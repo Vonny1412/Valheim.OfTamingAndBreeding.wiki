@@ -298,9 +298,11 @@ permanently loses its partner after the mourning period expires.
 * `true`: Love points are reset, starting a fresh bonding process.
 * `false`: Existing love points are preserved, allowing faster bonding with a new partner.
 
+Note: This only applies when the mourning period actually expires.  
+The duration of the mourning period is controlled per creature via `PartnerRecheckSeconds` in YAML.  
 Setting `PartnerRecheckSeconds` to `0` will disable the search for a new partner and also  
-and also the mourning process but may result in less pregnancies if multiple partners  
-are possible.
+the mourning process but may result in less pregnancies if multiple partners  
+are possible.  
 
 ---
 
