@@ -49,24 +49,20 @@ Saving these debug files is a good way to cleanup the yaml data.
 CacheFileName = local-{world}-{seed}
 ```
 
-Defines the **name of the cache file on the client**.
+Defines the **name of the cache file on the client**.  
 
-This value **does NOT need to match** the world name or the `Data` folder name.
+This value **does NOT need to match** the world name or the `Data` folder name.  
+Its purpose is to prevent cache collisions when connecting to multiple servers.  
 
-Its purpose is to prevent cache collisions when connecting to multiple servers.
+This value is **not a file path**.  
+It is used internally to construct the client-side cache location.  
+You should only set the name itself, without folders or file extensions.  
 
-This value is **not a file path**.
-It is used internally to construct the client-side cache location.
-You should only set the name itself, without folders or file extensions.
+Example: `CacheFileName = OTABTestServer` will result in following cache file:  
+-> `BepInEx/cache/Vonny1412.OfTamingAndBreeding/OTABTestServer.cache`  
 
-Example: `CacheFileName = OTABTestServer` will result in following cache file:
-
-```
-BepInEx/cache/Vonny1412.OfTamingAndBreeding/OTABTestServer.cache
-```
-
-**Recommendation:**
-Use a unique name per server (e.g. server name or identifier).
+**Recommendation:**  
+Use a unique name per server (e.g. server name or identifier).  
 
 ### CacheFileName Placeholders
 
@@ -83,25 +79,11 @@ The resolved value is then used as the **cache file name on the client**.
 
 #### Examples
 
-```
-CacheFileName = local-{world}-{seed}
-```
+`CacheFileName = local-{world}-{seed}`  
+-> `BepInEx/cache/Vonny1412.OfTamingAndBreeding/local-NewWorld-E95BmcBNP5.cache`
 
-Resulting cache file (example):
-
-```
-BepInEx/cache/Vonny1412.OfTamingAndBreeding/local-NewWorld-E95BmcBNP5.cache
-```
-
-```
-CacheFileName = Private_{seed}
-```
-
-Resulting cache file (example):
-
-```
-BepInEx/cache/Vonny1412.OfTamingAndBreeding/Private_E95BmcBNP5.cache
-```
+`CacheFileName = Private_{seed}`  
+-> `BepInEx/cache/Vonny1412.OfTamingAndBreeding/Private_E95BmcBNP5.cache`
 
 ## CacheFileCryptKey
 
