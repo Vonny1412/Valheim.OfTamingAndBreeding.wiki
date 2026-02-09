@@ -44,20 +44,26 @@ Using these mods alongside OTAB may result in conflicts, duplicated behavior,
 or unpredictable results and is **not considered a bug in OTAB**.
 
 ### Tames Follow
-* Thunderstore: [https://thunderstore.io/c/valheim/p/OldManKatan/Tames_Follow/](https://thunderstore.io/c/valheim/p/OldManKatan/Tames_Follow/)
+* Functionality already fully covered by OTAB.
+* Thunderstore: https://thunderstore.io/c/valheim/p/OldManKatan/Tames_Follow/
 
 ### Beyond The Pen
-* NexusMods: [https://www.nexusmods.com/valheim/mods/2991](https://www.nexusmods.com/valheim/mods/2991)
+* Functionality already fully covered by OTAB.
+* NexusMods: https://www.nexusmods.com/valheim/mods/2991
 
 ### Procreation Plus
-* Thunderstore: [https://thunderstore.io/c/valheim/p/MaxFoxGaming/Procreation_Plus/](https://thunderstore.io/c/valheim/p/MaxFoxGaming/Procreation_Plus/)
+* Overlaps with and alters breeding logic that OTAB replaces entirely.
+* Thunderstore: https://thunderstore.io/c/valheim/p/MaxFoxGaming/Procreation_Plus/
 
 ### AllTameable Taming Overhaul
-* NexusMods: [https://www.nexusmods.com/valheim/mods/1571](https://www.nexusmods.com/valheim/mods/1571)
-* Thunderstore: [https://thunderstore.io/c/valheim/p/Meldurson/AllTameableTamingOverhaul/](https://thunderstore.io/c/valheim/p/Meldurson/AllTameableTamingOverhaul/)
+* Fundamentally rewrites taming mechanics and progression.
+* Incompatible with OTAB’s explicit, data-driven approach.
+* NexusMods: https://www.nexusmods.com/valheim/mods/1571  
+* Thunderstore: https://thunderstore.io/c/valheim/p/Meldurson/AllTameableTamingOverhaul/
 
 ### NeckTamingMod
-* Thunderstore: [https://thunderstore.io/c/valheim/p/MintTeamRu/NeckTamingMod/](https://thunderstore.io/c/valheim/p/MintTeamRu/NeckTamingMod/)
+* Alters taming behavior in ways that conflict with OTAB’s systems.
+* Thunderstore: https://thunderstore.io/c/valheim/p/MintTeamRu/NeckTamingMod/
 
 ---
 
