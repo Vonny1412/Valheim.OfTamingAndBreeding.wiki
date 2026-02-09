@@ -1,7 +1,3 @@
-# Egg & Offspring Progression System
-
----
-
 ## Design Goal: Multi-Stage Creature Progression
 
 OTAB treats **eggs, offsprings and creatures** as part of a single,
