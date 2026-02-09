@@ -10,6 +10,7 @@
 ## Features
 
 - [[Custom Procreation System]]
+- [[Egg & Offspring Progression System]]
 
 ---
 
