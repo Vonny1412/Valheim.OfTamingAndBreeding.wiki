@@ -1,5 +1,3 @@
-# Installation & Data Handling
-
 This page explains how to install **Of Taming and Breeding** on a **server** and on **clients**.
 
 The installation itself is intentionally simple.
