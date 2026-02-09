@@ -4,7 +4,7 @@ Clients automatically receive all required values from the server and should **n
 
 ---
 
-# Cache Settings
+## Cache Settings
 
 ```
 [Cache]
@@ -17,7 +17,7 @@ Clients automatically receive all required values from the server and should **n
 
 > The cache system is used to synchronize **world data** (creatures, eggs, offsprings and behavior rules) from the server to clients.
 
-## WriteClientCacheFile
+### WriteClientCacheFile
 
 ```
 WriteClientCacheFile = false
@@ -31,7 +31,7 @@ Controls whether clients store a local cache file.
 This should be set to true on Server.  
 Disabling the cache increases network traffic.  
 
-## WriteServerCacheDebugFiles
+### WriteServerCacheDebugFiles
 
 ```
 WriteServerCacheDebugFiles = false
@@ -41,7 +41,7 @@ Write debug files when creating cache file on server side.
 This should also be set to true on Server.  
 Saving these debug files is a good way to cleanup the yaml data.
 
-## CacheFileName
+### CacheFileName
 
 ```
 CacheFileName = local-{world}-{seed}
@@ -62,7 +62,7 @@ Example: `CacheFileName = OTABTestServer` will result in following cache file:
 **Recommendation:**  
 Use a unique name per server (e.g. server name or identifier).  
 
-### CacheFileName Placeholders
+#### CacheFileName Placeholders
 
 `CacheFileName` supports **dynamic placeholders** that are resolved on the server.
 
@@ -75,7 +75,7 @@ Available placeholders:
 
 The resolved value is then used as the **cache file name on the client**.
 
-#### Examples
+##### Examples
 
 `CacheFileName = local-{world}-{seed}`  
 -> `BepInEx/cache/Vonny1412.OfTamingAndBreeding/local-NewWorld-E95BmcBNP5.cache`
@@ -83,7 +83,7 @@ The resolved value is then used as the **cache file name on the client**.
 `CacheFileName = Private_{seed}`  
 -> `BepInEx/cache/Vonny1412.OfTamingAndBreeding/Private_E95BmcBNP5.cache`
 
-## CacheFileCryptKey
+### CacheFileCryptKey
 
 ```
 CacheFileCryptKey = MySecretKey
@@ -106,7 +106,7 @@ It is **not** intended as strong security.
 
 ---
 
-# Hover & UI Settings
+## Hover & UI Settings
 
 ```
 [HoverText]
@@ -122,7 +122,7 @@ HoverColorBad = #FFA500
 These settings control how timers and status information are displayed in creature and egg hover texts.  
 They affect **visual presentation only** and do not change gameplay logic.  
 
-## HoverShowSeconds
+### HoverShowSeconds
 
 Controls whether hover timers include seconds.  
 
@@ -131,7 +131,7 @@ Controls whether hover timers include seconds.
 
 Useful for testing, debugging or very precise timing feedback.  
 
-## HoverUseIngameTime
+### HoverUseIngameTime
 
 Controls how time values are calculated for hover timers.  
 
@@ -140,7 +140,7 @@ Controls how time values are calculated for hover timers.
 
 Recommended to keep enabled for consistency with in-game progression.  
 
-## HoverColorGood / Normal / Bad
+### HoverColorGood / Normal / Bad
 
 ```
 HoverColorGood = #00FF00
@@ -161,7 +161,7 @@ Colors can be specified as:
 
 ---
 
-# Policy Settings
+## Policy Settings
 
 ```
 [Policy]
@@ -186,27 +186,27 @@ Colors can be specified as:
 Policy settings define **server-side gameplay rules**.
 Only the server administrator can change them.
 
-## HoverShowLovePoints
+### HoverShowLovePoints
 
 Controls whether love points are shown in creature hover text.
 
-## HoverShowPregnancy
+### HoverShowPregnancy
 
 Controls whether pregnancy status is shown in creature hover text.
 
-## HoverShowPregnancyTimer
+### HoverShowPregnancyTimer
 
 Controls whether the remaining pregnancy time is shown.
 
-## HoverShowFedTimer
+### HoverShowFedTimer
 
 Controls whether fed / starving timers are shown in hover text.
 
-## HoverShowFedTimerStarving
+### HoverShowFedTimerStarving
 
 If enabled, the timer is also shown while the creature is starving (negative remaining time).
 
-## HoverProgressPrecision
+### HoverProgressPrecision
 
 Controls the precision of all progress displays.  
 Lower values result in smoother updates but more frequent visual changes.  
@@ -220,19 +220,19 @@ Acceptable values:
 0.0025, 0.002, 0.001
 ```
 
-## ShowEggGrowProgress
+### ShowEggGrowProgress
 
 Displays egg growth progress as a percentage in the hover text.
 
-## ShowTamingProgress
+### ShowTamingProgress
 
 Displays taming progress of wild creatures as a percentage in the hover text.
 
-## ShowOffspringGrowProgress
+### ShowOffspringGrowProgress
 
 Displays growth progress of offspring creatures as a percentage in the hover text.
 
-## RequireFoodDroppedByPlayer
+### RequireFoodDroppedByPlayer
 
 Controls whether creatures can be fed using **world-spawned drops**.
 
@@ -255,7 +255,7 @@ If this setting is `true`, that meat **will not** contribute to taming or feedin
 
 This prevents unintended taming chains and allows controlled ecosystems.
 
-## UseBetterSearchForFood
+### UseBetterSearchForFood
 
 Replaces Valheim's deterministic food search logic with a weighted system.  
 
@@ -268,7 +268,7 @@ Result:
 * More natural feeding behavior
 * No synchronized animal patterns
 
-## TamingSlowdownPerStar
+### TamingSlowdownPerStar
 
 Slows down taming progress based on the creature's star level.  
 
@@ -288,7 +288,7 @@ Example (base time = 100s, value = 1.0):
 
 Set to `0` to disable this feature.
 
-## MourningResetsLovePoints
+### MourningResetsLovePoints
 
 Controls whether accumulated love points are reset when a creature  
 permanently loses its partner after the mourning period expires.  
@@ -304,7 +304,7 @@ are possible.
 
 ---
 
-# Notes
+## Notes
 
 * Clients automatically receive all policy and data values
 * Editing the config on clients has no effect
