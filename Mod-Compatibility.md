@@ -30,11 +30,18 @@ The following mods are known to work together with OTAB.
 
 ---
 
-## Functionality Already Included in OTAB
+## Incompatible / Redundant Mods
 
-The following mods are **not compatible**, because their functionality is already fully included in OTAB.  
-Using them together may cause conflicts or duplicated behavior.  
-If you want to use smaller but specific features instead of the whole OTAB package you should check them out.  
+The following mods are **not compatible** with OTAB or **should not be used together**.
+
+This includes mods that:
+
+* Fundamentally alter taming or breeding mechanics
+* Duplicate functionality already provided by OTAB
+* Interfere with OTAB’s server-authoritative systems
+
+Using these mods alongside OTAB may result in conflicts, duplicated behavior,
+or unpredictable results and is **not considered a bug in OTAB**.
 
 ### Tames Follow
 * Thunderstore: [https://thunderstore.io/c/valheim/p/OldManKatan/Tames_Follow/](https://thunderstore.io/c/valheim/p/OldManKatan/Tames_Follow/)
@@ -45,23 +52,12 @@ If you want to use smaller but specific features instead of the whole OTAB packa
 ### Procreation Plus
 * Thunderstore: [https://thunderstore.io/c/valheim/p/MaxFoxGaming/Procreation_Plus/](https://thunderstore.io/c/valheim/p/MaxFoxGaming/Procreation_Plus/)
 
----
-
-## Incompatible/unsupported Mods
-
-The following mods fundamentally alter taming and breeding mechanics and are **not compatible** with OTAB.
-
 ### AllTameable Taming Overhaul
-
-* NexusMods:
-  [https://www.nexusmods.com/valheim/mods/1571](https://www.nexusmods.com/valheim/mods/1571)
-* Thunderstore:
-  [https://thunderstore.io/c/valheim/p/Meldurson/AllTameableTamingOverhaul/](https://thunderstore.io/c/valheim/p/Meldurson/AllTameableTamingOverhaul/)
+* NexusMods: [https://www.nexusmods.com/valheim/mods/1571](https://www.nexusmods.com/valheim/mods/1571)
+* Thunderstore: [https://thunderstore.io/c/valheim/p/Meldurson/AllTameableTamingOverhaul/](https://thunderstore.io/c/valheim/p/Meldurson/AllTameableTamingOverhaul/)
 
 ### NeckTamingMod
-
-* Thunderstore:
-  [https://thunderstore.io/c/valheim/p/MintTeamRu/NeckTamingMod/](https://thunderstore.io/c/valheim/p/MintTeamRu/NeckTamingMod/)
+* Thunderstore: [https://thunderstore.io/c/valheim/p/MintTeamRu/NeckTamingMod/](https://thunderstore.io/c/valheim/p/MintTeamRu/NeckTamingMod/)
 
 ---
 
