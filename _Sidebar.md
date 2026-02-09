@@ -9,9 +9,10 @@
 
 ## Features
 
+- [[World‐Scoped Data Loading]]
 - [[Custom Procreation System]]
 - [[Egg & Offspring Progression System]]
-- [[World‐Scoped Data Loading]]
+- [[Creature Behavior & Interaction]]
 
 ---
 
