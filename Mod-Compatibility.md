@@ -37,12 +37,13 @@ Using them together may cause conflicts or duplicated behavior.
 If you want to use smaller but specific features instead of the whole OTAB package you should check them out.  
 
 ### Tames Follow
-* Thunderstore:
-  [https://thunderstore.io/c/valheim/p/OldManKatan/Tames_Follow/](https://thunderstore.io/c/valheim/p/OldManKatan/Tames_Follow/)
+* Thunderstore: [https://thunderstore.io/c/valheim/p/OldManKatan/Tames_Follow/](https://thunderstore.io/c/valheim/p/OldManKatan/Tames_Follow/)
 
 ### Beyond The Pen
-* NexusMods:
-  [https://www.nexusmods.com/valheim/mods/2991](https://www.nexusmods.com/valheim/mods/2991)
+* NexusMods: [https://www.nexusmods.com/valheim/mods/2991](https://www.nexusmods.com/valheim/mods/2991)
+
+### Procreation Plus
+* Thunderstore: [https://thunderstore.io/c/valheim/p/MaxFoxGaming/Procreation_Plus/](https://thunderstore.io/c/valheim/p/MaxFoxGaming/Procreation_Plus/)
 
 ---
 
