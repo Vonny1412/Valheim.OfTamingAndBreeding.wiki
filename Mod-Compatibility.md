@@ -11,22 +11,22 @@ The following mods are known to work together with OTAB.
 
 ### Seasons
 * OTAB adapts to modified durations where applicable.
-* NexusMods:
-  [https://www.nexusmods.com/valheim/mods/2654](https://www.nexusmods.com/valheim/mods/2654)
-* Thunderstore:
-  [https://thunderstore.io/c/valheim/p/shudnal/Seasons/](https://thunderstore.io/c/valheim/p/shudnal/Seasons/)
+* NexusMods: [https://www.nexusmods.com/valheim/mods/2654](https://www.nexusmods.com/valheim/mods/2654)
+* Thunderstore: [https://thunderstore.io/c/valheim/p/shudnal/Seasons/](https://thunderstore.io/c/valheim/p/shudnal/Seasons/)
 
 ### WackysDatabase
 * Required for late-registering of OTAB recipes.
-* NexusMods:
-  [https://www.nexusmods.com/valheim/mods/1825](https://www.nexusmods.com/valheim/mods/1825)
-* Thunderstore:
-  [https://thunderstore.io/c/valheim/p/WackyMole/WackysDatabase/](https://thunderstore.io/c/valheim/p/WackyMole/WackysDatabase/)
+* NexusMods: [https://www.nexusmods.com/valheim/mods/1825](https://www.nexusmods.com/valheim/mods/1825)
+* Thunderstore: [https://thunderstore.io/c/valheim/p/WackyMole/WackysDatabase/](https://thunderstore.io/c/valheim/p/WackyMole/WackysDatabase/)
 
 ### Creature Level & Loot Control (CLLC)
 * OTAB provides a lifecycle-aware CLLC inheritance system.
-* Thunderstore:
-  [https://thunderstore.io/c/valheim/p/Smoothbrain/CreatureLevelAndLootControl/](https://thunderstore.io/c/valheim/p/Smoothbrain/CreatureLevelAndLootControl/)
+* Thunderstore: [https://thunderstore.io/c/valheim/p/Smoothbrain/CreatureLevelAndLootControl/](https://thunderstore.io/c/valheim/p/Smoothbrain/CreatureLevelAndLootControl/)
+
+### WolfPack
+* Command a whole group of custom tames at once.
+* NexusMods: [https://www.nexusmods.com/valheim/mods/1549](https://www.nexusmods.com/valheim/mods/1549)
+* Thunderstore: [https://thunderstore.io/c/valheim/p/Neobotics/WolfPack/](https://thunderstore.io/c/valheim/p/Neobotics/WolfPack/)
 
 ---
 
