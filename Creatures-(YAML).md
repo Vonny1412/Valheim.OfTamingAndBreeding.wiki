@@ -105,7 +105,7 @@ Character:
   TamesCanAttackTames: Never
   TamesCanBeAttackedByTames: Never
   TamesCanAttackPlayer: Never
-  TamesStarvingDelay: 1800
+  TamesStarvingDelay: 3600
 ```
 
 ### Fields
@@ -144,7 +144,7 @@ Without a delay, `WhenStarving` would often feel unfair: a tame could start atta
 * **Hungry**: fed timer expired → creature searches for food (no OTAB hunger-aggression yet)
 * **Starving**: hungry for at least `TamesStarvingDelay` seconds → `WhenStarving` rules may apply
 
-**Default: `1800` seconds (one in-game day).**  
+**Default: `3600` seconds (two in-game days).**  
 This means dangerous tames must be fed at least once per day to remain calm.  
 
 ##### Value Semantics
@@ -257,7 +257,7 @@ Character:
 Character:
   TamesCanAttackTames: Never
   TamesCanBeAttackedByTames: WhenStarving
-  TamesStarvingDelay: 1800
+  TamesStarvingDelay: 3600
 ```
 
 * Creature itself never attacks
@@ -268,7 +268,7 @@ Character:
 ```yaml
 Character:
   TamesCanAttackPlayer: WhenStarving
-  TamesStarvingDelay: 1800
+  TamesStarvingDelay: 3600
 ```
 
 * Creature is friendly while fed
@@ -288,7 +288,7 @@ Example:
 Character:
   TamesCanAttackTames: WhenStarving
   TamesCanAttackPlayer: Never
-  TamesStarvingDelay: 1800
+  TamesStarvingDelay: 3600
 ```
 
 → Hungry creature attacks other tames,
