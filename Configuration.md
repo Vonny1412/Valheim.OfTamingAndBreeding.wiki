@@ -170,7 +170,7 @@ Colors can be specified as:
 (admin only) HoverShowPregnancy = true
 (admin only) HoverShowPregnancyTimer = true
 (admin only) HoverShowFedTimer = true
-(admin only) HoverShowFedTimerStarving = true
+(admin only) HoverShowHungryTimer = true
 (admin only) HoverProgressPrecision = 1
 
 (admin only) ShowEggGrowProgress = true
@@ -202,11 +202,11 @@ Controls whether the remaining pregnancy time is shown.
 
 ### HoverShowFedTimer
 
-Controls whether fed / starving timers are shown in hover text.
+Controls whether fed / hungry timers are shown in hover text.
 
-### HoverShowFedTimerStarving
+### HoverShowHungryTimer
 
-If enabled, the timer is also shown while the creature is starving (negative remaining time).
+If enabled, the timer is also shown while the creature is hungry (negative remaining time).
 
 ### HoverProgressPrecision
 
