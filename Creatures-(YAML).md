@@ -118,7 +118,7 @@ Character:
 | `TamesCanAttackTames`       | Controls when this creature may attack tamed creatures          |
 | `TamesCanBeAttackedByTames` | Controls when tamed creatures may attack this creature          |
 | `TamesCanAttackPlayer`      | Controls when this creature may attack players                  |
-| `TamesStarvingDelay`        | Delay (seconds) before WhenHungry aggression is allowed after feeding runs out |
+| `TamesStarvingDelay`        | Delay (seconds) before WhenStarving aggression is allowed after feeding runs out |
 
 ### `TamesCanAttackTames` / `TamesCanBeAttackedByTames` – Condition Enum
 
@@ -130,19 +130,19 @@ Both fields use the same **`Condition` enum** to describe *under which circumsta
 | ---------------- | --------------------------------------------------------------------- |
 | `Never` (0)      | The creature never attacks / is attacked by tamed creatures (default) |
 | `Always` (1)     | The creature always attacks / can be attacked by tamed creatures      |
-| `WhenHungry` (2) | The behavior applies only while the creature is hungry **(and past `TamesStarvingDelay`)** |
+| `WhenStarving` (2) | The behavior applies only while the creature is hungry **(and past `TamesStarvingDelay`)** |
 
 #### `TamesStarvingDelay` – Hunger Aggression Grace Period
 
-OTAB’s `WhenHungry` aggression rules are intentionally **not applied immediately** when a creature becomes hungry.  
+OTAB’s `WhenStarving` aggression rules are intentionally **not applied immediately** when a creature becomes hungry.  
 
 When a fed timer expires, there can be a short delay before the creature notices food on the ground or reaches it (search interval, pathing, distractions, etc.).  
-Without a delay, `WhenHungry` would often feel unfair: a tame could start attacking even though the player is already throwing food.  
+Without a delay, `WhenStarving` would often feel unfair: a tame could start attacking even though the player is already throwing food.  
 
 `TamesStarvingDelay` fixes this by introducing a **starving threshold**:  
 
 * **Hungry**: fed timer expired → creature searches for food (no OTAB hunger-aggression yet)
-* **Starving**: hungry for at least `TamesStarvingDelay` seconds → `WhenHungry` rules may apply
+* **Starving**: hungry for at least `TamesStarvingDelay` seconds → `WhenStarving` rules may apply
 
 **Default: `1800` seconds (one in-game day).**  
 This means dangerous tames must be fed at least once per day to remain calm.  
@@ -173,7 +173,7 @@ Controls **outgoing aggression**:
 * `Always`
   → This creature may attack tamed creatures **regardless of hunger state**.
 
-* `WhenHungry`
+* `WhenStarving`
   → This creature may attack tamed creatures **only while hungry and starving (see `TamesStarvingDelay`)**.
 
 > This is a **one-sided behavior**:
@@ -190,7 +190,7 @@ Controls **incoming aggression**:
 * `Always`
   → Tamed creatures may attack this creature normally.
 
-* `WhenHungry`
+* `WhenStarving`
   → Tamed creatures may attack this creature **only while hungry and starving (see `TamesStarvingDelay`)**.
 
 This allows fine-grained asymmetric setups, for example:
@@ -213,7 +213,7 @@ Controls **tamed creature → player aggression**.
 * `Always`
   → The creature may treat players as enemies at all times.
 
-* `WhenHungry`
+* `WhenStarving`
   → The creature may treat players as enemies **only while hungry and starving (see `TamesStarvingDelay`)**.
 
 #### Important Notes
@@ -232,7 +232,7 @@ Controls **tamed creature → player aggression**.
 
 ```yaml
 Character:
-  TamesCanAttackTames: WhenHungry
+  TamesCanAttackTames: WhenStarving
   TamesCanBeAttackedByTames: Never
 ```
 
@@ -256,7 +256,7 @@ Character:
 ```yaml
 Character:
   TamesCanAttackTames: Never
-  TamesCanBeAttackedByTames: WhenHungry
+  TamesCanBeAttackedByTames: WhenStarving
   TamesStarvingDelay: 1800
 ```
 
@@ -267,7 +267,7 @@ Character:
 
 ```yaml
 Character:
-  TamesCanAttackPlayer: WhenHungry
+  TamesCanAttackPlayer: WhenStarving
   TamesStarvingDelay: 1800
 ```
 
@@ -286,7 +286,7 @@ Example:
 
 ```yaml
 Character:
-  TamesCanAttackTames: WhenHungry
+  TamesCanAttackTames: WhenStarving
   TamesCanAttackPlayer: Never
   TamesStarvingDelay: 1800
 ```
