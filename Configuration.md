@@ -181,6 +181,8 @@ Colors can be specified as:
 (admin only) UseBetterSearchForFood = true
 (admin only) TamingSlowdownPerStar = 1.0
 (admin only) MourningResetsLovePoints = true
+(admin only) TamesStarvingDelay = 1800.0
+
 ```
 
 Policy settings define **server-side gameplay rules**.
@@ -301,6 +303,27 @@ The duration of the mourning period is controlled per creature via `PartnerReche
 Setting `PartnerRecheckSeconds` to `0` will disable the search for a new partner and also  
 the mourning process but may result in less pregnancies if multiple partners  
 are possible.  
+
+### TamesStarvingDelay
+
+When a tame’s feeding timer runs out, there can be a short delay before the creature finds  
+and eats new food (AI search interval, pathing, distractions, etc.).  
+If OTAB would trigger hunger aggression immediately at “not fed”, players would often have  
+**no fair chance** to react — the tame could start attacking even though food is already on  
+the ground and the tame simply hasn’t reached it yet.  
+
+`TamesStarvingDelay` exists to turn hunger aggression into a **punishment for neglect**, not a punishment for a few seconds of AI timing.
+
+#### What this setting does
+
+`TamesStarvingDelay` defines how long (in seconds) the last successful feeding must be in the past before OTAB’s hunger aggression is allowed to trigger.
+
+* If a tame is hungry but was fed recently, OTAB will **not** apply hunger aggression yet.
+* Only after the tame has been unfed for at least `TamesStarvingDelay` seconds, it is considered **starving**.
+* In the starving state, the configured `TamesCanAttack*` rules may take effect.
+
+**Default: 1800 seconds (one in-game day).**
+This means demanding or dangerous tames should be fed at least once per day to keep them calm.
 
 ---
 
