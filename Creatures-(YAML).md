@@ -130,7 +130,7 @@ Both fields use the same **`Condition` enum** to describe *under which circumsta
 | ---------------- | --------------------------------------------------------------------- |
 | `Never` (0)      | The creature never attacks / is attacked by tamed creatures (default) |
 | `Always` (1)     | The creature always attacks / can be attacked by tamed creatures      |
-| `WhenHungry` (2) | The behavior applies **only while the creature is not starving**      |
+| `WhenHungry` (2) | The behavior applies only while the creature is hungry **(and past `TamesStarvingDelay`)** |
 
 #### `TamesStarvingDelay` – Hunger Aggression Grace Period
 
@@ -174,7 +174,7 @@ Controls **outgoing aggression**:
   → This creature may attack tamed creatures **regardless of hunger state**.
 
 * `WhenHungry`
-  → This creature may attack tamed creatures only while it is hungry **and has been unfed for at least `TamesStarvingDelay` seconds**.
+  → This creature may attack tamed creatures **only while hungry and starving (see `TamesStarvingDelay`)**.
 
 > This is a **one-sided behavior**:
 > other tamed creatures do **not automatically retaliate** unless their own
@@ -191,7 +191,7 @@ Controls **incoming aggression**:
   → Tamed creatures may attack this creature normally.
 
 * `WhenHungry`
-  → Tamed creatures may attack this creature only while it is hungry **and has been unfed for at least `TamesStarvingDelay` seconds**.
+  → Tamed creatures may attack this creature **only while hungry and starving (see `TamesStarvingDelay`)**.
 
 This allows fine-grained asymmetric setups, for example:
 
@@ -214,7 +214,7 @@ Controls **tamed creature → player aggression**.
   → The creature may treat players as enemies at all times.
 
 * `WhenHungry`
-  → The creature may treat players as enemies only while it is hungry **and has been unfed for at least `TamesStarvingDelay` seconds**.
+  → The creature may treat players as enemies **only while hungry and starving (see `TamesStarvingDelay`)**.
 
 #### Important Notes
 
@@ -257,6 +257,7 @@ Character:
 Character:
   TamesCanAttackTames: Never
   TamesCanBeAttackedByTames: WhenHungry
+  TamesStarvingDelay: 1800
 ```
 
 * Creature itself never attacks
@@ -267,6 +268,7 @@ Character:
 ```yaml
 Character:
   TamesCanAttackPlayer: WhenHungry
+  TamesStarvingDelay: 1800
 ```
 
 * Creature is friendly while fed
@@ -286,6 +288,7 @@ Example:
 Character:
   TamesCanAttackTames: WhenHungry
   TamesCanAttackPlayer: Never
+  TamesStarvingDelay: 1800
 ```
 
 → Hungry creature attacks other tames,
