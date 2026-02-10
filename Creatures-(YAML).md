@@ -105,6 +105,7 @@ Character:
   TamesCanAttackTames: Never
   TamesCanBeAttackedByTames: Never
   TamesCanAttackPlayer: Never
+  TamesStarvingDelay: 1800
 ```
 
 ### Fields
@@ -117,7 +118,7 @@ Character:
 | `TamesCanAttackTames`       | Controls when this creature may attack tamed creatures          |
 | `TamesCanBeAttackedByTames` | Controls when tamed creatures may attack this creature          |
 | `TamesCanAttackPlayer`      | Controls when this creature may attack players                  |
-
+| `TamesStarvingDelay`        | Delay (seconds) before WhenHungry aggression is allowed after feeding runs out |
 
 ### `TamesCanAttackTames` / `TamesCanBeAttackedByTames` – Condition Enum
 
@@ -129,7 +130,29 @@ Both fields use the same **`Condition` enum** to describe *under which circumsta
 | ---------------- | --------------------------------------------------------------------- |
 | `Never` (0)      | The creature never attacks / is attacked by tamed creatures (default) |
 | `Always` (1)     | The creature always attacks / can be attacked by tamed creatures      |
-| `WhenHungry` (2) | The behavior applies **only while the creature is not fed**           |
+| `WhenHungry` (2) | The behavior applies **only while the creature is not starving**      |
+
+#### `TamesStarvingDelay` – Hunger Aggression Grace Period
+
+OTAB’s `WhenHungry` aggression rules are intentionally **not applied immediately** when a creature becomes hungry.  
+
+When a fed timer expires, there can be a short delay before the creature notices food on the ground or reaches it (search interval, pathing, distractions, etc.).  
+Without a delay, `WhenHungry` would often feel unfair: a tame could start attacking even though the player is already throwing food.  
+
+`TamesStarvingDelay` fixes this by introducing a **starving threshold**:  
+
+* **Hungry**: fed timer expired → creature searches for food (no OTAB hunger-aggression yet)
+* **Starving**: hungry for at least `TamesStarvingDelay` seconds → `WhenHungry` rules may apply
+
+**Default: `1800` seconds (one in-game day).**  
+This means dangerous tames must be fed at least once per day to remain calm.  
+
+##### Value Semantics
+
+| Value | Meaning                                                                |
+| ----- | ---------------------------------------------------------------------- |
+| `> 0` | Hunger aggression triggers only after this many seconds of being unfed |
+| `= 0` | Hunger aggression may trigger immediately when the fed timer expires   |
 
 #### Default Behavior
 
@@ -151,8 +174,7 @@ Controls **outgoing aggression**:
   → This creature may attack tamed creatures **regardless of hunger state**.
 
 * `WhenHungry`
-  → This creature may attack tamed creatures **only while it is hungry**
-  (i.e. not fed / fed timer expired).
+  → This creature may attack tamed creatures only while it is hungry **and has been unfed for at least `TamesStarvingDelay` seconds**.
 
 > This is a **one-sided behavior**:
 > other tamed creatures do **not automatically retaliate** unless their own
@@ -169,7 +191,7 @@ Controls **incoming aggression**:
   → Tamed creatures may attack this creature normally.
 
 * `WhenHungry`
-  → Tamed creatures may attack this creature **only while it is hungry**.
+  → Tamed creatures may attack this creature only while it is hungry **and has been unfed for at least `TamesStarvingDelay` seconds**.
 
 This allows fine-grained asymmetric setups, for example:
 
@@ -192,8 +214,7 @@ Controls **tamed creature → player aggression**.
   → The creature may treat players as enemies at all times.
 
 * `WhenHungry`
-  → The creature may treat players as enemies **only while hungry**
-  (i.e. fed timer expired).
+  → The creature may treat players as enemies only while it is hungry **and has been unfed for at least `TamesStarvingDelay` seconds**.
 
 #### Important Notes
 
