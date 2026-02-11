@@ -85,7 +85,7 @@ Examples include:
 
 * Tamed creatures attacking other tamed creatures
 * Tamed creatures attacking players
-* Conditional aggression (e.g. only when hungry)
+* Conditional aggression (e.g. only when starving)
 
 This enables scenarios like:
 
@@ -99,11 +99,177 @@ For aggressive creatures like Deathsquitos, OTAB can be configured so that:
 
 * They are tameable
 * They follow normal behavior when fed
-* They may attack players **only when hungry**
+* They may attack players **only when starving**
 
 This keeps them dangerous without making them uncontrollable.
 
 ---
+
+## Starvation as a Behavioral State (Not Just Hunger)
+
+OTAB introduces a distinction between **Hungry** and **Starving**.
+
+Vanilla Valheim only tracks whether a creature is fed or not.
+OTAB extends this with an additional state:
+
+* **Hungry** → fed timer expired (vanilla state)
+* **Starving** → hungry long enough that behavioral rules may change
+
+This allows hunger to become a **situational modifier**, not an immediate punishment.
+
+## Grace Period Model
+
+Starvation does not begin immediately after the fed timer expires.
+
+Instead, each creature defines a:
+
+```yaml
+StarvingGraceMultiplier: 5
+```
+
+Starving is calculated as:
+
+```
+StarvingAfter = now + FedDuration × (1 + StarvingGraceMultiplier)
+```
+
+This means:
+
+* Hunger begins when the fed timer ends
+* Starvation begins only after an additional grace period
+* The grace period scales naturally with the creature’s fed duration
+
+Example with vanilla values:
+
+* `FedDuration: 600`
+* `StarvingGraceMultiplier: 5`
+
+→ Starvation occurs after 3600 seconds (two in-game days)
+
+This makes starvation:
+
+* Predictable
+* Proportional to feeding frequency
+* Adjustable per creature
+
+---
+
+## Starvation Is Independent of Taming Restrictions
+
+Starvation timing is updated whenever a creature consumes food.
+
+Importantly:
+
+* Starvation state does **not** depend on `RequireFoodDroppedByPlayer`
+* Any consumed food affects starvation timing
+* Player-dropped restrictions only control:
+
+  * Taming progression
+  * Reproduction eligibility
+  * Fed timer reset logic
+
+This separation ensures:
+
+* Behavioral realism is preserved
+* Taming remains intentional
+* Starvation cannot be exploited via feeding edge cases
+
+A starving creature that finds food will calm down —
+regardless of who originally dropped it.
+
+---
+
+## MonsterAI vs AnimalAI: Different Responses to Starvation
+
+Starvation affects AI types differently.
+
+### MonsterAI Creatures
+
+For creatures using `MonsterAI`:
+
+* Starving aggression may trigger combat (`WhenStarving`)
+* If combat blocks feeding behavior,
+  OTAB allows food consumption to override combat
+* If food is successfully consumed, combat may end naturally
+
+This prevents deadlock scenarios such as:
+
+> Creature attacks because it is starving
+> Combat prevents eating
+> Creature remains permanently aggressive
+
+Instead, food can break the aggression cycle.
+
+---
+
+### AnimalAI Creatures
+
+Creatures using `AnimalAI` retain their natural behavior:
+
+* They may flee
+* They may panic
+
+This preserves:
+
+* Instinct-driven prey behavior
+* Natural variation between creature types
+
+As a result:
+
+* Monsters appear driven by hunger
+* Animals appear driven by instinct
+
+The difference is intentional.
+
+---
+
+## Starvation as a Composable Modifier
+
+Starvation by itself does nothing.
+
+It only has gameplay impact if paired with rules such as:
+
+```yaml
+TamesCanAttackPlayer: WhenStarving
+TamesCanAttackTames: WhenStarving
+```
+
+This makes starvation a **behavioral trigger**, not a hardcoded penalty.
+
+A creature can:
+
+* Become aggressive when starving
+* Remain socially restricted
+* Lose privileges
+* Potentially suffer health penalties (optional future extensions)
+
+Starvation is not a script.
+
+It is a condition other systems may react to.
+
+---
+
+## Why This Design Matters
+
+The goal is not to punish players for forgetting to feed creatures.
+
+The goal is to create creatures that:
+
+* React differently under stress
+* Change behavior situationally
+* Can be calmed intentionally
+* Require attention without constant micromanagement
+
+Feeding becomes:
+
+* A management tool
+* A social stabilizer
+* A behavioral reset mechanism
+
+Not merely a timer.
+
+---
+
 ## Environmental Constraints on Reproduction
 
 OTAB allows reproduction rules to depend on **environmental state** —
