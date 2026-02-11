@@ -105,7 +105,6 @@ Character:
   TamesCanAttackTames: Never
   TamesCanBeAttackedByTames: Never
   TamesCanAttackPlayer: Never
-  TamesStarvingDelay: 3600
 ```
 
 ### Fields
@@ -118,7 +117,6 @@ Character:
 | `TamesCanAttackTames`       | Controls when this creature may attack tamed creatures          |
 | `TamesCanBeAttackedByTames` | Controls when tamed creatures may attack this creature          |
 | `TamesCanAttackPlayer`      | Controls when this creature may attack players                  |
-| `TamesStarvingDelay`        | Delay (seconds) before WhenStarving aggression is allowed after feeding runs out |
 
 ### `TamesCanAttackTames` / `TamesCanBeAttackedByTames` – Condition Enum
 
@@ -130,36 +128,7 @@ Both fields use the same **`Condition` enum** to describe *under which circumsta
 | ---------------- | --------------------------------------------------------------------- |
 | `Never` (0)      | The creature never attacks / is attacked by tamed creatures (default) |
 | `Always` (1)     | The creature always attacks / can be attacked by tamed creatures      |
-| `WhenStarving` (2) | The behavior applies only while the creature is hungry **(and past `TamesStarvingDelay`)** |
-
-#### `TamesStarvingDelay` – Hunger Aggression Grace Period
-
-OTAB’s `WhenStarving` aggression rules are intentionally **not applied immediately** when a creature becomes hungry.  
-
-When a fed timer expires, there can be a short delay before the creature notices food on the ground or reaches it (search interval, pathing, distractions, etc.).  
-Without a delay, `WhenStarving` would often feel unfair: a tame could start attacking even though the player is already throwing food.  
-
-`TamesStarvingDelay` fixes this by introducing a **starving threshold**:  
-
-* **Hungry**: fed timer expired → creature searches for food (no OTAB hunger-aggression yet)
-* **Starving**: hungry for at least `TamesStarvingDelay` seconds → `WhenStarving` rules may apply
-
-**Default: `3600` seconds (two in-game days).**  
-This means dangerous tames must be fed at least once per day to remain calm.  
-
-##### Value Semantics
-
-| Value | Meaning                                                                |
-| ----- | ---------------------------------------------------------------------- |
-| `> 0` | Hunger aggression triggers only after this many seconds of being unfed |
-| `= 0` | Hunger aggression may trigger immediately when the fed timer expires   |
-
-#### Default Behavior
-
-If the field is **omitted or set to `Never`**, the creature behaves like vanilla Valheim tames:
-
-* no friendly fire
-* no inter-tame aggression
+| `WhenStarving` (2) | The behavior applies only while the creature is starving |
 
 ### Behavior Semantics
 
@@ -174,7 +143,7 @@ Controls **outgoing aggression**:
   → This creature may attack tamed creatures **regardless of hunger state**.
 
 * `WhenStarving`
-  → This creature may attack tamed creatures **only while hungry and starving (see `TamesStarvingDelay`)**.
+  → This creature may attack tamed creatures **only while hungry and starving**.
 
 > This is a **one-sided behavior**:
 > other tamed creatures do **not automatically retaliate** unless their own
@@ -191,7 +160,7 @@ Controls **incoming aggression**:
   → Tamed creatures may attack this creature normally.
 
 * `WhenStarving`
-  → Tamed creatures may attack this creature **only while hungry and starving (see `TamesStarvingDelay`)**.
+  → Tamed creatures may attack this creature **only while hungry and starving**.
 
 This allows fine-grained asymmetric setups, for example:
 
@@ -214,7 +183,7 @@ Controls **tamed creature → player aggression**.
   → The creature may treat players as enemies at all times.
 
 * `WhenStarving`
-  → The creature may treat players as enemies **only while hungry and starving (see `TamesStarvingDelay`)**.
+  → The creature may treat players as enemies **only while hungry and starving**.
 
 #### Important Notes
 
@@ -234,6 +203,9 @@ Controls **tamed creature → player aggression**.
 Character:
   TamesCanAttackTames: WhenStarving
   TamesCanBeAttackedByTames: Never
+Tameable:
+  FedDuration: 600
+  StarvingGraceMultiplier: 5
 ```
 
 * Skeleton is peaceful while fed
@@ -257,7 +229,9 @@ Character:
 Character:
   TamesCanAttackTames: Never
   TamesCanBeAttackedByTames: WhenStarving
-  TamesStarvingDelay: 3600
+Tameable:
+  FedDuration: 600
+  StarvingGraceMultiplier: 5
 ```
 
 * Creature itself never attacks
@@ -268,7 +242,9 @@ Character:
 ```yaml
 Character:
   TamesCanAttackPlayer: WhenStarving
-  TamesStarvingDelay: 3600
+Tameable:
+  FedDuration: 600
+  StarvingGraceMultiplier: 5
 ```
 
 * Creature is friendly while fed
@@ -288,7 +264,9 @@ Example:
 Character:
   TamesCanAttackTames: WhenStarving
   TamesCanAttackPlayer: Never
-  TamesStarvingDelay: 3600
+Tameable:
+  FedDuration: 600
+  StarvingGraceMultiplier: 5
 ```
 
 → Hungry creature attacks other tames,
@@ -373,6 +351,7 @@ Tameable:
   TamingTime: 1800
   FedDuration: 600
   Commandable: true
+  StarvingGraceMultiplier: 5
 ```
 
 ### Fields
@@ -382,6 +361,7 @@ Tameable:
 | `TamingTime`  | Time in seconds required to tame            |
 | `FedDuration` | Base fed duration (food may modify this)    |
 | `Commandable` | Allows player commands (follow, stay, etc.) |
+| `StarvingGraceMultiplier` | Additional hungry grace period multiplier before a creature becomes starving |
 
 ### Important
 
@@ -474,6 +454,58 @@ Result:
 
 If OTAB disables taming or feeding,
 the hover text and interaction hints are adjusted accordingly.
+
+### Hunger & Starving Aggression
+
+OTAB distinguishes between **Hungry** and **Starving** states.
+
+* **Hungry** → The fed timer has expired.
+* **Starving** → The creature has been hungry long enough that OTAB’s `WhenStarving` aggression rules may apply.
+
+`StarvingGraceMultiplier` defines how tolerant a creature is before entering the starving state.
+
+#### Formula
+
+```
+StarvingAfter = now + FedDuration × (1 + StarvingGraceMultiplier)
+```
+
+Where:
+
+* `FedDuration` is the creature’s current fed duration (after food modifiers).
+* `StarvingGraceMultiplier` defines additional hungry tolerance measured in fed-duration units.
+
+#### Default
+
+```yaml
+StarvingGraceMultiplier: 5
+```
+
+With vanilla `FedDuration: 600`, this results in:
+
+```
+600 × (1 + 5) = 3600 seconds
+```
+
+= **two in-game days** before the creature becomes starving.
+
+#### Value Semantics
+
+| Value | Result                                                        |
+| ----- | ------------------------------------------------------------- |
+| `0`   | Creature becomes starving immediately after fed timer expires |
+| `> 0` | Additional grace period proportional to fed duration          |
+| `< 0` | Not recommended (may produce undefined behavior)              |
+
+---
+
+### Interaction with `WhenStarving`
+
+The `StarvingGraceMultiplier` only matters if one of the following is enabled:
+
+* `TamesCanAttackPlayer: WhenStarving`
+* `TamesCanAttackTames: WhenStarving`
+* `TamesCanBeAttackedByTames: WhenStarving`
 
 ---
 
