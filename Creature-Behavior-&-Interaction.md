@@ -200,8 +200,6 @@ This prevents deadlock scenarios such as:
 
 Instead, food can break the aggression cycle.
 
----
-
 ### AnimalAI Creatures
 
 Creatures using `AnimalAI` retain their natural behavior:
