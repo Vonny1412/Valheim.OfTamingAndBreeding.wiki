@@ -53,7 +53,6 @@ Each state:
 
 * Is evaluated server-side
 * Is persisted via ZDOs
-* Can be paused, resumed or interrupted
 * Survives restarts without skipping steps
 
 This makes complex designs possible without fragile timing hacks.
