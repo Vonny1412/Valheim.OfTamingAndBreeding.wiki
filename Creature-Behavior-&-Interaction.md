@@ -194,9 +194,9 @@ For creatures using `MonsterAI`:
 
 This prevents deadlock scenarios such as:
 
-> Creature attacks because it is starving
-> Combat prevents eating
-> Creature remains permanently aggressive
+> Creature attacks because it is starving  
+> Combat prevents eating  
+> Creature remains permanently aggressive  
 
 Instead, food can break the aggression cycle.
 
