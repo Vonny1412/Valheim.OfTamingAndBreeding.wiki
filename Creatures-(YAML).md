@@ -205,7 +205,7 @@ Character:
   TamesCanBeAttackedByTames: Never
 Tameable:
   FedDuration: 600
-  StarvingGraceMultiplier: 5
+  StarvingGraceFactor: 5
 ```
 
 * Skeleton is peaceful while fed
@@ -231,7 +231,7 @@ Character:
   TamesCanBeAttackedByTames: WhenStarving
 Tameable:
   FedDuration: 600
-  StarvingGraceMultiplier: 5
+  StarvingGraceFactor: 5
 ```
 
 * Creature itself never attacks
@@ -244,7 +244,7 @@ Character:
   TamesCanAttackPlayer: WhenStarving
 Tameable:
   FedDuration: 600
-  StarvingGraceMultiplier: 5
+  StarvingGraceFactor: 5
 ```
 
 * Creature is friendly while fed
@@ -266,7 +266,7 @@ Character:
   TamesCanAttackPlayer: Never
 Tameable:
   FedDuration: 600
-  StarvingGraceMultiplier: 5
+  StarvingGraceFactor: 5
 ```
 
 → Hungry creature attacks other tames,
@@ -351,7 +351,7 @@ Tameable:
   TamingTime: 1800
   FedDuration: 600
   Commandable: true
-  StarvingGraceMultiplier: 5
+  StarvingGraceFactor: 5
 ```
 
 ### Fields
@@ -361,7 +361,7 @@ Tameable:
 | `TamingTime`  | Time in seconds required to tame            |
 | `FedDuration` | Base fed duration (food may modify this)    |
 | `Commandable` | Allows player commands (follow, stay, etc.) |
-| `StarvingGraceMultiplier` | Additional hungry grace period multiplier before a creature becomes starving |
+| `StarvingGraceFactor` | Additional hungry grace period multiplier before a creature becomes starving |
 
 ### Important
 
@@ -462,23 +462,23 @@ OTAB distinguishes between **Hungry** and **Starving** states.
 * **Hungry** → The fed timer has expired.
 * **Starving** → The creature has been hungry long enough that OTAB’s `WhenStarving` aggression rules may apply.
 
-`StarvingGraceMultiplier` defines how tolerant a creature is before entering the starving state.
+`StarvingGraceFactor` defines how tolerant a creature is before entering the starving state.
 
 #### Formula
 
 ```
-StarvingAfter = now + FedDuration × (1 + StarvingGraceMultiplier)
+StarvingAfter = now + FedDuration × (1 + StarvingGraceFactor)
 ```
 
 Where:
 
 * `FedDuration` is the creature’s current fed duration (after food modifiers).
-* `StarvingGraceMultiplier` defines additional hungry tolerance measured in fed-duration units.
+* `StarvingGraceFactor` defines additional hungry tolerance measured in fed-duration units.
 
 #### Default
 
 ```yaml
-StarvingGraceMultiplier: 5
+StarvingGraceFactor: 5
 ```
 
 With vanilla `FedDuration: 600`, this results in:
@@ -501,7 +501,7 @@ With vanilla `FedDuration: 600`, this results in:
 
 ### Interaction with `WhenStarving`
 
-The `StarvingGraceMultiplier` only matters if one of the following is enabled:
+The `StarvingGraceFactor` only matters if one of the following is enabled:
 
 * `TamesCanAttackPlayer: WhenStarving`
 * `TamesCanAttackTames: WhenStarving`
