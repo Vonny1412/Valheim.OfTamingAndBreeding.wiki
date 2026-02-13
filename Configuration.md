@@ -66,7 +66,7 @@ Accepted formats:
 
 ---
 
-# UI - Hud
+## UI - Hud
 
 These settings control percentage displays shown in the HUD.
 
@@ -104,7 +104,7 @@ Display-only setting — does not affect gameplay logic.
 
 ---
 
-# Server - Cache
+## Server - Cache
 
 These settings control OTAB’s world data caching system.  
 
@@ -188,7 +188,7 @@ Purpose:
 
 ---
 
-# Server - Gameplay
+## Server - Gameplay
 
 Server-authoritative gameplay rules.
 
@@ -284,7 +284,7 @@ Mourning timing is controlled via YAML (`PartnerRecheckSeconds`).
 
 ---
 
-# Server - Creature Level & Loot Control
+## Server - Creature Level & Loot Control
 
 Controls OTAB integration with
 **Creature Level & Loot Control (CLLC)**.
@@ -355,7 +355,7 @@ Maximum search radius (in meters) for effect inheritance checks.
 
 ---
 
-# Final Notes
+## Final Notes
 
 * Server settings are authoritative
 * Clients automatically receive synchronized gameplay values
