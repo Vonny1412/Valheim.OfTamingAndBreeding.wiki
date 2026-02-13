@@ -1,6 +1,3 @@
-
-# Vonny1412.OfTamingAndBreeding.cfg
-
 This page documents all configuration sections of  
 `Vonny1412.OfTamingAndBreeding.cfg`.  
 
@@ -11,7 +8,7 @@ Client-only UI settings are not synchronized.
 
 ---
 
-# UI - Hovertext
+## UI - Hovertext
 
 These settings control the display of creature and egg hover text.  
 They affect visual presentation only and do not change gameplay logic.  
