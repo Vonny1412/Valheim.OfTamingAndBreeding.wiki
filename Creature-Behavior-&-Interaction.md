@@ -124,13 +124,13 @@ Starvation does not begin immediately after the fed timer expires.
 Instead, each creature defines a:
 
 ```yaml
-StarvingGraceMultiplier: 5
+StarvingGraceFactor: 5
 ```
 
 Starving is calculated as:
 
 ```
-StarvingAfter = now + FedDuration × (1 + StarvingGraceMultiplier)
+StarvingAfter = now + FedDuration × (1 + StarvingGraceFactor)
 ```
 
 This means:
@@ -142,7 +142,7 @@ This means:
 Example with vanilla values:
 
 * `FedDuration: 600`
-* `StarvingGraceMultiplier: 5`
+* `StarvingGraceFactor: 5`
 
 → Starvation occurs after 3600 seconds (two in-game days)
 
