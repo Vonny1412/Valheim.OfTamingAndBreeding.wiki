@@ -285,7 +285,7 @@ MonsterAI:
   ConsumeSearchInterval: 4
   ConsumeItems:
     - Prefab: Raspberry
-      FedDurationMultiply: 1.2
+      FedDurationFactor: 1.2
 ```
 
 ### ConsumeItems
@@ -295,7 +295,7 @@ Each entry defines **valid food** for the creature.
 | Field                 | Description                                       |
 | --------------------- | ------------------------------------------------- |
 | `Prefab`              | Item prefab name                                  |
-| `FedDurationMultiply` | Multiplier applied to fed duration (OTAB feature) |
+| `FedDurationFactor` | Multiplier applied to fed duration (OTAB feature) |
 
 Notes:
 
