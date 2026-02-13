@@ -1,227 +1,101 @@
-This page documents the settings in `Vonny1412.OfTamingAndBreeding.cfg`.  
-These settings control **data caching, synchronization behavior, and gameplay policies**.  
-Clients automatically receive all required values from the server and should **not** modify them.  
+
+# Vonny1412.OfTamingAndBreeding.cfg
+
+This page documents all configuration sections of  
+`Vonny1412.OfTamingAndBreeding.cfg`.  
+
+The structure below matches the exact section names used in the config file.  
+
+Clients automatically receive all synchronized gameplay values from the server.  
+Client-only UI settings are not synchronized.  
 
 ---
 
-## Cache Settings
+# UI - Hovertext
 
-**Cache settings are Advanced**
-OTAB’s cache options are marked as **Advanced** in the in-game Configuration Manager. Enable the **Advanced** checkbox to make them visible.
-
-**Important notes**
-
-* Cache settings are **not synchronized** and are **read on world/server start**. Changing them while the server is running has no effect — restart the world/server.
-* `CacheFileCryptKey` only **obfuscates** the cache file and is **not secure encryption**. Do not use real passwords.
+These settings control the display of creature and egg hover text.  
+They affect visual presentation only and do not change gameplay logic.  
 
 ```
-[Cache]
-
-(admin only) WriteClientCacheFile = false
-(admin only) WriteServerCacheDebugFiles = false
-(admin only) CacheFileName = MyServer
-(hidden) CacheFileCryptKey = MySecretKey
+[UI - Hovertext]
 ```
 
-> The cache system is used to synchronize **world data** (creatures, eggs, offsprings and behavior rules) from the server to clients.
+### ShowLovePoints
 
-### WriteClientCacheFile
+Display accumulated love points in the creature hover text.
 
-```
-WriteClientCacheFile = false
-```
+### ShowPregnancy
 
-Controls whether clients store a local cache file.  
+Display pregnancy state in the hover text.
 
-* `true`: Clients save the received data to disk and reuse it on reconnect.
-* `false`: Clients always request the data from the server. No cache file is written; all data stays in memory.
+### ShowPregnancyTimer
 
-This should be set to true on Server.  
-Disabling the cache increases network traffic.  
+Display remaining pregnancy time in the hover text.
 
-### WriteServerCacheDebugFiles
+### ShowFedTimer
 
-```
-WriteServerCacheDebugFiles = false
-```
+Display fed/starving timer in hover text.
 
-Write debug files when creating cache file on server side.  
-This should also be set to true on Server.  
-Saving these debug files is a good way to cleanup the yaml data.
-
-### CacheFileName
-
-```
-CacheFileName = local-{world}-{seed}
-```
-
-Defines the **name of the cache file on the client**.  
-
-This value **does NOT need to match** the world name or the `Data` folder name.  
-Its purpose is to prevent cache collisions when connecting to multiple servers.  
-
-This value is **not a file path**.  
-It is used internally to construct the client-side cache location.  
-You should only set the name itself, without folders or file extensions.  
-
-Example: `CacheFileName = OTABTestServer` will result in following cache file:  
--> `BepInEx/cache/Vonny1412.OfTamingAndBreeding/OTABTestServer.cache`  
-
-**Recommendation:**  
-Use a unique name per server (e.g. server name or identifier).  
-
-#### CacheFileName Placeholders
-
-`CacheFileName` supports **dynamic placeholders** that are resolved on the server.
-
-Available placeholders:
-
-* `{world}`
-  Replaced with the current Valheim world name
-* `{seed}`
-  Replaced with the world seed name
-
-The resolved value is then used as the **cache file name on the client**.
-
-##### Examples
-
-`CacheFileName = local-{world}-{seed}`  
--> `BepInEx/cache/Vonny1412.OfTamingAndBreeding/local-NewWorld-E95BmcBNP5.cache`
-
-`CacheFileName = Private_{seed}`  
--> `BepInEx/cache/Vonny1412.OfTamingAndBreeding/Private_E95BmcBNP5.cache`
-
-### CacheFileCryptKey
-
-```
-CacheFileCryptKey = MySecretKey
-```
-
-Encryption key used to encrypt the cache file.
-
-Important notes:
-
-* The key is sent from server to client during connection
-* The key is **obfuscated**, not securely encrypted
-* Do **NOT** use private passwords or secrets
-
-This feature exists only to:
-
-* discourage casual inspection of cache files
-* make spoiling creature behavior harder
-
-It is **not** intended as strong security.
-
----
-
-## Hover & UI Settings
-
-```
-[HoverText]
-
-HoverShowSeconds = false
-HoverUseIngameTime = true
-
-HoverColorGood = #00FF00
-HoverColorNormal = #EEEEEE
-HoverColorBad = #FFA500
-```
-
-These settings control how timers and status information are displayed in creature and egg hover texts.  
-They affect **visual presentation only** and do not change gameplay logic.  
-
-### HoverShowSeconds
-
-Controls whether hover timers include seconds.  
-
-* `false`: Timers are shown in days / hours / minutes.
-* `true`: Timers also include seconds.
-
-Useful for testing, debugging or very precise timing feedback.  
-
-### HoverUseIngameTime
-
-Controls how time values are calculated for hover timers.  
-
-* `true`: Timers are formatted using Valheim's in-game day length.
-* `false`: Timers use real-world seconds.
-
-Recommended to keep enabled for consistency with in-game progression.  
-
-### HoverColorGood / Normal / Bad
-
-```
-HoverColorGood = #00FF00
-HoverColorNormal = #EEEEEE
-HoverColorBad = #FFA500
-```
-
-Defines the colors used for hover text states.
-
-* **Good** – positive or healthy states
-* **Normal** – neutral information
-* **Bad** – warnings or critical states
-
-Colors can be specified as:
-
-* Hex color values (`#RRGGBB`)
-* Named colors supported by Unity
-
----
-
-## Policy Settings
-
-```
-[Policy]
-
-(admin only) HoverShowLovePoints = true
-(admin only) HoverShowPregnancy = true
-(admin only) HoverShowPregnancyTimer = true
-(admin only) HoverShowFedTimer = true
-(admin only) HoverShowHungryTimer = true
-(admin only) HoverProgressPrecision = 1
-
-(admin only) ShowEggGrowProgress = true
-(admin only) ShowTamingProgress = true
-(admin only) ShowOffspringGrowProgress = true
-
-(admin only) RequireFoodDroppedByPlayer = true
-(admin only) UseBetterSearchForFood = true
-(admin only) TamingSlowdownPerStar = 1.0
-(admin only) MourningResetsLovePoints = true
-
-```
-
-Policy settings define **server-side gameplay rules**.
-Only the server administrator can change them.
-
-### HoverShowLovePoints
-
-Controls whether love points are shown in creature hover text.
-
-### HoverShowPregnancy
-
-Controls whether pregnancy status is shown in creature hover text.
-
-### HoverShowPregnancyTimer
-
-Controls whether the remaining pregnancy time is shown.
-
-### HoverShowFedTimer
-
-Controls whether fed / hungry timers are shown in hover text.
-
-### HoverShowHungryTimer
+### ShowHungryTimer
 
 If enabled, the timer is also shown while the creature is hungry (negative remaining time).
 
-### HoverProgressPrecision
+### ShowSeconds
 
-Controls the precision of all progress displays.  
-Lower values result in smoother updates but more frequent visual changes.  
-This affects display precision only and has no gameplay impact.  
+Include seconds in hover timers.  
 
-Acceptable values:
+* `false` → days / hours / minutes
+* `true` → days / hours / minutes / seconds
+
+### UseIngameTime
+
+Controls how timer values are formatted.  
+
+* `true` → uses Valheim in-game time
+* `false` → uses real-time seconds
+
+### ColorGood / ColorNormal / ColorBad
+
+Defines the colors used for hover text states.  
+
+* **Good** → positive or healthy states
+* **Normal** → neutral information
+* **Bad** → warnings or critical states
+
+Accepted formats:
+
+* Hex values (`#RRGGBB`)
+* Unity-supported color names
+
+---
+
+# UI - Hud
+
+These settings control percentage displays shown in the HUD.
+
+```
+[UI - Hud]
+```
+
+### ShowEggGrowProgress
+
+Display egg growth progress as a percentage next to the egg name.
+
+### ShowTamingProgress
+
+Display taming progress as a percentage next to the creature name.
+
+### ShowOffspringGrowProgress
+
+Display offspring growth progress as a percentage next to the creature name.
+
+### ProgressPrecision
+
+Controls rounding precision of all percentage displays.
+
+Lower values result in smoother percentage updates.
+
+Accepted values:
 
 ```
 1, 0.5, 0.25, 0.2, 0.1, 0.05,
@@ -229,62 +103,167 @@ Acceptable values:
 0.0025, 0.002, 0.001
 ```
 
-### ShowEggGrowProgress
+Display-only setting — does not affect gameplay logic.
 
-Displays egg growth progress as a percentage in the hover text.
+---
 
-### ShowTamingProgress
+# Server - Cache
 
-Displays taming progress of wild creatures as a percentage in the hover text.
+These settings control OTAB’s world data caching system.  
+  
+Cache settings are marked as **Advanced** in the in-game Configuration Manager.  
+Enable the **Advanced** checkbox to make them visible.  
 
-### ShowOffspringGrowProgress
+Important:
 
-Displays growth progress of offspring creatures as a percentage in the hover text.
+* Cache settings are **not synchronized**
+* They are **read on world/server start**
+* Changing them requires a restart
+
+```
+[Server - Cache]
+```
+
+### WriteClientCacheFile
+
+Allow clients to create and use a local OTAB cache file.
+
+* `true` → clients reuse cached data on reconnect
+* `false` → data is always requested from the server
+
+Disabling increases network traffic.
+
+---
+
+### WriteServerCacheFiles
+
+Write debug files on the server:
+
+* cleaned YAML data
+* unencrypted cache file
+
+Useful for debugging and data cleanup.
+
+---
+
+### CacheFileName
+
+Defines the cache file name used on the client.
+
+This is not a file path.
+It must not contain folders or file extensions.
+
+Example:
+
+```
+CacheFileName = local-{world}-{seed}
+```
+
+Results in:
+
+```
+BepInEx/cache/Vonny1412.OfTamingAndBreeding/local-NewWorld-Seed.cache
+```
+
+#### Supported placeholders
+
+* `{world}` → world name
+* `{seed}` → world seed
+
+Use a unique name per server to avoid cache collisions.
+
+---
+
+### CacheFileCryptKey
+
+Key used to obfuscate the cache file.
+
+Important:
+
+* The key is sent from server to client
+* This is NOT secure encryption
+* Do NOT use real passwords
+
+Purpose:
+
+* Discourage casual inspection
+* Make creature behavior less easily spoiled
+
+---
+
+# Server - Gameplay
+
+Server-authoritative gameplay rules.
+
+These settings are synchronized to all clients.
+Clients cannot override them.
+
+```
+[Server - Gameplay]
+```
+
+### DefaultStarvingGraceFactor
+
+Additional starving grace duration relative to fed duration.
+
+Calculation:
+
+```
+finalGrace = fedDuration + (fedDuration × factor)
+```
+
+---
+
+### GlobalFedDurationFactor
+
+Global multiplier applied to fed duration of tameable creatures.
+
+---
+
+### GlobalTamingTimeFactor
+
+Global multiplier applied to base taming time.
+
+---
+
+### GlobalGrowTimeFactor
+
+Global multiplier applied to:
+
+* egg growth time
+* offspring growth time
+
+---
 
 ### RequireFoodDroppedByPlayer
 
-Controls whether creatures can be fed using **world-spawned drops**.
+Controls whether only player-dropped food contributes to:
 
-* `true`
-  Only food **dropped by a player** can:
+* feeding
+* taming progress
+* breeding stimulation
 
-  * feed tameables
-  * progress taming
-  * stimulate breeding
-* `false`
-  World drops are allowed
+Prevents ecosystem-based auto-taming chains.
 
-Example behavior:
-
-* A wild wolf kills a deer
-* The deer drops meat
-* The wolf eats the meat
-
-If this setting is `true`, that meat **will not** contribute to taming or feeding.
-
-This prevents unintended taming chains and allows controlled ecosystems.
+---
 
 ### UseBetterSearchForFood
 
-Replaces Valheim's deterministic food search logic with a weighted system.  
-
-Instead of always choosing the nearest food item, nearby food is weighted  
-higher and distant food lower, with randomized selection.  
+Replaces deterministic food targeting with a weighted system.
 
 Result:
 
-* Less robotic movement
-* More natural feeding behavior
-* No synchronized animal patterns
+* more natural feeding behavior
+* reduced synchronized movement patterns
+
+---
 
 ### TamingSlowdownPerStar
 
-Slows down taming progress based on the creature's star level.  
+Reduces taming progress based on star level.
 
-This does **not** change the base taming time.  
-It only reduces how much progress is applied per update.  
+Formula:
 
-Formula:  
 ```
 progress /= (1 + stars × value)
 ```
@@ -295,26 +274,94 @@ Example (base time = 100s, value = 1.0):
 * 1★ → 200s
 * 2★ → 300s
 
-Set to `0` to disable this feature.
-
-### MourningResetsLovePoints
-
-Controls whether accumulated love points are reset when a creature  
-permanently loses its partner after the mourning period expires.  
-
-* `true`: Love points are reset, starting a fresh bonding process.
-* `false`: Existing love points are preserved, allowing faster bonding with a new partner.
-
-Note: This only applies when the mourning period actually expires.  
-The duration of the mourning period is controlled per creature via `PartnerRecheckSeconds` in YAML.  
-Setting `PartnerRecheckSeconds` to `0` will disable the search for a new partner and also  
-the mourning process but may result in less pregnancies if multiple partners  
-are possible.  
+Set to `0` to disable.
 
 ---
 
-## Notes
+### MourningResetsLovePoints
 
-* Clients automatically receive all policy and data values
-* Editing the config on clients has no effect
-* Server is always authoritative
+If enabled, love points are reset when the mourning period expires.
+
+Does not affect the mourning duration itself.
+Mourning timing is controlled via YAML (`PartnerRecheckSeconds`).
+
+---
+
+# Server - Creature Level & Loot Control
+
+Controls OTAB integration with
+**Creature Level & Loot Control (CLLC)**.
+
+These weights are relative probabilities.
+Higher values increase selection chance.
+Setting a weight to `0` disables that source.
+
+```
+[Server - Creature Level & Loot Control]
+```
+
+---
+
+## Infusion Weights
+
+### Infusion_WeightDirectParent
+
+Weight for inheriting infusion from the direct parent.
+
+### Infusion_WeightCurrentPartner
+
+Weight for inheriting infusion from the current breeding partner.
+
+### Infusion_WeightAnyNearby
+
+Weight for inheriting infusion from nearby eligible creatures within range.
+
+### Infusion_WeightRandomNew
+
+Weight for assigning a completely new random infusion.
+
+### Infusion_WeightNone
+
+Weight for applying no infusion.
+
+### Infusion_SearchRange
+
+Maximum search radius (in meters) for infusion inheritance checks.
+
+---
+
+## Effect Weights
+
+### Effect_WeightDirectParent
+
+Weight for inheriting effect from the direct parent.
+
+### Effect_WeightCurrentPartner
+
+Weight for inheriting effect from the current breeding partner.
+
+### Effect_WeightAnyNearby
+
+Weight for inheriting effect from nearby eligible creatures within range.
+
+### Effect_WeightRandomNew
+
+Weight for assigning a completely new random effect.
+
+### Effect_WeightNone
+
+Weight for applying no effect.
+
+### Effect_SearchRange
+
+Maximum search radius (in meters) for effect inheritance checks.
+
+---
+
+# Final Notes
+
+* Server settings are authoritative
+* Clients automatically receive synchronized gameplay values
+* UI settings are client-side only
+* Cache settings require restart
+* CLLC settings require CLLC mod to be installed
