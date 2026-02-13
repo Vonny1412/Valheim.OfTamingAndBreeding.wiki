@@ -11,7 +11,7 @@ OTAB’s cache options are marked as **Advanced** in the in-game Configuration M
 
 **Important notes**
 
-* Cache settings are **not synchronized** and are **read on world/server start**. Changing them while the server is running has no effect—restart the world/server.
+* Cache settings are **not synchronized** and are **read on world/server start**. Changing them while the server is running has no effect — restart the world/server.
 * `CacheFileCryptKey` only **obfuscates** the cache file and is **not secure encryption**. Do not use real passwords.
 
 ```
