@@ -110,7 +110,7 @@ Display-only setting — does not affect gameplay logic.
 # Server - Cache
 
 These settings control OTAB’s world data caching system.  
-  
+
 Cache settings are marked as **Advanced** in the in-game Configuration Manager.  
 Enable the **Advanced** checkbox to make them visible.  
 
