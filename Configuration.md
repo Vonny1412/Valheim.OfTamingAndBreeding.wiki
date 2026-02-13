@@ -6,6 +6,41 @@ Clients automatically receive all required values from the server and should **n
 
 ## Cache Settings
 
+Klar 🙂
+
+## (a) Cache-Beschreibungen glattziehen
+
+Ziel: gleiche Tonalität, keine „not synced“-Stichworte mitten drin, und klar: **nur beim Serverstart relevant**, **Advanced**.
+
+Vorschlag (1:1 austauschbar):
+
+* **WriteClientCacheFile**
+  **"Allow clients to create and use a local OTAB cache file. This setting is read on world/server start and is not synchronized during runtime."**
+
+* **WriteServerCacheFiles**
+  **"Write debug output on the server (cleaned YAML and an unencrypted cache file). This setting is read on world/server start and is not synchronized during runtime."**
+
+* **CacheFileName**
+  **"Template for the cache file name (server-resolved). Supports placeholders like {world} and {seed}. Read on world/server start and not synchronized during runtime."**
+
+* **CacheFileCryptKey**
+  **"Key used to obfuscate the cache contents. This is NOT secure encryption—do NOT use real passwords or personal secrets. Read on world/server start and not synchronized during runtime."**
+
+Wenn du es noch kürzer willst, kann man den letzten Satz überall auf denselben Satz reduzieren:
+**"Not synchronized; requires world/server restart."**
+
+---
+
+## (b) Wiki-Hinweis (kurz & verständlich)
+
+**Cache settings are Advanced**
+OTAB’s cache options are marked as **Advanced** in the in-game Configuration Manager. Enable the **Advanced** checkbox to make them visible.
+
+**Important notes**
+
+* Cache settings are **not synchronized** and are **read on world/server start**. Changing them while the server is running has no effect—restart the world/server.
+* `CacheFileCryptKey` only **obfuscates** the cache file and is **not secure encryption**. Do not use real passwords.
+
 ```
 [Cache]
 
