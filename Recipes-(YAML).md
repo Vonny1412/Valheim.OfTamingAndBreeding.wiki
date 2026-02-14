@@ -102,18 +102,3 @@ If a recipe does not work:
 
 1. Verify that WackysDatabase is installed
 2. Verify the YAML matches WackysDatabase format
-3. Test the recipe without OTAB involvement
-
----
-
-## Minimal Example
-
-```yml
-Name: BoarEggRecipe
-Item: BoarEgg
-CraftingStation: piece_workbench
-
-Requirements:
-  - Item: Wood
-    Amount: 5
-```
