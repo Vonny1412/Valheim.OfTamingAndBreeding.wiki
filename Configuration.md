@@ -124,17 +124,8 @@ Default value:
 default
 ```
 
-If OTAB cannot find:  
-
-```
-Data/<WorldName>/
-```
-
-it will automatically use:  
-
-```
-Data/<DefaultWorldDirectory>/
-```
+If OTAB cannot find: `Data/<WorldName>/`  
+it will automatically use: `Data/<DefaultWorldDirectory>/`  
 
 **Important Notes:**
 
@@ -153,13 +144,7 @@ However:
 
 > World folders directly inside `Data/` are never excluded by prefix.
 
-Example:  
-
-```
-Data/_default/
-```
-
-is still treated as a valid fallback folder.  
+`Data/_default/` is still treated as a valid fallback folder.  
 
 The underscore exclusion system only applies to content folders below the world level.  
 
