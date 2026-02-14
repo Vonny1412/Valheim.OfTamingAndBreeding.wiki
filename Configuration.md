@@ -104,6 +104,67 @@ Display-only setting — does not affect gameplay logic.
 
 ---
 
+## Server - Data
+
+Controls how OTAB resolves world data folders inside the `Data/` directory.  
+
+These settings are read on world/server start and are **not synchronized**.  
+
+```
+[Server - Data]
+```
+
+### DefaultWorldDirectory
+
+Defines the fallback world folder name used when no folder matching the current world name exists.
+
+Default value:
+
+```
+default
+```
+
+If OTAB cannot find:  
+
+```
+Data/<WorldName>/
+```
+
+it will automatically use:  
+
+```
+Data/<DefaultWorldDirectory>/
+```
+
+**Important Notes:**
+
+* This setting is read on world/server start.
+* Changing it requires a restart.
+* The fallback folder is only used if **no matching world folder exists**.
+* OTAB never loads multiple world folders at the same time.
+
+The underscore (`_`) prefix is used to exclude:  
+
+* files
+* category folders (`Creatures`, `Eggs`, etc.)
+* pack folders
+
+However:  
+
+> World folders directly inside `Data/` are never excluded by prefix.
+
+Example:  
+
+```
+Data/_default/
+```
+
+is still treated as a valid fallback folder.  
+
+The underscore exclusion system only applies to content folders below the world level.  
+
+---
+
 ## Server - Cache
 
 These settings control OTAB’s world data caching system.  
