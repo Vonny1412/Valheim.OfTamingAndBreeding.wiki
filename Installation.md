@@ -140,18 +140,18 @@ Alternatively, you can use a fallback folder:
 
 ```
 Data/
-└── __default/
+└── default/
 ```
 
-If **no folder matching the current world name exists**, `__default` is used automatically.
+If **no folder matching the current world name exists**, `default` is used automatically.
 
-The `__default` folder is only loaded if **no folder matching the current world name exists**.  
+The `default` folder is only loaded if **no folder matching the current world name exists**.  
 
 The mod will **never load multiple world folders at the same time**.  
-Either the world-specific folder *or* `__default` is used.  
+Either the world-specific folder *or* `default` is used.  
 
-This makes `__default` useful as a fallback, or for setups where the same data should be used for all worlds.  
-For singleplayer or servers that always run a single world, using only `__default` is perfectly valid.  
+This makes `default` useful as a fallback, or for setups where the same data should be used for all worlds.  
+For singleplayer or servers that always run a single world, using only `default` is perfectly valid.  
 
 ---
 
