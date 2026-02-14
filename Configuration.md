@@ -17,6 +17,10 @@ They affect visual presentation only and do not change gameplay logic.
 [UI - Hovertext]
 ```
 
+### ShowConsumeItems
+
+Show consumeable items in creature hover text.
+
 ### ShowLovePoints
 
 Display accumulated love points in the creature hover text.
