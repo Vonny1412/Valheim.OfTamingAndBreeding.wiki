@@ -13,19 +13,23 @@ OTAB does **not define its own recipe model**.
 
 Recipe files must follow the structure defined by **WackysDatabase (`RecipeData`)**.  
 
-Example (simplified):  
+Example:  
 
 ```yml
-Name: MyRecipe
-Item: BoarEgg
-CraftingStation: piece_workbench
-MinStationLevel: 1
-
-Requirements:
-  - Item: Wood
-    Amount: 5
-  - Item: Resin
-    Amount: 2
+name: Recipe_OTAB_UnquietBones
+clonePrefabName: OTAB_UnquietBones
+craftingStation: $piece_workbench
+minStationLevel: 1
+maxStationLevelCap: 
+repairStation: 
+amount: 1
+disabled: false
+disabledUpgrade: false
+requireOnlyOneIngredient: false
+upgrade_reqs: []
+reqs:
+- BoneFragments:25:25
+- TrophySkeleton:1:0
 ```
 
 The exact structure and supported fields are defined by WackysDatabase.  
