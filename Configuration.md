@@ -201,34 +201,100 @@ Clients cannot override them.
 
 ### DefaultStarvingGraceFactor
 
-Additional starving grace duration relative to fed duration.
+Global fallback value for `StarvingGraceFactor`.  
 
-Calculation:
+This value is used when:  
+
+* a creature is **not modified by OTAB**, or
+* the creature’s YAML does **not define `StarvingGraceFactor`**
+
+Calculation:  
 
 ```
-finalGrace = fedDuration + (fedDuration × factor)
+StarvingAfter = fedDuration × (1 + factor)
+```
+
+Where:  
+
+* `fedDuration` is the creature’s effective fed duration
+* `factor` is either:
+  * the creature-specific `StarvingGraceFactor`, or
+  * this global default value
+
+**Practical Meaning:**
+
+Defines how long a creature remains in the **Hungry** state before entering the **Starving** state.  
+
+* `0` → becomes Starving immediately after fed timer expires
+* `> 0` → adds proportional tolerance based on fed duration
+* higher values → much longer grace period
+
+Example (FedDuration = 600, factor = 5):  
+
+```
+600 × (1 + 5) = 3600 seconds
 ```
 
 ---
 
 ### GlobalFedDurationFactor
 
-Global multiplier applied to fed duration of tameable creatures.
+Multiplies a creature’s **FedDuration** (how long it stays “fed” after eating).
+This change applies **immediately** because Valheim checks hunger like this:
+
+* A creature is hungry when: `now - lastFeeding > fedDuration`
+
+**Practical impact**
+
+* Increasing the factor makes animals stay fed longer.
+* Decreasing the factor can make animals become **Hungry / Starving earlier** (or immediately if they’re already close to the threshold).
+
+**Runtime note**
+
+* Safe to change during runtime, but expect immediate state changes (hover text and behavior may update right away).
 
 ---
 
 ### GlobalTamingTimeFactor
 
-Global multiplier applied to base taming time.
+Multiplies the base **TamingTime** used for taming progress.
+This change applies **immediately**, but can have **surprising effects** because Valheim computes “tameness” based on remaining time relative to `m_tamingTime`:
+
+* `tameness = (1 - clamp01(remainingTime / tamingTime)) * 100`
+
+**Practical impact**
+
+* Increasing the factor slows taming globally.
+* **Decreasing** the factor can cause animals that are currently being tamed to **finish instantly** on the next taming update tick (because `remainingTime / tamingTime` suddenly becomes small).
+
+**Recommendation**
+
+* If you want to avoid sudden completions, don’t drastically reduce this value while taming is in progress.
 
 ---
 
 ### GlobalGrowTimeFactor
 
-Global multiplier applied to:
+Multiplies growth timers for:
 
-* egg growth time
-* offspring growth time
+* **EggGrow** (egg hatching)
+* **Growup** (offspring growing into adult prefabs)
+
+This change applies **immediately**, and can trigger instant growth if the new grow time is below the already elapsed time.
+
+**Why**
+
+* Growup checks: `timeSinceSpawned > growTime`
+* EggGrow checks: `nowSeconds > growStart + growTime`
+
+**Practical impact**
+
+* Increasing the factor slows hatching / growing globally.
+* **Decreasing** the factor can cause eggs or offsprings to **hatch/grow instantly** on the next update.
+
+**Note**
+
+* Eggs only progress when stack size is **exactly 1** (Valheim behavior).
 
 ---
 
