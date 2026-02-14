@@ -1,335 +1,380 @@
-This page documents the `Creatures` YAML format used by **Of Taming and Breeding (OTAB)**.  
+This page documents the `Eggs` YAML format used by **Of Taming and Breeding (OTAB)**.
 
-Each creature is defined by one YAML file per prefab.  
-The filename (without `.yml`) must match the prefab name.  
+One YAML file corresponds to **one egg prefab**.  
+The filename (without `.yml`) must match the egg prefab name.  
 
 Example:  
 
 ```
-Data/MyWorld/MeadowsPack/Creatures/Boar.yml
+Data/MyWorld/Eggs/ChickenEgg.yml
 ```
 
 ---
 
 ## YAML Structure
 
-```yaml
+```yml
+Clone:
+  From:
+
 Components:
-  Character: Patch
-  MonsterAI: Patch
-  Tameable: Inherit
-  Procreation: Inherit
+  Item:
+  Floating:
+  EggGrow:
 
-Character:
-  Group:
-  GroupWhenTamed:
-  TamesStickToFaction:
-  TamesCanAttackTames:
-  TamesCanBeAttackedByTames:
-  TamesCanAttackPlayer:
+Item:
+  Name:
+  Description:
+  ItemType:
+  Weight:
+  MaxStackSize:
+  MaxQuality:
+  Teleportable:
+  Value:
 
-MonsterAI:
-  ConsumeRange:
-  ConsumeSearchRange:
-  ConsumeSearchInterval:
-  ConsumeItems:
-    - Prefab:
-      FedDurationFactor:
+  ItemTintRgb:
+  ParticlesTintRgb:
+  LightsTintRgb:
+  LightsScale:
+  DisableParticles:
 
-Tameable:
-  TamingTime:
-  FedDuration:
-  Commandable:
-  StarvingGraceFactor:
+  Scale:
+  ScaleByQuality:
+  ScaleWeightByQuality:
 
-Procreation:
-  PregnancyChance:
-  PregnancyDuration:
-  RequiredLovePoints:
-  MaxCreatures:
-  ExtraSiblingChance:
-  MaxSiblingsPerPregnancy:
-  PartnerRecheckSeconds:
-  ProcreateWhileSwimming:
-  MaxCreaturesCountPrefabs:
+Floating:
+  WaterLevelOffset:
 
-  Partner:
-    - Prefab:
-      Weight:
+EggGrow:
+  GrowTime:
+  UpdateInterval:
+  RequireNearbyFire:
+  RequireUnderRoof:
+  RequireCoverPercentige:
+  RequireAnyBiome:
+    - <Biome>
+  RequireLiquid:
+  RequireLiquidDepth:
 
-  Offspring:
+  Grown:
     - Prefab:
       Weight:
-      NeedPartner:
-      NeedPartnerPrefab:
-      LevelUpChance:
-      MaxLevel:
+      Tamed:
+      ShowHatchEffect:
 ```
 
-Sections are optional.  
+All sections are optional.  
 Behavior depends on the `Components` configuration.  
+
+---
+
+## Clone
+
+```yml
+Clone:
+  From: ChickenEgg
+```
+
+If the egg prefab **does not exist**, OTAB can create it by cloning an existing item prefab.  
+
+* If the prefab already exists, `Clone` is ignored.
+* If the prefab does not exist, `Clone.From` is required.
 
 ---
 
 ## Components
 
-Controls how OTAB handles Unity components.  
-
-```yaml
+```yml
 Components:
-  Character: Patch
-  MonsterAI: Patch
-  Tameable: Inherit
-  Procreation: Inherit
+  Item: Patch
+  Floating: Inherit
+  EggGrow: Patch
 ```
 
-* `Character` and `MonsterAI` cannot be removed.
-* `Tameable` and `Procreation` can be removed (if possible).
-* If a component is set to `Patch`, the matching section must exist.
-* If a section exists but the component is set to `Inherit`, the section is ignored.
+Controls whether OTAB patches the egg prefab or keeps the original behavior.  
 
 ### Values
 
-| Value   | Meaning                       |
-| ------- | ----------------------------- |
-| Patch   | Apply YAML data               |
-| Inherit | Keep original prefab behavior |
-| Remove  | Remove component (if allowed) |
+| Value   | Meaning                               |
+| ------- | ------------------------------------- |
+| Patch   | Apply YAML data (only fields you set) |
+| Inherit | Keep original prefab behavior         |
+| Remove  | Remove component (if allowed)         |
 
-Defaults if omitted:  
+### Notes
 
-* Character → Patch
-* MonsterAI → Patch
-* Tameable → Inherit
-* Procreation → Inherit
-
----
-
-## Character
-
-```yaml
-Character:
-  Group:
-  GroupWhenTamed:
-  TamesStickToFaction:
-  TamesCanAttackTames:
-  TamesCanBeAttackedByTames:
-  TamesCanAttackPlayer:
-```
-
-### Fields
-
-| Field                     | Description                       |
-| ------------------------- | --------------------------------- |
-| Group                     | Character group while wild        |
-| GroupWhenTamed            | Character group after taming      |
-| TamesStickToFaction       | Prevent faction switching         |
-| TamesCanAttackTames       | Controls tame → tame aggression   |
-| TamesCanBeAttackedByTames | Controls incoming tame aggression |
-| TamesCanAttackPlayer      | Controls tame → player aggression |
-
-`TamesCanAttackTames`, `TamesCanBeAttackedByTames`, and `TamesCanAttackPlayer` use:  
-
-* Never
-* Always
-* WhenStarving
-
-Important Notes:  
-
-* These only apply while the creature is tamed.
-* Vanilla Valheim filters (group, faction, aggravated state, etc.) are **still respected**
-* OTAB temporarily adjusts the internal tame-state **only during enemy evaluation**, ensuring full compatibility
-* Outgoing (`TamesCanAttackTames`) and incoming (`TamesCanBeAttackedByTames`) aggression are independent and can be asymmetric.
-* `TamesCanAttackTames` and `TamesCanAttackPlayer` are evaluated independently.
+* If a component is set to `Patch`, the matching section must exist.
+* If a section exists but the component is set to `Inherit`, the section is ignored.
+* `Floating` and `EggGrow` can be removed (if allowed). (`Item` cannot.)
 
 ---
 
-## MonsterAI
+## Item
 
-```yaml
-MonsterAI:
-  ConsumeRange:
-  ConsumeSearchRange:
-  ConsumeSearchInterval:
-  ConsumeItems:
-    - Prefab:
-      FedDurationFactor:
+Defines the egg as an item (name, stack size, tooltip, tinting, scaling, etc.).  
+
+```yml
+Item:
+  Name: $item_chicken_egg
+  Description: $item_chicken_egg_description
+  ItemType: Consumable
+  Weight: 1
+  MaxStackSize: 20
+  Teleportable: true
+  Value: 0
+
+  ItemTintRgb: "#FFFFFF"
+  ParticlesTintRgb: "#FFFFFF"
+  LightsTintRgb: "#FFFFFF"
+  LightsScale: 1
+  DisableParticles: false
+
+  Scale: 1.0
+  ScaleByQuality: 0.0
+  ScaleWeightByQuality: 0.0
 ```
 
-### Fields
+### Common Fields
 
-| Field                 | Description                       |
-| --------------------- | --------------------------------- |
-| ConsumeRange          | Distance required to consume food |
-| ConsumeSearchRange    | Radius for searching food         |
-| ConsumeSearchInterval | Seconds between searches          |
-| ConsumeItems          | Allowed food items                |
+| Field          | Description                                                   |
+| -------------- | ------------------------------------------------------------- |
+| `Name`         | Item name (can be a localization key)                         |
+| `Description`  | Item description (can be a localization key)                  |
+| `ItemType`     | Valheim item type (string enum, e.g. `Misc`, `Consumable`, …) |
+| `Weight`       | Item weight                                                   |
+| `Value`        | Trader value                                                  |
+| `Teleportable` | Whether the item can be teleported                            |
+| `MaxStackSize` | Maximum stack size                                            |
+| `MaxQuality`   | Maximum quality level                                         |
 
-`ConsumeItems: null` → keep vanilla list  
-`ConsumeItems: []` → eats nothing  
+### MaxStackSize for upgradeable eggs
 
-AnimalAI prefabs are automatically supported.  
-If a prefab uses `AnimalAI` instead of `MonsterAI` and `Components.MonsterAI: Patch` is set,  
-OTAB injects an internal MonsterAI-compatible wrapper so the `MonsterAI` YAML works for animals and monsters alike.  
+If an egg item is **upgradeable** (has quality levels and can be upgraded), its `MaxStackSize` should be `1`.
 
-`FedDurationFactor` is an OTAB multiplier applied to the creature's fed duration.  
+```yml
+Item:
+  MaxQuality: 3
+  MaxStackSize: 1
+```
+
+Reason: vanilla Valheim can upgrade an entire stack while charging only once, which would upgrade many eggs for the cost of one.
+
+### Tinting
+
+The following fields tint visuals:
+
+* `ItemTintRgb`
+* `ParticlesTintRgb`
+* `LightsTintRgb`
+
+`LightsScale` scales light range (use `0` to disable lights).
+`DisableParticles` disables particle renderers.
+
+Tinting also affects the item icon (a tinted icon is generated automatically).
+
+#### Tint value formats
+
+All `*TintRgb` fields support **two equivalent formats**:
+
+**RGB integer values**
+
+```yml
+ItemTintRgb: 152, 217, 95
+```
+
+**Hex color**
+
+```yml
+ItemTintRgb: "#ffcc00"
+```
+
+Both formats produce identical results.
+
+### Scaling
+
+* `Scale` is handled by OTAB scaling logic.
+* `ScaleByQuality` and `ScaleWeightByQuality` affect Valheim’s built-in quality scaling behavior.
 
 ---
 
-## Tameable
+## Floating
 
-```yaml
-Tameable:
-  TamingTime:
-  FedDuration:
-  Commandable:
-  StarvingGraceFactor:
-```
-
-* If `Components.Tameable` is set to `Patch`, a `Tameable` section must exist.
-
-### Fields
-
-| Field               | Description                    |
-| ------------------- | ------------------------------ |
-| TamingTime          | Seconds required to tame       |
-| FedDuration         | Base fed duration              |
-| Commandable         | Enables follow / stay commands |
-| StarvingGraceFactor | Additional hungry tolerance    |
-
-### Value Semantics
-
-For `TamingTime` and `FedDuration`:
-
-| Value | Meaning          |
-| ----- | ---------------- |
-| > 0   | Enabled          |
-| = 0   | Instant behavior |
-| < 0   | Disabled         |
-
-Negative values disable the feature without removing the component.  
-
-* OTAB does not remove the `Tameable` component when values are negative. This keeps command handling and internal AI logic intact.
-* UI and interaction hints are adjusted so they match the disabled gameplay rules.
-
-### StarvingGraceFactor
-
-```
-StarvingAfter = FedDuration × (1 + StarvingGraceFactor)
-```
-
-Defines additional time before the creature becomes starving.  
-
----
-
-## Procreation
-
-```yaml
-Procreation:
-  PregnancyChance:
-  PregnancyDuration:
-  RequiredLovePoints:
-  MaxCreatures:
-  ExtraSiblingChance:
-  MaxSiblingsPerPregnancy:
-  PartnerRecheckSeconds:
-  ProcreateWhileSwimming:
-  MaxCreaturesCountPrefabs:
-
-  Partner:
-    - Prefab:
-      Weight:
-
-  Offspring:
-    - Prefab:
-      Weight:
-      NeedPartner:
-      NeedPartnerPrefab:
-      LevelUpChance:
-      MaxLevel:
-```
-
-### Root Fields
-
-| Field                    | Description                          |
-| ------------------------ | ------------------------------------ |
-| PregnancyChance          | Chance per update to start pregnancy |
-| PregnancyDuration        | Seconds until birth                  |
-| RequiredLovePoints       | Required bonding level               |
-| MaxCreatures             | Population cap                       |
-| ExtraSiblingChance       | Chance for additional sibling        |
-| MaxSiblingsPerPregnancy  | Maximum siblings                     |
-| PartnerRecheckSeconds    | Time before abandoning partner       |
-| ProcreateWhileSwimming   | Allow breeding in water              |
-| MaxCreaturesCountPrefabs | Count multiple prefabs together      |
-
----
-
-### Procreation.Partner
-
-```yaml
-Partner:
-  - Prefab:
-    Weight:
-```
-
-* If offspring requires a partner (`NeedPartner: true`), the partner list must not be empty.
-* Even for same-species breeding, the prefab must be listed explicitly.
-
-#### Fields
-
-| Field             | Description                  |
-| ----------------- | ---------------------------- |
-| Prefab            | Partner prefab               |
-| Weight            | Selection weight             |
-
-Defines valid breeding partners.  
-
-Weights are relative probabilities.  
-
-If partner-based breeding is required, this list must not be empty.  
-
----
-
-### Procreation.Offspring
-
-```yaml
-Offspring:
-  - Prefab:
-    Weight:
-    NeedPartner:
-    NeedPartnerPrefab:
-    LevelUpChance:
-    MaxLevel:
-```
-
-* `NeedPartnerPrefab` is only needed when you want to restrict an offspring to a specific partner, despite multiple partners being possible.
-* If `NeedPartner` is true and no valid partner is available, no procreation will occur.
-
-#### Fields
-
-| Field             | Description                  |
-| ----------------- | ---------------------------- |
-| Prefab            | Offspring prefab             |
-| Weight            | Selection weight             |
-| NeedPartner       | Requires partner             |
-| NeedPartnerPrefab | Restrict to specific partner |
-| LevelUpChance     | Chance to gain +1 level      |
-| MaxLevel          | Maximum level                |
-
----
-
-# Minimal Example
-
-```yaml
+```yml
 Components:
-  Tameable: Patch
-  Procreation: Patch
+  Floating: Patch
 
-Tameable:
-  TamingTime: 1200
+Floating:
+  WaterLevelOffset: 0.5
+```
 
-Procreation:
-  Offspring:
-    - Prefab: Boar_piggy
+Controls whether the egg **floats on water** instead of sinking.  
+
+### Fields
+
+| Field              | Description                               |
+| ------------------ | ----------------------------------------- |
+| `WaterLevelOffset` | Vertical offset relative to water surface |
+
+Notes:  
+
+* Start with `0.5` and tweak (mesh/pivot/scale differ per prefab).
+* This is intentionally trial-and-error.
+
+---
+
+## EggGrow
+
+Controls how the egg hatches over time.  
+
+```yml
+EggGrow:
+  GrowTime: 1800
+  UpdateInterval: 10
+
+  RequireNearbyFire: true
+  RequireUnderRoof: false
+  RequireCoverPercentige: 0.0
+
+  RequireAnyBiome:
+    - Meadows
+    - BlackForest
+  RequireLiquid: Water
+  RequireLiquidDepth: 0.0
+
+  Grown:
+    - Prefab: Chicken
+      Weight: 1
+      Tamed: true
+      ShowHatchEffect: true
+```
+
+Important:  
+
+* Eggs only grow while the **stack size is exactly 1**. Stacked eggs do not progress until separated.
+
+### Fields
+
+| Field                    | Description                                                 |
+| ------------------------ | ----------------------------------------------------------- |
+| `GrowTime`               | Time in seconds until hatching                              |
+| `UpdateInterval`         | Update interval in seconds                                  |
+| `RequireNearbyFire`      | Requires nearby fire to progress                            |
+| `RequireUnderRoof`       | Requires roof/cover                                         |
+| `RequireCoverPercentige` | Required cover percentage (0..1)                            |
+| `RequireAnyBiome`        | Only grows if located in any listed biome (OTAB)            |
+| `RequireLiquid`          | Only grows in the specified liquid (`Water` / `Tar`) (OTAB) |
+| `RequireLiquidDepth`     | Minimum depth below liquid surface required (OTAB)          |
+
+### RequireAnyBiome
+
+```yml
+RequireAnyBiome:
+  - Swamp
+  - Mistlands
+```
+
+If omitted or `null`, biome does not matter.  
+
+`RequireAnyBiome` use Valheim’s `Heightmap.Biome` enum values:  
+
+* Meadows
+* BlackForest
+* Swamp
+* Mountain
+* Plains
+* Mistlands
+* AshLands
+* DeepNorth
+* Ocean
+
+### RequireLiquid / RequireLiquidDepth
+
+```yml
+RequireLiquid: Water
+RequireLiquidDepth: 1.5
+```
+
+* `RequireLiquidDepth` is how far **below the surface** the egg must be.
+* `0` means: must be in liquid, depth doesn’t matter.
+
+Supported liquids:
+
+* `Water`
+* `Tar`
+
+---
+
+### EggGrow.Grown
+
+Defines what the egg can hatch into. OTAB selects one entry using **weighted random selection**.  
+
+```yml
+Grown:
+  - Prefab: Chicken
+    Weight: 1
+    Tamed: true
+    ShowHatchEffect: true
+```
+
+Notes:  
+
+* The selected `Grown` entry is chosen **once per egg** and stored internally (persistent, not rerolled every update).
+* Egg **item quality is transferred** to the spawned prefab (creature level or item quality, depending on prefab type).
+
+#### Fields
+
+| Field             | Description                               |
+| ----------------- | ----------------------------------------- |
+| `Prefab`          | Prefab to spawn (creature or item)        |
+| `Weight`          | Selection weight (higher = more likely)   |
+| `Tamed`           | Whether spawned creatures should be tamed |
+| `ShowHatchEffect` | Whether hatch effects should be shown     |
+
+---
+
+## Minimal Examples
+
+### Patch an existing egg
+
+```yml
+Components:
+  Item: Inherit
+  Floating: Inherit
+  EggGrow: Patch
+
+EggGrow:
+  GrowTime: 1200
+  Grown:
+    - Prefab: Chicken
+      Weight: 1
+      Tamed: true
+      ShowHatchEffect: true
+```
+
+### Create a new egg via cloning
+
+```yml
+Clone:
+  From: ChickenEgg
+
+Components:
+  Item: Patch
+  Floating: Patch
+  EggGrow: Patch
+
+Item:
+  Name: $my_custom_egg
+  MaxStackSize: 50
+  ItemTintRgb: "#FF66AA"
+
+Floating:
+  WaterLevelOffset: 0.66
+
+EggGrow:
+  GrowTime: 2400
+  Grown:
+    - Prefab: Boar
+      Weight: 1
+      Tamed: true
+      ShowHatchEffect: true
 ```
