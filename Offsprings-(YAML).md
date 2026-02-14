@@ -1,107 +1,93 @@
+This page documents the `Offsprings` YAML format used by **Of Taming and Breeding (OTAB)**.  
 
-This page documents the **`Offsprings` YAML format** used by **Of Taming and Breeding (OTAB)**.
+One YAML file corresponds to **one offspring prefab**.  
+The filename (without `.yml`) must match the prefab name.  
 
-Offsprings are special prefabs created for breeding results. They are designed to behave like **passive baby creatures** and can optionally grow into one or more adult prefabs.
+Example:  
 
-One YAML file corresponds to one offspring prefab.
-
----
-
-## File Location
-
-Offspring files must be placed inside an `Offsprings` directory:
-
-`Data/<WorldName>/Offsprings/`
-
-Example:
-
-`Data/MyWorld/Offsprings/Boar_piggy.yml`
-
-The filename (without `.yml`) must match the offspring prefab name.
-
----
-
-## Basic Structure
-
-```yml
-Clone:
-  From: Boar   # optional (only needed if the prefab does not exist)
-
-Components:
-  Character: Patch
-  Growup: Inherit
-
-Character:
-  ...
-
-Growup:
-  ...
+```
+Data/MyWorld/Offsprings/Boar_piggy.yml
 ```
 
 ---
 
-## Clone Section (Optional)
+## YAML Structure
 
-If the offspring prefab **does not exist**, OTAB can create it by cloning an existing prefab.
+```yml
+Clone:
+  From:
+
+Components:
+  Character:
+  Growup:
+
+Character:
+  Name:
+  Group:
+  TamesStickToFaction:
+  Scale:
+
+Growup:
+  GrowTime:
+  InheritTame:
+
+  Grown:
+    - Prefab:
+      Weight:
+```
+
+All sections are optional.
+Behavior depends on the `Components` configuration.
+
+---
+
+## Clone
 
 ```yml
 Clone:
   From: Boar
 ```
 
+If the offspring prefab **does not exist**, OTAB can create it by cloning an existing prefab.
+
 * If the prefab already exists, `Clone` is ignored.
 * If the prefab does not exist, `Clone.From` is required.
 
 ---
 
-## Components Section
-
-The `Components` section controls how OTAB handles the prefab’s components.
+## Components
 
 ```yml
 Components:
   Character: Patch
-  Growup: Patch
+  Growup: Inherit
 ```
+
+Controls how OTAB handles the prefab’s components.  
 
 ### Values
 
-| Value     | Meaning                                                               |
-| --------- | --------------------------------------------------------------------- |
-| `Patch`   | OTAB applies the YAML section (only fields you set).                  |
-| `Inherit` | OTAB keeps the prefab’s original values and ignores the YAML section. |
-| `Remove`  | OTAB removes the component (if possible).                             |
+| Value   | Meaning                               |
+| ------- | ------------------------------------- |
+| Patch   | Apply YAML data (only fields you set) |
+| Inherit | Keep original prefab values           |
+| Remove  | Remove component (if allowed)         |
 
-### Notes
-
-* `Character` **cannot be removed**
-* `Growup` **is optional** and can be removed
-
-Default values:
+### Default Values
 
 * `Character: Patch`
 * `Growup: Inherit`
 
----
+### Rules
 
-## Offspring Prefab Rules (Important)
-
-Regardless of YAML, OTAB enforces the following behavior for offspring prefabs:
-
-* Offsprings are **not items** (any `ItemDrop` is removed if present)
-* Offsprings **do not procreate** (`Procreation` removed)
-* Offsprings **cannot be explicitly tamed** (`Tameable` removed)
-* Offsprings **do not drop loot** (`CharacterDrop` removed)
-* Offsprings **do not act as aggressive monsters** (`MonsterAI` removed)
-* Offsprings always behave like passive animals (`AnimalAI` is ensured)
-
-This guarantees that offsprings remain “babies” and do not interfere with normal creature systems.
+* `Character` **cannot be removed**
+* `Growup` **can be removed**
+* If a component is set to `Patch`, the matching section must exist.
+* If a section exists but the component is set to `Inherit`, the section is ignored.
 
 ---
 
-## Character Section
-
-Defines the offspring’s visible identity and some OTAB behavior rules.
+## Character
 
 ```yml
 Character:
@@ -111,37 +97,37 @@ Character:
   Scale: 0.6
 ```
 
+Defines the offspring’s visible identity and scaling behavior.  
+
 ### Fields
 
-| Field            | Description                                                              |
-| ---------------- | ------------------------------------------------------------------------ |
-| `Name`           | Overrides the character display name                                     |
-| `Group`          | Sets the Valheim character group                                         |
-| `TamesStickToFaction` | OTAB feature: keep faction alignment                                     |
-| `Scale`          | Scales the offspring model (and adjusts VFX/animation speed accordingly) |
+| Field                 | Description                                     |
+| --------------------- | ----------------------------------------------- |
+| `Name`                | Override display name (can be localization key) |
+| `Group`               | Valheim character group                         |
+| `TamesStickToFaction` | Keep faction alignment when tamed adults exist  |
+| `Scale`               | Scales the offspring model                      |
 
-### Scaling Notes
+### Scaling Behavior
 
-When `Scale` is not `1`:
+If `Scale` is not `1`:  
 
-* The model is scaled
-* VFX are scaled
-* Animation speed is adjusted to match the scale
+* Model is scaled
+* Visual effects are scaled
+* Animation speed is adjusted
 * Death effects are cloned once so they can be scaled independently
 
 ---
 
-## Growup Section (Optional)
+## Growup
 
-Controls whether and how an offspring grows into an adult prefab using Valheim’s native `Growup` behavior.
+Controls whether and how the offspring grows into one or more adult prefabs.  
 
 ```yml
-Components:
-  Growup: Patch
-
 Growup:
   GrowTime: 3600
   InheritTame: true
+
   Grown:
     - Prefab: Boar
       Weight: 1
@@ -149,13 +135,15 @@ Growup:
 
 ### Fields
 
-| Field         | Description                                                         |
-| ------------- | ------------------------------------------------------------------- |
-| `GrowTime`    | Time in seconds until growing up                                    |
-| `InheritTame` | If true, the grown creature inherits the tamed state                |
-| `Grown`       | Required list of possible grown prefabs (weighted random selection) |
+| Field         | Description                                          |
+| ------------- | ---------------------------------------------------- |
+| `GrowTime`    | Time in seconds until growth                         |
+| `InheritTame` | If true, the grown creature inherits the tamed state |
+| `Grown`       | Weighted list of possible grown prefabs              |
 
-### Grown List (Required for Patch)
+---
+
+### Growup.Grown
 
 ```yml
 Grown:
@@ -163,27 +151,32 @@ Grown:
     Weight: 1
 ```
 
-* OTAB builds a weighted list (`m_altGrownPrefabs`)
-* Valheim selects from this list when the offspring grows up
+Defines possible adult prefabs.  
+
+* One entry is selected using **weighted random selection**
+* The selection is stored internally and not re-rolled every update
+* Valheim’s native growup logic is used after OTAB builds the weighted list
 
 ---
 
-## Keeping Offsprings Small Forever
+## Offspring Prefab Guarantees
 
-You can disable growth entirely by removing the `Growup` component:
+Regardless of YAML configuration, OTAB enforces the following rules for offsprings:
 
-```yml
-Components:
-  Growup: Remove
-```
+* `ItemDrop` is removed (offsprings are never items)
+* `Procreation` is removed (offsprings cannot breed)
+* `Tameable` is removed (offsprings cannot be explicitly tamed)
+* `CharacterDrop` is removed (no loot drops)
+* `MonsterAI` is removed (no hostile monster behavior)
+* `AnimalAI` is ensured (always passive behavior)
 
-With `Growup` removed, the offspring will **never grow up** and stays small permanently.
-
-This works because Valheim’s growup logic only runs when a valid `Growup` component exists.
+This guarantees that offsprings behave as passive baby creatures and do not interfere with adult systems.
 
 ---
 
-## Minimal Example (Growing baby)
+## Minimal Examples
+
+### Growing offspring
 
 ```yml
 Components:
@@ -203,7 +196,7 @@ Growup:
 
 ---
 
-## Minimal Example (Permanent baby)
+### Permanent offspring (never grows up)
 
 ```yml
 Components:
