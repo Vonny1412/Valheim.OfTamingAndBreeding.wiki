@@ -107,7 +107,7 @@ In other words:
 
 ## World-Specific Data Structure
 
-Inside the `Data` folder, data is organized **per world**.  
+Inside the `Data` folder, data is organized **per world**.
 
 ### World Folder
 
@@ -118,40 +118,69 @@ Data/
 └── MyWorld/
 ```
 
-World folders are **not created automatically** by the mod and must be created manually.  
+World folders are **not created automatically** and must be created manually.
 
-If you are unsure about the exact world name, check the BepInEx console or the log file.  
-Valheim prints the world name when loading a world, for example:  
+If you are unsure about the exact world name, check the BepInEx console or the log file.
+Valheim prints the world name when loading a world, for example:
 
-`[Info   : Unity Log] Load world: <worldname> (<worldseed>)`
+```
+[Info   : Unity Log] Load world: <worldname> (<worldseed>)
+```
 
-If no matching world folder is found, the mod will also log a warning:  
+If no matching world folder is found, OTAB will log a warning.
 
-`[Warning: Of Taming and Breeding] No data directory found for world '<worldname>' (or default).`
+The world name usually matches the `.db` file name found in:
 
-The world name usually matches the `.db` file name found in:  
-`AppData\LocalLow\IronGate\Valheim\worlds_local\`
-
----
+```
+AppData\LocalLow\IronGate\Valheim\worlds_local\
+```
 
 ### Default World Fallback
 
-Alternatively, you can use a fallback folder:
+If no folder matching the current world name exists, OTAB can load a **fallback world directory**.  
+
+By default this folder is named:  
 
 ```
 Data/
 └── default/
 ```
 
-If **no folder matching the current world name exists**, `default` is used automatically.
+If no matching world folder exists, OTAB loads `default` automatically.  
 
-The `default` folder is only loaded if **no folder matching the current world name exists**.  
+**Important**  
 
-The mod will **never load multiple world folders at the same time**.  
-Either the world-specific folder *or* `default` is used.  
+* Only **one** world directory is loaded at a time
+* Either the world-specific folder **or** the fallback folder
+* OTAB never merges multiple world folders
 
-This makes `default` useful as a fallback, or for setups where the same data should be used for all worlds.  
-For singleplayer or servers that always run a single world, using only `default` is perfectly valid.  
+### Changing the Fallback Folder Name
+
+The fallback directory name can be changed in the config:  
+
+```
+[Server - Data]
+DefaultWorldDirectory = default
+```
+
+You may rename it to any folder name you prefer.  
+
+Example:  
+
+```
+DefaultWorldDirectory = shared
+```
+
+Then OTAB will use:
+
+```
+Data/shared/
+```
+
+as the fallback instead of `Data/default/`.  
+
+⚠️ This setting is read on world/server start.  
+Changing it requires a restart.  
 
 ---
 
@@ -244,7 +273,23 @@ or even:
 Data/MyWorld/_MeadowsPack1/...
 ```
 
-This is an easy way to temporarily disable specific data without deleting carefully created files.
+This is an easy way to temporarily disable specific data without deleting carefully created files.  
+
+**Important Clarification**  
+
+The underscore rule **only applies inside world folders**.  
+
+World directories directly under `Data/` are **never excluded automatically**, even if they start with `_`.  
+
+This means:  
+
+```
+Data/_MyWorld/
+```
+
+is still a valid world directory if configured accordingly.  
+
+The fallback directory name (e.g. `default`) is therefore **not affected** by the underscore exclusion rule.  
 
 ---
 
