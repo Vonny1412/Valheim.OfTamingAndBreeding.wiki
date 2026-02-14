@@ -25,10 +25,6 @@ Show consumeable items in creature hover text.
 
 Display accumulated love points in the creature hover text.
 
-### ShowPregnancy
-
-Display pregnancy state in the hover text.
-
 ### ShowPregnancyTimer
 
 Display remaining pregnancy time in the hover text.
