@@ -1,95 +1,135 @@
-This page explains how to install **Of Taming and Breeding** on a **server** and on **clients**.
+This page explains how to install **Of Taming and Breeding (OTAB)** on a server and on clients.
 
-The installation itself is intentionally simple.
-The main difference between server and client is **where data is stored, loaded, and synchronized**.
+Installation is identical for server and client.  
+The difference lies in **where world data is stored and loaded**.  
 
 ---
 
 ## Requirements
 
-* **BepInEx (Valheim)**  
-  [https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/](https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/)  
+* **BepInEx (Valheim)**
+  [https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/](https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/)
 
-* **Jötunn**  
-  [https://www.nexusmods.com/valheim/mods/1138](https://www.nexusmods.com/valheim/mods/1138)  
-  [https://thunderstore.io/c/valheim/p/ValheimModding/Jotunn/](https://thunderstore.io/c/valheim/p/ValheimModding/Jotunn/)  
+* **Jötunn**
+  [https://thunderstore.io/c/valheim/p/ValheimModding/Jotunn/](https://thunderstore.io/c/valheim/p/ValheimModding/Jotunn/)
 
-* **YamlDotNet**  
-  [https://thunderstore.io/c/valheim/p/ValheimModding/YamlDotNet/](https://thunderstore.io/c/valheim/p/ValheimModding/YamlDotNet/)  
-  [https://www.nexusmods.com/valheim/mods/1491](https://www.nexusmods.com/valheim/mods/1491)  
+* **YamlDotNet**
+  [https://thunderstore.io/c/valheim/p/ValheimModding/YamlDotNet/](https://thunderstore.io/c/valheim/p/ValheimModding/YamlDotNet/)
 
-* *(optional, for recipes)* **WackysDatabase**  
-  [https://www.nexusmods.com/valheim/mods/1825](https://www.nexusmods.com/valheim/mods/1825)  
-  [https://thunderstore.io/c/valheim/p/WackyMole/WackysDatabase/](https://thunderstore.io/c/valheim/p/WackyMole/WackysDatabase/)  
+* *(optional, for Recipes)* **WackysDatabase**
+  [https://thunderstore.io/c/valheim/p/WackyMole/WackysDatabase/](https://thunderstore.io/c/valheim/p/WackyMole/WackysDatabase/)
 
-* Same **OTAB mod version** on server and all clients  
+* Same **OTAB version** on server and all clients
 
 ---
 
-## Basic Installation (Server & Client)
+## Network Compatibility
 
-Both **server and client** install the mod in the same way:
+OTAB uses:  
 
-Copy the folder `Vonny1412.OfTamingAndBreeding` into the BepInEx `plugins` directory.  
+```
+[NetworkCompatibility(CompatibilityLevel.ClientMustHaveMod, VersionStrictness.Minor)]
+```
+
+* Clients **must have OTAB installed** to connect to an OTAB server.
+* Clients **can connect to servers without OTAB installed**.
+
+If a client has OTAB installed but connects to a server **without OTAB**:  
+
+* All gameplay systems are inactive
+* No YAML data is loaded
+* No server synchronization occurs
+* Vanilla behavior is preserved
+* UI-only features may still function locally
+
+In this situation, OTAB behaves passively and does not modify game logic.  
+
+`VersionStrictness.Minor` means:  
+
+* Major and minor version must match
+* Patch versions may differ
+
 Example:  
+
+* `1.4.0` ↔ `1.4.3` → allowed
+* `1.4.x` ↔ `1.5.x` → not allowed
+
+---
+
+## Mod Installation (Server & Client)
+
+Copy the folder:  
+
+```
+Vonny1412.OfTamingAndBreeding
+```
+
+into:  
+
+```
+BepInEx/plugins/
+```
+
+Example:
+
 ```
 BepInEx/
 └── plugins/
     └── Vonny1412.OfTamingAndBreeding/
 ```
 
-That is all that is required for the mod itself.
+No additional steps are required.  
 
 ---
 
-## Translations (Required on Client)
+## Client Data
 
-**Clients** must have the following folder:
+Clients must have:  
 
 ```
 Vonny1412.OfTamingAndBreeding/
 └── Translations/
 ```
 
-This folder contains the mod’s **base/public translations** (UI strings like hover text and messages).  
+This folder contains base UI translations (hover text, system messages).  
 
-These plugin translations are **not synchronized over the network** and must exist locally on each client.  
+These translations:  
 
-**Note:** World-specific translations inside the server `Data/.../Translations` folder **are synchronized** (as part of the server data) and do **not** need to exist on clients.
+* are **not synchronized**
+* must exist locally on every client
+
+World-specific translations inside `Data/.../Translations` are synchronized automatically and do not need to exist on clients.
 
 ---
 
-## Server Data Folder (Server Only)
+## Server Data
 
-Only the **server** needs the `Data` folder:
+Only the server requires:  
 
 ```
 Vonny1412.OfTamingAndBreeding/
 └── Data/
 ```
-This folder contains all **creature, egg, offspring, recipe, and data-specific translations** for the world.  
 
-Clients **do not** need this folder.  
-All data is synchronized from the server and cached automatically — **including translations inside the Data folder**.  
+The `Data` folder contains:  
 
-The `Data` folder must be located **next to the mod DLL**, inside the mod folder itself.  
-In other words, `Data` and `Translations` must both be placed directly inside:  
-`Vonny1412.OfTamingAndBreeding/`
+* Creatures
+* Eggs
+* Offsprings
+* Recipes
+* World translations
+
+Clients never read YAML files.  
+All data is synchronized and cached automatically.  
+The server is always authoritative.  
 
 ---
 
-## Local Singleplayer Worlds
+## Local Singleplayer
 
-In **local singleplayer worlds**, the game effectively acts as **server and client at the same time**.
+In singleplayer, the game acts as both server and client.  
 
-Because of this, a local singleplayer installation requires **both**:
-
-* the **server-side data**
-* and the **client-side translations**
-
-### Required Setup for Local Singleplayer
-
-A local singleplayer setup must include:
+Therefore, a local installation must contain:  
 
 ```
 Vonny1412.OfTamingAndBreeding/
@@ -97,73 +137,72 @@ Vonny1412.OfTamingAndBreeding/
 └── Translations/
 ```
 
-* The `Data` folder is required because the local game instance acts as the **server** and loads all YAML definitions.
-* The `Translations` folder is required because the local game instance also acts as the **client** and needs the base/public UI translations.
+---
 
-In other words:
-**Local singleplayer worlds need everything that a dedicated server and a client would need combined.**
+## World Data Structure
+
+All world data is stored inside:  
+
+```
+Vonny1412.OfTamingAndBreeding/Data/
+```
+
+Data is organized per world.  
 
 ---
 
-## World-Specific Data Structure
+## World Directory
 
-Inside the `Data` folder, data is organized **per world**.
-
-### World Folder
-
-Create a folder matching the **world name**:
+Create a folder matching the world name:  
 
 ```
 Data/
 └── MyWorld/
 ```
 
-World folders are **not created automatically** and must be created manually.
+World folders are not created automatically.  
 
-If you are unsure about the exact world name, check the BepInEx console or the log file.
-Valheim prints the world name when loading a world, for example:
+To verify the world name:  
 
 ```
-[Info   : Unity Log] Load world: <worldname> (<worldseed>)
+[Info : Unity Log] Load world: <worldname> (<worldseed>)
 ```
 
-If no matching world folder is found, OTAB will log a warning.
-
-The world name usually matches the `.db` file name found in:
+World names typically match the `.db` filename in:
 
 ```
 AppData\LocalLow\IronGate\Valheim\worlds_local\
 ```
 
-### Default World Fallback
+---
 
-If no folder matching the current world name exists, OTAB can load a **fallback world directory**.  
+## Fallback World Directory
 
-By default this folder is named:  
+If no folder matching the current world name exists, OTAB loads a fallback directory.  
+
+By default:  
 
 ```
-Data/
-└── default/
+Data/default/
 ```
 
-If no matching world folder exists, OTAB loads `default` automatically.  
+Only one world directory is loaded at a time:  
 
-**Important**  
+* Either the world-specific folder
+* Or the fallback folder
 
-* Only **one** world directory is loaded at a time
-* Either the world-specific folder **or** the fallback folder
-* OTAB never merges multiple world folders
+OTAB never merges multiple world directories.  
 
-### Changing the Fallback Folder Name
+---
 
-The fallback directory name can be changed in the config:  
+## Changing the Fallback Directory Name
+
+The fallback directory name is configurable:  
 
 ```
 [Server - Data]
 DefaultWorldDirectory = default
 ```
-
-You may rename it to any folder name you prefer.  
 
 Example:  
 
@@ -171,22 +210,20 @@ Example:
 DefaultWorldDirectory = shared
 ```
 
-Then OTAB will use:
+OTAB will then use:  
 
 ```
 Data/shared/
 ```
 
-as the fallback instead of `Data/default/`.  
-
-⚠️ This setting is read on world/server start.  
-Changing it requires a restart.  
+This setting is read on world/server start.  
+Restart required after changes.  
 
 ---
 
-## Data Categories
+# Data Categories
 
-Inside each world folder, the following directories are used:
+Inside each world directory, the following subfolders are used:  
 
 * `Creatures`
 * `Eggs`
@@ -194,110 +231,97 @@ Inside each world folder, the following directories are used:
 * `Recipes` *(requires WackysDatabase)*
 * `Translations`
 
-Example:
+Example:  
 
 ```
 Data/
 └── MyWorld/
     ├── Creatures/
     ├── Eggs/
-    └── Offsprings/
+    ├── Offsprings/
+    ├── Recipes/
+    └── Translations/
 ```
 
-All `.yml` files inside these folders are loaded.
+All `.yml` files inside these category folders are loaded.  
 
 ---
 
-## Reloading Data Changes
+## Folder Organization (Packs)
 
-For performance reasons, the mod does **not** use a file watcher.
+Folder depth above category folders does not matter.  
 
-Changes to YAML files are **only applied after a server restart or world reload**.
-Live reloading of data files is intentionally not supported.
-
----
-
-## Using Subfolders (Packs)
-
-You can freely organize your data using **packs**, **themes**, or **modular structures**.
-
-Example:
+Valid:  
 
 ```
 Data/MyWorld/MeadowsPack/Creatures/Boar.yml
-Data/MyWorld/GreydwarfPack/Creatures/Greydwarf.yml
+Data/MyWorld/Pack1/Pack2/Creatures/Boar.yml
 ```
 
-This works because the `.yml` files are located **directly inside** a
-`Creatures`, `Eggs`, or `Offsprings` folder.
-
-### Important Rule
-
-Only `.yml` files **directly inside** one of the category folders are loaded.
-
-❌ **Invalid** (`Boar.yml` **is not** directly under `Creatures`)
+Invalid (file not directly inside category):  
 
 ```
 Data/MyWorld/Meadows/Creatures/Extra/Boar.yml
 ```
 
-✅ **Valid** (`Boar.yml` **is** directly under `Creatures`)
-
-```
-Data/MyWorld/Pack1/Pack2/Creatures/Boar.yml
-```
-
-The folder depth **above** `Creatures`, `Eggs`, or `Offsprings` does not matter.
+Only `.yml` files directly inside a category folder are loaded.  
 
 ---
 
 ## Excluding Files and Folders
 
-Files and folders can be excluded by prefixing them with an underscore (`_`).
+Files and folders can be excluded by prefixing them with `_`.
 
-### Exclude a Single File
-
-```
-Data/MyWorld/Creatures/_AwesomeDeer.yml
-```
-
-### Exclude an Entire Directory Tree
+Exclude file:  
 
 ```
-Data/MyWorld/MeadowsPack1/_Creatures/...
+Data/MyWorld/Creatures/_Boar.yml
 ```
 
-or even:
+Exclude folder tree:  
 
 ```
-Data/MyWorld/_MeadowsPack1/...
+Data/MyWorld/_ExperimentalPack/...
+Data/MyWorld/Meadows/_Creatures/...
 ```
 
-This is an easy way to temporarily disable specific data without deleting carefully created files.  
+### Scope of the underscore rule
 
-**Important Clarification**  
+The `_` exclusion rule applies **only inside world directories**.  
 
-The underscore rule **only applies inside world folders**.  
+Directories directly under `Data/` are never auto-excluded — even if they start with `_`.  
 
-World directories directly under `Data/` are **never excluded automatically**, even if they start with `_`.  
-
-This means:  
+Example:  
 
 ```
-Data/_MyWorld/
+Data/_TestWorld/
 ```
 
-is still a valid world directory if configured accordingly.  
+is still a valid world directory if configured or selected.  
 
-The fallback directory name (e.g. `default`) is therefore **not affected** by the underscore exclusion rule.  
+The fallback directory (e.g. `default`) is therefore not affected by the underscore rule.  
 
 ---
 
-## Client Data Handling
+# Reloading Data
 
-* Clients do **not** load YAML files
-* Clients receive all data from the server
+OTAB does not use a file watcher.  
+
+YAML changes require:  
+
+* Server restart
+  or
+* World reload
+
+Live reloading is intentionally not supported.  
+
+---
+
+# Data Synchronization Model
+
+* Clients never load YAML
+* All data is transferred from server to clients
 * Data is cached locally for performance
-* The server is always authoritative
+* Server settings are authoritative
 
-This guarantees consistent and deterministic behavior in multiplayer environments.
+This ensures deterministic multiplayer behavior.
