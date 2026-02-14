@@ -194,8 +194,6 @@ Growup:
       Weight: 1
 ```
 
----
-
 ### Permanent offspring (never grows up)
 
 ```yml
