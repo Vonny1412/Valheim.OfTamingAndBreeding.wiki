@@ -1,5 +1,3 @@
-# Creatures (YAML)
-
 This page documents the `Creatures` YAML format used by **Of Taming and Breeding (OTAB)**.  
 
 Each creature is defined by one YAML file per prefab.  
