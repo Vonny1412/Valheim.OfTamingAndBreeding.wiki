@@ -385,57 +385,57 @@ Setting a weight to `0` disables that source.
 
 ---
 
-## Infusion Weights
+### Infusion Weights
 
-### Infusion_WeightDirectParent
+#### Infusion_WeightDirectParent
 
 Weight for inheriting infusion from the direct parent.
 
-### Infusion_WeightCurrentPartner
+#### Infusion_WeightCurrentPartner
 
 Weight for inheriting infusion from the current breeding partner.
 
-### Infusion_WeightAnyNearby
+#### Infusion_WeightAnyNearby
 
 Weight for inheriting infusion from nearby eligible creatures within range.
 
-### Infusion_WeightRandomNew
+#### Infusion_WeightRandomNew
 
 Weight for assigning a completely new random infusion.
 
-### Infusion_WeightNone
+#### Infusion_WeightNone
 
 Weight for applying no infusion.
 
-### Infusion_SearchRange
+#### Infusion_SearchRange
 
 Maximum search radius (in meters) for infusion inheritance checks.
 
 ---
 
-## Effect Weights
+### Effect Weights
 
-### Effect_WeightDirectParent
+#### Effect_WeightDirectParent
 
 Weight for inheriting effect from the direct parent.
 
-### Effect_WeightCurrentPartner
+#### Effect_WeightCurrentPartner
 
 Weight for inheriting effect from the current breeding partner.
 
-### Effect_WeightAnyNearby
+#### Effect_WeightAnyNearby
 
 Weight for inheriting effect from nearby eligible creatures within range.
 
-### Effect_WeightRandomNew
+#### Effect_WeightRandomNew
 
 Weight for assigning a completely new random effect.
 
-### Effect_WeightNone
+#### Effect_WeightNone
 
 Weight for applying no effect.
 
-### Effect_SearchRange
+#### Effect_SearchRange
 
 Maximum search radius (in meters) for effect inheritance checks.
 
