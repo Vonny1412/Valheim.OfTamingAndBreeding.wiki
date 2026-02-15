@@ -167,6 +167,8 @@ Important:
 [Server - Cache]
 ```
 
+---
+
 ### WriteClientCacheFile
 
 Allow clients to create and use a local OTAB cache file.
