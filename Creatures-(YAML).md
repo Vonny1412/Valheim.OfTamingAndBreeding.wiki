@@ -271,6 +271,8 @@ Procreation:
 | ProcreateWhileSwimming   | Allow breeding in water              |
 | MaxCreaturesCountPrefabs | Count multiple prefabs together      |
 
+* Global pregnancy duration can be adjusted by the config "GlobalPregnancyDurationFactor".
+
 ---
 
 ### Procreation.Partner
