@@ -248,7 +248,8 @@ EggGrow:
       ShowHatchEffect: true
 ```
 
-* Global growing time can be adjusted by the config "GlobalGrowTimeFactor".
+Important:  
+
 * Eggs only grow while the **stack size is exactly 1**. Stacked eggs do not progress until separated.
 
 ### Fields
@@ -263,6 +264,8 @@ EggGrow:
 | `RequireAnyBiome`        | Only grows if located in any listed biome (OTAB)            |
 | `RequireLiquid`          | Only grows in the specified liquid (`Water` / `Tar`) (OTAB) |
 | `RequireLiquidDepth`     | Minimum depth below liquid surface required (OTAB)          |
+
+* Global growing time can be adjusted by the config "GlobalGrowTimeFactor".
 
 ### RequireAnyBiome
 
