@@ -248,8 +248,7 @@ EggGrow:
       ShowHatchEffect: true
 ```
 
-Important:  
-
+* Global growing time can be adjusted by the config "GlobalGrowTimeFactor".
 * Eggs only grow while the **stack size is exactly 1**. Stacked eggs do not progress until separated.
 
 ### Fields
