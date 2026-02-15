@@ -142,6 +142,11 @@ Important Notes:
 * Outgoing (`TamesCanAttackTames`) and incoming (`TamesCanBeAttackedByTames`) aggression are independent and can be asymmetric.
 * `TamesCanAttackTames` and `TamesCanAttackPlayer` are evaluated independently.
 
+### TamesStickToFaction
+
+Prevents hostility of same faction caused by wild vs. tamed.  
+A tamed deer with *TamesStickToFaction* set to *true* will never get attacked by wild creatures of same faction.  
+
 ---
 
 ## MonsterAI
@@ -187,6 +192,9 @@ Tameable:
 ```
 
 * If `Components.Tameable` is set to `Patch`, a `Tameable` section must exist.
+* Global taming time can be adjusted by the config "GlobalTamingTimeFactor".
+* Global fed duration can be adjusted by the config "GlobalFedDurationFactor".
+* Default starving grace factor can be set by the config "DefaultStarvingGraceFactor".
 
 ### Fields
 
