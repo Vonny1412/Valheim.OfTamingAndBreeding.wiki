@@ -123,7 +123,7 @@ Character:
 | ------------------------- | --------------------------------- |
 | Group                     | Character group while wild        |
 | GroupWhenTamed            | Character group after taming      |
-| TamesStickToFaction       | Prevent faction switching         |
+| TamesStickToFaction       | Prevents same-faction hostility   |
 | TamesCanAttackTames       | Controls tame → tame aggression   |
 | TamesCanBeAttackedByTames | Controls incoming tame aggression |
 | TamesCanAttackPlayer      | Controls tame → player aggression |
@@ -144,7 +144,7 @@ Important Notes:
 
 ### TamesStickToFaction
 
-Prevents hostility of same faction caused by wild vs. tamed.  
+Prevents hostility inside same faction between wild vs. tamed creatures.  
 A tamed deer with *TamesStickToFaction* set to *true* will never get attacked by wild creatures of same faction.  
 
 ---
