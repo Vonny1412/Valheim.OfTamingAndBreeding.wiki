@@ -141,6 +141,8 @@ Growup:
 | `InheritTame` | If true, the grown creature inherits the tamed state |
 | `Grown`       | Weighted list of possible grown prefabs              |
 
+* Global growing time can be adjusted by the config "GlobalGrowTimeFactor".
+
 ---
 
 ### Growup.Grown
