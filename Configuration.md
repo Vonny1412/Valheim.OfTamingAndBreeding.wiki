@@ -283,38 +283,31 @@ Example (FedDuration = 600, factor = 5):
 
 ---
 
+### GlobalPregnancyDurationFactor
+
+* Multiplies the base **PregnancyDuration** used for pregnancy progress.
+* Increasing the factor slows pregnancy globally.
+* This change applies **immediately**, but can instantly finish ongoing pregnancy on the next update.
+* If you want to avoid sudden completions, don’t drastically reduce this value while any pregnancy is in progress.
+
+---
+
 ### GlobalFedDurationFactor
 
-Multiplies a creature’s **FedDuration** (how long it stays “fed” after eating).
-This change applies **immediately** because Valheim checks hunger like this:
-
-* A creature is hungry when: `now - lastFeeding > fedDuration`
-
-**Practical impact**
-
+* Multiplies a creature’s **FedDuration** (how long it stays “fed” after eating).
 * Increasing the factor makes animals stay fed longer.
 * Decreasing the factor can make animals become **Hungry / Starving earlier** (or immediately if they’re already close to the threshold).
-
-**Runtime note**
-
 * Safe to change during runtime, but expect immediate state changes (hover text and behavior may update right away).
 
 ---
 
 ### GlobalTamingTimeFactor
 
-Multiplies the base **TamingTime** used for taming progress.
-This change applies **immediately**, but can have **surprising effects** because Valheim computes “tameness” based on remaining time relative to `m_tamingTime`:
-
-* `tameness = (1 - clamp01(remainingTime / tamingTime)) * 100`
-
-**Practical impact**
-
+* Multiplies the base **TamingTime** used for taming progress.
+* This change applies **immediately**, but can have **surprising effects** because Valheim computes “tameness” based on remaining time relative to `m_tamingTime`:  
+  `tameness = (1 - clamp01(remainingTime / tamingTime)) * 100`
 * Increasing the factor slows taming globally.
 * **Decreasing** the factor can cause animals that are currently being tamed to **finish instantly** on the next taming update tick (because `remainingTime / tamingTime` suddenly becomes small).
-
-**Recommendation**
-
 * If you want to avoid sudden completions, don’t drastically reduce this value while taming is in progress.
 
 ---
