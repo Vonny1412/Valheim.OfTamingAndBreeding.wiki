@@ -385,7 +385,7 @@ Setting a weight to `0` disables that source.
 
 ---
 
-### Infusion Weights
+### Infusions
 
 #### Infusion_WeightDirectParent
 
@@ -413,7 +413,7 @@ Maximum search radius (in meters) for infusion inheritance checks.
 
 ---
 
-### Effect Weights
+### Effects
 
 #### Effect_WeightDirectParent
 
