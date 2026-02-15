@@ -8,14 +8,12 @@ Client-only UI settings are not synchronized.
 
 ---
 
-## UI - Hovertext
+## [UI - Hovertext]
 
 These settings control the display of creature and egg hover text.  
 They affect visual presentation only and do not change gameplay logic.  
 
-```
-[UI - Hovertext]
-```
+---
 
 ### ShowConsumeItems
 
@@ -66,13 +64,11 @@ Accepted formats:
 
 ---
 
-## UI - Hud
+## [UI - Hud]
 
 These settings control percentage displays shown in the HUD.
 
-```
-[UI - Hud]
-```
+---
 
 ### ShowEggGrowProgress
 
@@ -104,25 +100,18 @@ Display-only setting — does not affect gameplay logic.
 
 ---
 
-## Server - Data
+## [Server - Data]
 
 Controls how OTAB resolves world data folders inside the `Data/` directory.  
-
 These settings are read on world/server start and are **not synchronized**.  
+Enable the **Advanced** checkbox to make them visible.  
 
-```
-[Server - Data]
-```
+---
 
 ### DefaultWorldDirectory
 
 Defines the fallback world folder name used when no folder matching the current world name exists.
-
-Default value:
-
-```
-default
-```
+Default value: `default`  
 
 If OTAB cannot find: `Data/<WorldName>/`  
 it will automatically use: `Data/<DefaultWorldDirectory>/`  
@@ -150,7 +139,7 @@ The underscore exclusion system only applies to content folders below the world 
 
 ---
 
-## Server - Cache
+## [Server - Cache]
 
 These settings control OTAB’s world data caching system.  
 
@@ -162,10 +151,6 @@ Important:
 * Cache settings are **not synchronized**
 * They are **read on world/server start**
 * Changing them requires a restart
-
-```
-[Server - Cache]
-```
 
 ---
 
@@ -236,16 +221,12 @@ Purpose:
 
 ---
 
-## Server - Gameplay
+## [Server - Gameplay]
 
 Server-authoritative gameplay rules.
 
 These settings are synchronized to all clients.
 Clients cannot override them.
-
-```
-[Server - Gameplay]
-```
 
 ---
 
@@ -393,7 +374,7 @@ Mourning timing is controlled via YAML (`PartnerRecheckSeconds`).
 
 ---
 
-## Server - Creature Level & Loot Control
+## [Server - Creature Level & Loot Control]
 
 Controls OTAB integration with
 **Creature Level & Loot Control (CLLC)**.
@@ -401,10 +382,6 @@ Controls OTAB integration with
 These weights are relative probabilities.
 Higher values increase selection chance.
 Setting a weight to `0` disables that source.
-
-```
-[Server - Creature Level & Loot Control]
-```
 
 ---
 
