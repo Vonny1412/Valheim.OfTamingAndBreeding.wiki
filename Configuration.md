@@ -245,6 +245,8 @@ Clients cannot override them.
 [Server - Gameplay]
 ```
 
+---
+
 ### DefaultStarvingGraceFactor
 
 Global fallback value for `StarvingGraceFactor`.  
