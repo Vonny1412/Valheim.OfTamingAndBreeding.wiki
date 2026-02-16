@@ -31,9 +31,10 @@ Display remaining pregnancy time in the hover text.
 
 Display fed/starving timer in hover text.
 
-### ShowHungryTimer
+### ShowStarvingTimer
 
-If enabled, the timer is also shown while the creature is hungry (negative remaining time).
+Displays a timer indicating when the creature will start starving in the hover text.  
+The timer is only shown if OTAB is also installed on the server.  
 
 ### ShowSeconds
 
