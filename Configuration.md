@@ -366,15 +366,6 @@ Set to `0` to disable.
 
 ---
 
-### MourningResetsLovePoints
-
-If enabled, love points are reset when the mourning period expires.
-
-Does not affect the mourning duration itself.
-Mourning timing is controlled via YAML (`PartnerRecheckSeconds`).
-
----
-
 ## [Server - Creature Level & Loot Control]
 
 Controls OTAB integration with
