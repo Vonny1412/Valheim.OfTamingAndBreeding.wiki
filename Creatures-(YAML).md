@@ -23,6 +23,8 @@ Components:
 Character:
   Group:
   GroupWhenTamed:
+  GroupWhenTamed:
+  FactionWhenTamed: 
   TamesStickToFaction:
   TamesCanAttackTames:
   TamesCanBeAttackedByTames:
@@ -111,6 +113,7 @@ Defaults if omitted:
 Character:
   Group:
   GroupWhenTamed:
+  FactionWhenTamed:
   TamesStickToFaction:
   TamesCanAttackTames:
   TamesCanBeAttackedByTames:
@@ -123,6 +126,7 @@ Character:
 | ------------------------- | --------------------------------- |
 | Group                     | Character group while wild        |
 | GroupWhenTamed            | Character group after taming      |
+| FactionWhenTamed          | Character faction after taming    |
 | TamesStickToFaction       | Prevents same-faction hostility   |
 | TamesCanAttackTames       | Controls tame → tame aggression   |
 | TamesCanBeAttackedByTames | Controls incoming tame aggression |
@@ -141,6 +145,24 @@ Important Notes:
 * OTAB temporarily adjusts the internal tame-state **only during enemy evaluation**, ensuring full compatibility
 * Outgoing (`TamesCanAttackTames`) and incoming (`TamesCanBeAttackedByTames`) aggression are independent and can be asymmetric.
 * `TamesCanAttackTames` and `TamesCanAttackPlayer` are evaluated independently.
+
+### FactionWhenTamed
+
+`FactionWhenTamed` use Valheim’s `Character.Faction` enum values:  
+
+* Players
+* AnimalsVeg
+* ForestMonsters
+* Undead
+* Demon
+* MountainMonsters
+* SeaMonsters
+* PlainsMonsters
+* Boss
+* MistlandsMonsters
+* Dverger
+* PlayerSpawned
+* TrainingDummy
 
 ### TamesStickToFaction
 
