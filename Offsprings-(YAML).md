@@ -24,8 +24,6 @@ Components:
 
 Character:
   Name:
-  Group:
-  TamesStickToFaction:
   Scale:
 
 Growup:
@@ -111,8 +109,6 @@ Controls how OTAB handles the prefab’s components.
 ```yml
 Character:
   Name: $my_baby_name
-  Group: boar
-  TamesStickToFaction: false
   Scale: 0.6
 ```
 
@@ -123,8 +119,6 @@ Defines the offspring’s visible identity and scaling behavior.
 | Field                 | Description                                     |
 | --------------------- | ----------------------------------------------- |
 | `Name`                | Override display name (can be localization key) |
-| `Group`               | Valheim character group                         |
-| `TamesStickToFaction` | Keep faction alignment when tamed adults exist  |
 | `Scale`               | Scales the offspring model                      |
 
 ### Scaling Behavior
@@ -192,6 +186,34 @@ Regardless of YAML configuration, OTAB enforces the following rules for offsprin
 * `AnimalAI` is ensured (always passive behavior)
 
 This guarantees that offsprings behave as passive baby creatures and do not interfere with adult systems.
+
+---
+
+## Offspring Character Limitations
+
+The following `Character` fields are **not supported in Offspring YAML files**:
+
+* `Group`
+* `TamesStickToFaction`
+
+If you want to modify these properties, you must create an additional file under:
+
+```
+Data/MyWorld/Creatures/<PrefabName>.yml
+```
+
+Example:
+
+```yml
+Components:
+  Character: Patch
+
+Character:
+  Group: boar
+  TamesStickToFaction: false
+```
+
+This separation ensures that offspring configuration remains focused on growth and baby behavior, while faction and grouping logic belongs to the adult creature definition.
 
 ---
 
