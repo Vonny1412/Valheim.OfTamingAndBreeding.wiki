@@ -45,8 +45,8 @@ Clone:
   From: Boar
   RemoveEffects:
   DebugEffects:
-  Name:
-  Scale:
+  Name: $tiny_boar_piggy
+  Scale: 0.25
 ```
 
 If the offspring prefab **does not exist**, OTAB can create it by cloning an existing prefab.
@@ -206,11 +206,7 @@ This separation ensures that offspring configuration remains focused on growth a
 
 ```yml
 Components:
-  Character: Patch
   Growup: Patch
-
-Character:
-  Scale: 0.6
 
 Growup:
   GrowTime: 2400
@@ -224,9 +220,5 @@ Growup:
 
 ```yml
 Components:
-  Character: Patch
   Growup: Remove
-
-Character:
-  Scale: 0.5
 ```
