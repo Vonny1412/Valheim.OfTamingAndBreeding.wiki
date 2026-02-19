@@ -147,6 +147,25 @@ Item:
 | `MaxStackSize` | Maximum stack size                                            |
 | `MaxQuality`   | Maximum quality level                                         |
 
+
+### `MaxQuality` and stacking behavior
+
+Valheim only considers `ItemData.m_quality` when deciding whether two items may stack **if** the item is configured as upgradeable (`MaxQuality > 1`).  
+If `MaxQuality` is `1`, different egg quality levels can be merged into a single stack.  
+
+**Recommendation**  
+
+* Set `Item.MaxQuality` to the **same value as the creature’s maximum level** you want this egg to represent.  
+
+**Why this matters**  
+
+If `MaxQuality` stays at `1` and you have e.g. one `level 1` egg and one `level 2` egg in your inventory, Valheim may allow stacking them. The resulting stack can end up with both eggs effectively behaving like the higher quality (level), which is an engine behavior (not an OTAB bug).  
+
+**Fallback**  
+
+If you cannot (or do not want to) expose eggs as upgradeable items via `MaxQuality`, you can reduce the chance of unwanted merges by limiting `MaxStackSize` (e.g. set it to `1`).  
+Note: This is a workaround and does not replace proper `MaxQuality` configuration when you rely on quality to encode levels.  
+
 ### MaxStackSize for upgradeable eggs
 
 If an egg item is **upgradeable** (has quality levels and can be upgraded), its `MaxStackSize` should be `1`.
