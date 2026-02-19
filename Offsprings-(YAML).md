@@ -47,6 +47,7 @@ Behavior depends on the `Components` configuration.
 Clone:
   From: Boar
   RemoveEffects:
+  DebugEffects:
 ```
 
 If the offspring prefab **does not exist**, OTAB can create it by cloning an existing prefab.
