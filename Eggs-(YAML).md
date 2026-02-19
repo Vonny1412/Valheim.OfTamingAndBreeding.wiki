@@ -161,8 +161,14 @@ If `MaxQuality` stays at `1` and you have e.g. one `level 1` egg and one `level 
 
 **Fallback**  
 
-If you cannot (or do not want to) use `MaxQuality` for level separation, you can prevent unwanted merges by limiting `MaxStackSize` (e.g. set it to `1`).  
-This is a workaround; correct `MaxQuality` configuration is the intended solution when egg level is stored in `quality`.  
+If you cannot (or do not want to) match `MaxQuality` to the creature’s maximum level, you can prevent unwanted stacking in two ways:  
+
+* Set `MaxStackSize` to `1`.
+* Alternatively, set `MaxQuality` to `2` and leave it at that, even if the creature supports higher levels.
+  This ensures that Valheim treats item `quality` as part of the stacking identity, preventing different egg levels from merging.
+
+These approaches are workarounds.  
+Matching `MaxQuality` to the actual maximum creature level remains the recommended solution when egg level is stored in `quality`.  
 
 ### MaxStackSize for upgradeable eggs
 
