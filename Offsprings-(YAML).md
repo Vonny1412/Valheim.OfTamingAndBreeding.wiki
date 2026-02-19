@@ -17,12 +17,14 @@ Data/MyWorld/Offsprings/Boar_piggy.yml
 Clone:
   From:
   RemoveEffects:
-  DebugEffects:
-  Name:
-  Scale:
 
 Components:
+  Character:
   Growup:
+
+Character:
+  Name:
+  Scale:
 
 Growup:
   GrowTime:
@@ -44,24 +46,12 @@ Behavior depends on the `Components` configuration.
 Clone:
   From: Boar
   RemoveEffects:
-  DebugEffects:
-  Name: $tiny_boar_piggy
-  Scale: 0.25
 ```
 
 If the offspring prefab **does not exist**, OTAB can create it by cloning an existing prefab.
 
 * If the prefab already exists, `Clone` is ignored.
 * If the prefab does not exist, `Clone.From` is required.
-
-### Fields
-
-| Field                 | Description                                     |
-| --------------------- | ----------------------------------------------- |
-| `RemoveEffects`       | List of effects to be removed                   |
-| `DebugEffects`        | Prints all removable effect prefab names        |
-| `Name`                | Override display name (can be localization key) |
-| `Scale`               | Scales the offspring model                      |
 
 ### Clone.RemoveEffects
 
@@ -79,15 +69,6 @@ To list available effects for a prefab, you can enable debug output (see below).
 Prints all removable effect prefab names of the cloned prefab to the console/log.  
 Use this to identify names for `Clone.RemoveEffects`.  
 No changes are made to the prefab.  
-
-### Scaling Behavior
-
-If `Scale` is not `1`:  
-
-* Model is scaled
-* Visual effects are scaled
-* Animation speed is adjusted
-* Death effects are cloned once so they can be scaled independently
 
 ---
 
@@ -111,7 +92,43 @@ Controls how OTAB handles the prefab’s components.
 
 ### Default Values
 
+* `Character: Patch`
 * `Growup: Inherit`
+
+### Rules
+
+* `Character` **cannot be removed**
+* `Growup` **can be removed**
+* If a component is set to `Patch`, the matching section must exist.
+* If a section exists but the component is set to `Inherit`, the section is ignored.
+
+---
+
+## Character
+
+```yml
+Character:
+  Name: $my_baby_name
+  Scale: 0.6
+```
+
+Defines the offspring’s visible identity and scaling behavior.  
+
+### Fields
+
+| Field                 | Description                                     |
+| --------------------- | ----------------------------------------------- |
+| `Name`                | Override display name (can be localization key) |
+| `Scale`               | Scales the offspring model                      |
+
+### Scaling Behavior
+
+If `Scale` is not `1`:  
+
+* Model is scaled
+* Visual effects are scaled
+* Animation speed is adjusted
+* Death effects are cloned once so they can be scaled independently
 
 ---
 
@@ -206,7 +223,11 @@ This separation ensures that offspring configuration remains focused on growth a
 
 ```yml
 Components:
+  Character: Patch
   Growup: Patch
+
+Character:
+  Scale: 0.6
 
 Growup:
   GrowTime: 2400
@@ -220,5 +241,9 @@ Growup:
 
 ```yml
 Components:
+  Character: Patch
   Growup: Remove
+
+Character:
+  Scale: 0.5
 ```
