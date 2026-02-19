@@ -16,8 +16,6 @@ Data/MyWorld/Offsprings/Boar_piggy.yml
 ```yml
 Clone:
   From:
-
-Effects:
   RemoveEffects:
   DebugEffects:
 
@@ -56,11 +54,7 @@ If the offspring prefab **does not exist**, OTAB can create it by cloning an exi
 * If the prefab already exists, `Clone` is ignored.
 * If the prefab does not exist, `Clone.From` is required.
 
----
-
-## Effects
-
-### Effects.RemoveEffects
+### Clone.RemoveEffects
 
 Remove specific effects from the cloned prefab.  
 Effects are removed by matching their prefab name.  
@@ -71,7 +65,7 @@ Currently supported components:
 If an effect name does not exist, it is ignored.  
 To list available effects for a prefab, you can enable debug output (see below).  
 
-### Effects.DebugEffects
+### Clone.DebugEffects
 
 Prints all removable effect prefab names of the cloned prefab to the console/log.  
 Use this to identify names for `Clone.RemoveEffects`.  
