@@ -196,7 +196,7 @@ This guarantees that offsprings behave as passive baby creatures and do not inte
 The following `Character` fields are **not supported in Offspring YAML files**:
 
 * `Group`
-* `TamesStickToFaction`
+* `TamedStickToFaction`
 
 If you want to modify these properties, you must create an additional file under:
 
@@ -212,7 +212,7 @@ Components:
 
 Character:
   Group: boar
-  TamesStickToFaction: false
+  TamedStickToFaction: false
 ```
 
 This separation ensures that offspring configuration remains focused on growth and baby behavior, while faction and grouping logic belongs to the adult creature definition.
