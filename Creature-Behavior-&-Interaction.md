@@ -228,8 +228,8 @@ Starvation by itself does nothing.
 It only has gameplay impact if paired with rules such as:
 
 ```yaml
-TamesCanAttackPlayer: WhenStarving
-TamesCanAttackTames: WhenStarving
+TamedCanAttackPlayer: WhenStarving
+TamedCanAttackTamed: WhenStarving
 ```
 
 This makes starvation a **behavioral trigger**, not a hardcoded penalty.
