@@ -25,10 +25,10 @@ Character:
   GroupWhenTamed:
   GroupWhenTamed:
   FactionWhenTamed: 
-  TamesStickToFaction:
-  TamesCanAttackTames:
-  TamesCanBeAttackedByTames:
-  TamesCanAttackPlayer:
+  TamedStickToFaction:
+  TamedCanAttackTamed:
+  TamedCanBeAttackedByTamed:
+  TamedCanAttackPlayer:
 
 MonsterAI:
   ConsumeRange:
@@ -114,10 +114,10 @@ Character:
   Group:
   GroupWhenTamed:
   FactionWhenTamed:
-  TamesStickToFaction:
-  TamesCanAttackTames:
-  TamesCanBeAttackedByTames:
-  TamesCanAttackPlayer:
+  TamedStickToFaction:
+  TamedCanAttackTamed:
+  TamedCanBeAttackedByTamed:
+  TamedCanAttackPlayer:
 ```
 
 ### Fields
@@ -127,12 +127,12 @@ Character:
 | Group                     | Character group while wild        |
 | GroupWhenTamed            | Character group after taming      |
 | FactionWhenTamed          | Character faction after taming    |
-| TamesStickToFaction       | Prevents same-faction hostility   |
-| TamesCanAttackTames       | Controls tame → tame aggression   |
-| TamesCanBeAttackedByTames | Controls incoming tame aggression |
-| TamesCanAttackPlayer      | Controls tame → player aggression |
+| TamedStickToFaction       | Prevents same-faction hostility   |
+| TamedCanAttackTamed       | Controls tame → tame aggression   |
+| TamedCanBeAttackedByTamed | Controls incoming tame aggression |
+| TamedCanAttackPlayer      | Controls tame → player aggression |
 
-`TamesCanAttackTames`, `TamesCanBeAttackedByTames`, and `TamesCanAttackPlayer` use:  
+`TamedCanAttackTamed`, `TamedCanBeAttackedByTamed`, and `TamedCanAttackPlayer` use:  
 
 * Never
 * Always
@@ -143,8 +143,8 @@ Important Notes:
 * These only apply while the creature is tamed.
 * Vanilla Valheim filters (group, faction, aggravated state, etc.) are **still respected**
 * OTAB temporarily adjusts the internal tame-state **only during enemy evaluation**, ensuring full compatibility
-* Outgoing (`TamesCanAttackTames`) and incoming (`TamesCanBeAttackedByTames`) aggression are independent and can be asymmetric.
-* `TamesCanAttackTames` and `TamesCanAttackPlayer` are evaluated independently.
+* Outgoing (`TamedCanAttackTamed`) and incoming (`TamedCanBeAttackedByTamed`) aggression are independent and can be asymmetric.
+* `TamedCanAttackTamed` and `TamedCanAttackPlayer` are evaluated independently.
 
 ### FactionWhenTamed
 
@@ -164,10 +164,10 @@ Important Notes:
 * PlayerSpawned
 * TrainingDummy
 
-### TamesStickToFaction
+### TamedStickToFaction
 
 Prevents hostility inside same faction between wild vs. tamed creatures.  
-A tamed deer with *TamesStickToFaction* set to *true* will never get attacked by wild creatures of same faction.  
+A tamed deer with *TamedStickToFaction* set to *true* will never get attacked by wild creatures of same faction.  
 
 ---
 
