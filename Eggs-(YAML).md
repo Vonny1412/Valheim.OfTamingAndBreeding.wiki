@@ -66,6 +66,9 @@ Behavior depends on the `Components` configuration.
 ```yml
 Clone:
   From: ChickenEgg
+  Name: 
+  Description: 
+  Scale: 
 ```
 
 If the egg prefab **does not exist**, OTAB can create it by cloning an existing item prefab.  
