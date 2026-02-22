@@ -316,6 +316,8 @@ Partner:
     Weight:
 ```
 
+Defines valid breeding partners.  
+
 * If offspring requires a partner (`NeedPartner: true`), the partner list must not be empty.
 * Even for same-species breeding, the prefab must be listed explicitly.
 
@@ -325,12 +327,6 @@ Partner:
 |----------|--------|---------|----------|---------------------------------|
 | `Prefab` | string | —       | yes      | Partner prefab name.            |
 | `Weight` | float  | 1.0     | no       | Relative selection weight.      |
-
-Defines valid breeding partners.  
-
-Weights are relative probabilities.  
-
-If partner-based breeding is required, this list must not be empty.  
 
 ---
 
@@ -346,9 +342,6 @@ Offspring:
     MaxLevel:
 ```
 
-* `NeedPartnerPrefab` is only needed when you want to restrict an offspring to a specific partner, despite multiple partners being possible.
-* If `NeedPartner` is true and no valid partner is available, no procreation will occur.
-
 #### Offspring Fields
 
 | Field               | Type   | Default | Required    | Description                                         |
@@ -359,6 +352,9 @@ Offspring:
 | `NeedPartnerPrefab` | string | null    | no          | Restricts spawning to a specific partner prefab.    |
 | `LevelUpChance`     | float  | null    | no          | Chance to gain +1 level on spawn.                   |
 | `MaxLevel`          | int    | null    | conditional | Maximum level (required if `LevelUpChance` is set). |
+
+* `NeedPartnerPrefab` is only needed when you want to restrict an offspring to a specific partner, despite multiple partners being possible.
+* If `NeedPartner` is true and no valid partner is available, no procreation will occur.
 
 ---
 
