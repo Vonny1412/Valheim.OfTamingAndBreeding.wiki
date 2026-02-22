@@ -48,11 +48,6 @@ Clone:
   DebugEffects:
 ```
 
-If the offspring prefab **does not exist**, OTAB can create it by cloning an existing prefab.
-
-* If the prefab already exists, `Clone` is ignored.
-* If the prefab does not exist, `Clone.From` is required.
-
 ### Fields
 
 | Field             | Type         | Default | Required | Description                                       |
@@ -63,6 +58,9 @@ If the offspring prefab **does not exist**, OTAB can create it by cloning an exi
 | `MaxHealthFactor` | float        | 1.0     | no       | Max health factor of the base prefab.             |
 | `RemoveEffects`   | list(string) | empty   | no       | Effects removed from the cloned prefab.           |
 | `DebugEffects`    | bool         | false   | no       | Logs removable effect names.                      |
+
+If the offspring prefab **does not exist**, OTAB can create it by cloning an existing prefab.  
+If the prefab already exists, `Clone` is ignored.  
 
 ### Scaling Behavior
 
