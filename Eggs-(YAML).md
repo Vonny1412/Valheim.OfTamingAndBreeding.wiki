@@ -19,12 +19,10 @@ Clone:
   Name:
   Description:
   Scale:
-
 Components:
   Item:
   Floating:
   EggGrow:
-
 Item:
   ItemType:
   Weight:
@@ -39,10 +37,8 @@ Item:
   DisableParticles:
   ScaleByQuality:
   ScaleWeightByQuality:
-
 Floating:
   WaterLevelOffset:
-
 EggGrow:
   GrowTime:
   UpdateInterval:
