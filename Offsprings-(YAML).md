@@ -181,34 +181,6 @@ This guarantees that offsprings behave as passive baby creatures and do not inte
 
 ---
 
-## Offspring Character Limitations
-
-The following `Character` fields are **not supported in Offspring YAML files**:
-
-* `Group`
-* `TamedStickToFaction`
-
-If you want to modify these properties, you must create an additional file under:
-
-```
-Data/MyWorld/Creatures/<PrefabName>.yml
-```
-
-Example:
-
-```yml
-Components:
-  Character: Patch
-
-Character:
-  Group: boar
-  TamedStickToFaction: false
-```
-
-This separation ensures that offspring configuration remains focused on growth and baby behavior, while faction and grouping logic belongs to the adult creature definition.
-
----
-
 ## Minimal Examples
 
 ### Growing offspring
