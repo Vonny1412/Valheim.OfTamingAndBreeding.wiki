@@ -123,15 +123,15 @@ Character:
 
 ### Fields
 
-| Field                     | Description                       |
-| ------------------------- | --------------------------------- |
-| Group                     | Character group while wild        |
-| GroupWhenTamed            | Character group after taming      |
-| FactionWhenTamed          | Character faction after taming    |
-| TamedStickToFaction       | Prevents same-faction hostility   |
-| TamedCanAttackTamed       | Controls tame → tame aggression   |
-| TamedCanBeAttackedByTamed | Controls incoming tame aggression |
-| TamedCanAttackPlayer      | Controls tame → player aggression |
+| Field                       | Type         | Default | Required | Description                                                         |
+|-----------------------------|--------------|---------|----------|---------------------------------------------------------------------|
+| `Group`                     | string       | ""      | no       | Character group while wild.                                         |
+| `GroupWhenTamed`            | string       | null    | no       | Character group after taming.                                       |
+| `FactionWhenTamed`          | string       | null    | no       | Character faction after taming.                                     |
+| `TamedStickToFaction`       | bool         | false   | no       | Prevents hostility within the same faction (vanilla-like behavior). |
+| `TamedCanAttackTamed`       | string(enum) | Never   | no       | Controls aggression toward other tamed creatures.                   |
+| `TamedCanBeAttackedByTamed` | string(enum) | Never   | no       | Controls incoming aggression from tamed creatures.                  |
+| `TamedCanAttackPlayer`      | string(enum) | Never   | no       | Controls aggression toward players.                                 |
 
 `TamedCanAttackTamed`, `TamedCanBeAttackedByTamed`, and `TamedCanAttackPlayer` use:  
 
@@ -187,13 +187,13 @@ MonsterAI:
 
 ### Fields
 
-| Field                 | Description                       |
-| --------------------- | --------------------------------- |
-| ConsumeItems          | Allowed food items                |
-| ConsumeRange          | Distance required to consume food |
-| ConsumeSearchRange    | Radius for searching food         |
-| ConsumeSearchInterval | Seconds between searches          |
-| TamedStayNearSpawn    | If set to true the creature stays near its spawn point |
+| Field                   | Type         | Default | Required | Description                                               |
+|-------------------------|--------------|---------|----------|-----------------------------------------------------------|
+| `ConsumeItems`          | list(object) | null    | no       | Allowed food items. Use `[]` to clear the default list.   |
+| `ConsumeRange`          | float        | 2.0     | no       | Distance required to consume food.                        |
+| `ConsumeSearchRange`    | float        | 5.0     | no       | Radius used to search for food.                           |
+| `ConsumeSearchInterval` | float        | 10.0    | no       | Time in seconds between food searches.                    |
+| `TamedStayNearSpawn`    | bool         | null    | no       | If true, the creature stays near its spawn point.         |
 
 `ConsumeItems: null` → keep vanilla list  
 `ConsumeItems: []` → eats nothing  
@@ -202,7 +202,12 @@ AnimalAI prefabs are automatically supported.
 If a prefab uses `AnimalAI` instead of `MonsterAI` and `Components.MonsterAI: Patch` is set,  
 OTAB injects an internal MonsterAI-compatible wrapper so the `MonsterAI` YAML works for animals and monsters alike.  
 
-`ConsumeItems.FedDurationFactor` is an OTAB multiplier applied to the creature's fed duration.  
+#### ConsumeItems Entry
+
+| Field               | Type   | Default | Required | Description                                      |
+|---------------------|--------|---------|----------|--------------------------------------------------|
+| `Prefab`            | string | null    | yes      | Prefab name of the food item.                   |
+| `FedDurationFactor` | float  | 1.0     | no       | Multiplier applied to the feeding duration.     |
 
 ---
 
@@ -223,12 +228,12 @@ Tameable:
 
 ### Fields
 
-| Field               | Description                    |
-| ------------------- | ------------------------------ |
-| TamingTime          | Seconds required to tame       |
-| FedDuration         | Base fed duration              |
-| Commandable         | Enables follow / stay commands |
-| StarvingGraceFactor | Additional hungry tolerance    |
+| Field                 | Type  | Default | Required | Description                                   |
+|-----------------------|-------|---------|----------|-----------------------------------------------|
+| `TamingTime`          | float | 1800.0  | no       | Time in seconds required to tame.             |
+| `FedDuration`         | float | 600.0   | no       | Base fed duration in seconds.                 |
+| `Commandable`         | bool  | false   | no       | Enables follow / stay commands.               |
+| `StarvingGraceFactor` | float | null    | no       | Additional hungry tolerance factor.           |
 
 ### Value Semantics
 
@@ -259,20 +264,21 @@ Defines additional time before the creature becomes starving.
 
 ```yaml
 Procreation:
-  PregnancyChance:
-  PregnancyDuration:
-  RequiredLovePoints:
-  MaxCreatures:
-  ExtraSiblingChance:
-  MaxSiblingsPerPregnancy:
-  PartnerRecheckSeconds:
-  ProcreateWhileSwimming:
-  MaxCreaturesCountPrefabs:
-
+  UpdateInterval:
+  TotalCheckRange: 
   Partner:
     - Prefab:
       Weight:
-
+  PartnerRecheckSeconds:
+  PartnerCheckRange: 
+  PregnancyChance:
+  PregnancyDuration:
+  RequiredLovePoints:
+  ExtraSiblingChance:
+  MaxSiblingsPerPregnancy:
+  ProcreateWhileSwimming:
+  MaxCreatures:
+  MaxCreaturesCountPrefabs:
   Offspring:
     - Prefab:
       Weight:
@@ -284,17 +290,22 @@ Procreation:
 
 ### Root Fields
 
-| Field                    | Description                          |
-| ------------------------ | ------------------------------------ |
-| PregnancyChance          | Chance per update to start pregnancy |
-| PregnancyDuration        | Seconds until birth                  |
-| RequiredLovePoints       | Required bonding level               |
-| MaxCreatures             | Population cap                       |
-| ExtraSiblingChance       | Chance for additional sibling        |
-| MaxSiblingsPerPregnancy  | Maximum siblings                     |
-| PartnerRecheckSeconds    | Time before abandoning partner       |
-| ProcreateWhileSwimming   | Allow breeding in water              |
-| MaxCreaturesCountPrefabs | Count multiple prefabs together      |
+| Field                      | Type         | Default | Required | Description                                              |
+|----------------------------|--------------|---------|----------|----------------------------------------------------------|
+| `UpdateInterval`           | float        | 10.0    | no       | Interval in seconds between procreation checks.          |
+| `TotalCheckRange`          | float        | 10.0    | no       | Total range used to search for valid partners.           |
+| `Partner`                  | list(object) | —       | yes      | List of valid partner prefab entries.                    |
+| `PartnerRecheckSeconds`    | float        | null    | no       | Time before abandoning the current partner.              |
+| `PartnerCheckRange`        | float        | 3.0     | no       | Distance in meters required to interact with a partner.  |
+| `PregnancyChance`          | float        | 0.33    | no       | Chance per update to start pregnancy.                    |
+| `PregnancyDuration`        | float        | 60.0    | no       | Time in seconds until birth.                             |
+| `RequiredLovePoints`       | int          | 3       | no       | Required bonding level before pregnancy can start.       |
+| `ExtraSiblingChance`       | float        | 0.0     | no       | Chance to spawn an additional sibling.                   |
+| `MaxSiblingsPerPregnancy`  | int          | 0       | no       | Maximum additional siblings per pregnancy.               |
+| `ProcreateWhileSwimming`   | bool         | true    | no       | Allows breeding while swimming (vanilla behavior).       |
+| `MaxCreatures`             | int          | 4       | no       | Population cap for this creature type.                   |
+| `MaxCreaturesCountPrefabs` | list(string) | empty   | no       | Prefabs counted together for population limit.           |
+| `Offspring`                | list(object) | —       | yes      | List of possible offspring prefab entries.               |
 
 * Global pregnancy duration can be adjusted by the config "GlobalPregnancyDurationFactor".
 
@@ -313,10 +324,10 @@ Partner:
 
 #### Fields
 
-| Field             | Description                  |
-| ----------------- | ---------------------------- |
-| Prefab            | Partner prefab               |
-| Weight            | Selection weight             |
+| Field    | Type   | Default | Required | Description                     |
+|----------|--------|---------|----------|---------------------------------|
+| `Prefab` | string | —       | yes      | Partner prefab name.            |
+| `Weight` | float  | 1.0     | no       | Relative selection weight.      |
 
 Defines valid breeding partners.  
 
@@ -343,14 +354,14 @@ Offspring:
 
 #### Fields
 
-| Field             | Description                  |
-| ----------------- | ---------------------------- |
-| Prefab            | Offspring prefab             |
-| Weight            | Selection weight             |
-| NeedPartner       | Requires partner             |
-| NeedPartnerPrefab | Restrict to specific partner |
-| LevelUpChance     | Chance to gain +1 level      |
-| MaxLevel          | Maximum level                |
+| Field               | Type   | Default | Required    | Description                                         |
+|---------------------|--------|---------|-------------|-----------------------------------------------------|
+| `Prefab`            | string | —       | yes         | Offspring prefab name.                              |
+| `Weight`            | float  | 1.0     | no          | Relative selection weight.                          |
+| `NeedPartner`       | bool   | true    | no          | Requires a partner for this offspring to spawn.     |
+| `NeedPartnerPrefab` | string | null    | no          | Restricts spawning to a specific partner prefab.    |
+| `LevelUpChance`     | float  | null    | no          | Chance to gain +1 level on spawn.                   |
+| `MaxLevel`          | int    | null    | conditional | Maximum level (required if `LevelUpChance` is set). |
 
 ---
 
