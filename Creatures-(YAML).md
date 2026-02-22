@@ -46,20 +46,21 @@ Tameable:
   StarvingGraceFactor:
 
 Procreation:
-  PregnancyChance:
-  PregnancyDuration:
-  RequiredLovePoints:
-  MaxCreatures:
-  ExtraSiblingChance:
-  MaxSiblingsPerPregnancy:
-  PartnerRecheckSeconds:
-  ProcreateWhileSwimming:
-  MaxCreaturesCountPrefabs:
-
+  UpdateInterval:
+  TotalCheckRange: 
   Partner:
     - Prefab:
       Weight:
-
+  PartnerRecheckSeconds:
+  PartnerCheckRange: 
+  PregnancyChance:
+  PregnancyDuration:
+  RequiredLovePoints:
+  ExtraSiblingChance:
+  MaxSiblingsPerPregnancy:
+  ProcreateWhileSwimming:
+  MaxCreatures:
+  MaxCreaturesCountPrefabs:
   Offspring:
     - Prefab:
       Weight:
