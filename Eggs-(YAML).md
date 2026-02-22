@@ -80,6 +80,14 @@ If the egg prefab **does not exist**, OTAB can create it by cloning an existing 
 * If the prefab already exists, `Clone` is ignored.
 * If the prefab does not exist, `Clone.From` is required.
 
+### Fields
+
+| Field         | Type   | Default | Required | Description                                  |
+|---------------|--------|---------|----------|----------------------------------------------|
+| `Name`        | string | null    | no       | Item name (localization key allowed).        |
+| `Description` | string | null    | no       | Item description (localization key allowed). |
+| `Scale`       | float  | 1       | no       | Scale of the cloned prefab.                  |
+
 ---
 
 ## Components
@@ -136,16 +144,21 @@ Item:
 
 ### Common Fields
 
-| Field          | Description                                                   |
-| -------------- | ------------------------------------------------------------- |
-| `Name`         | Item name (can be a localization key)                         |
-| `Description`  | Item description (can be a localization key)                  |
-| `ItemType`     | Valheim item type (string enum, e.g. `Misc`, `Consumable`, …) |
-| `Weight`       | Item weight                                                   |
-| `Value`        | Trader value                                                  |
-| `Teleportable` | Whether the item can be teleported                            |
-| `MaxStackSize` | Maximum stack size                                            |
-| `MaxQuality`   | Maximum quality level                                         |
+| Field                  | Type   | Default | Required | Description                                                 |
+|------------------------|--------|---------|----------|-------------------------------------------------------------|
+| `ItemType`             | string | null    | no       | Valheim item type (string enum, e.g. `Misc`, `Consumable`). |
+| `Weight`               | float  | 1.0     | no       | Item weight.                                                |
+| `Value`                | int    | 0       | no       | Trader value.                                               |
+| `Teleportable`         | bool   | true    | no       | Whether the item can be teleported.                         |
+| `MaxStackSize`         | int    | 1       | no       | Maximum stack size.                                         |
+| `MaxQuality`           | int    | 1       | no       | Maximum quality level.                                      |
+| `ItemTintRgb`          | string | null    | no       | RGB tint applied to the item model and icon.                |
+| `ParticlesTintRgb`     | string | null    | no       | RGB tint applied to particle systems.                       |
+| `LightsTintRgb`        | string | null    | no       | RGB tint applied to light components.                       |
+| `LightsScale`          | float  | 1.0     | no       | Multiplier for light range (`0` disables lights).           |
+| `DisableParticles`     | bool   | false   | no       | Disables particle renderers.                                |
+| `ScaleWeightByQuality` | float  | 1.0     | no       | Multiplies item weight per quality level.                   |
+| `ScaleByQuality`       | float  | 1.0     | no       | Multiplies model scale per quality level.                   |
 
 ### `MaxQuality` and stacking behavior
 
@@ -215,7 +228,6 @@ Both formats produce identical results.
 
 ### Scaling
 
-* `Scale` is handled by OTAB scaling logic.
 * `ScaleByQuality` and `ScaleWeightByQuality` affect Valheim’s built-in quality scaling behavior.
 
 ---
@@ -234,9 +246,9 @@ Controls whether the egg **floats on water** instead of sinking.
 
 ### Fields
 
-| Field              | Description                               |
-| ------------------ | ----------------------------------------- |
-| `WaterLevelOffset` | Vertical offset relative to water surface |
+| Field             | Type  | Default | Required | Description                                    |
+|-------------------|-------|---------|----------|------------------------------------------------|
+| `WaterLevelOffset`| float | 0.5     | yes      | Vertical offset relative to the water surface. |
 
 Notes:  
 
@@ -277,16 +289,17 @@ Important:
 
 ### Fields
 
-| Field                    | Description                                                 |
-| ------------------------ | ----------------------------------------------------------- |
-| `GrowTime`               | Time in seconds until hatching                              |
-| `UpdateInterval`         | Update interval in seconds                                  |
-| `RequireNearbyFire`      | Requires nearby fire to progress                            |
-| `RequireUnderRoof`       | Requires roof/cover                                         |
-| `RequireCoverPercentige` | Required cover percentage (0..1)                            |
-| `RequireAnyBiome`        | Only grows if located in any listed biome (OTAB)            |
-| `RequireLiquid`          | Only grows in the specified liquid (`Water` / `Tar`) (OTAB) |
-| `RequireLiquidDepth`     | Minimum depth below liquid surface required (OTAB)          |
+| Field                    | Type         | Default | Required | Description                                                     |
+|--------------------------|--------------|---------|----------|-----------------------------------------------------------------|
+| `GrowTime`               | float        | 60.0    | no       | Time in seconds until hatching.                                 |
+| `UpdateInterval`         | float        | 5.0     | no       | Update interval in seconds.                                     |
+| `RequireNearbyFire`      | bool         | false   | no       | Requires nearby fire to progress (Valheim default: true).       |
+| `RequireUnderRoof`       | bool         | false   | no       | Requires roof/cover (Valheim default: true).                    |
+| `RequireCoverPercentige` | float        | 0.0     | no       | Minimum required cover percentage (0–1) (Valheim default: 0.7). |
+| `RequireAnyBiome`        | list(string) | empty   | no       | Only grows if located in any listed biome (OTAB).               |
+| `RequireLiquid`          | string       | null    | no       | Only grows in the specified liquid (`Water` / `Tar`) (OTAB).    |
+| `RequireLiquidDepth`     | float        | 0.0     | no       | Minimum depth below liquid surface required (OTAB).             |
+| `Grown`                  | list(object) | —       | yes      | Weighted list of possible grown prefabs.                        |
 
 * Global growing time can be adjusted by the config "GlobalGrowTimeFactor".
 
@@ -348,12 +361,12 @@ Notes:
 
 #### Fields
 
-| Field             | Description                               |
-| ----------------- | ----------------------------------------- |
-| `Prefab`          | Prefab to spawn (creature or item)        |
-| `Weight`          | Selection weight (higher = more likely)   |
-| `Tamed`           | Whether spawned creatures should be tamed |
-| `ShowHatchEffect` | Whether hatch effects should be shown     |
+| Field            | Type   | Default | Required | Description                                       |
+|------------------|--------|---------|----------|---------------------------------------------------|
+| `Prefab`         | string | —       | yes      | Prefab to spawn (creature or item).               |
+| `Weight`         | float  | 1.0     | no       | Selection weight (higher values are more likely). |
+| `Tamed`          | bool   | true    | no       | Whether spawned creatures should be tamed.        |
+| `ShowHatchEffect`| bool   | true    | no       | Whether hatch effects are shown.                  |
 
 ---
 
