@@ -21,10 +21,8 @@ Clone:
   MaxHealthFactor:
   RemoveEffects:
   DebugEffects:
-
 Components:
   Growup:
-
 Growup:
   GrowTime:
   InheritTame:
@@ -187,7 +185,6 @@ This guarantees that offsprings behave as passive baby creatures and do not inte
 ```yml
 Components:
   Growup: Patch
-
 Growup:
   GrowTime: 2400
   InheritTame: true
