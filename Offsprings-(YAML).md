@@ -28,7 +28,6 @@ Components:
 Growup:
   GrowTime:
   InheritTame:
-
   Grown:
     - Prefab:
       Weight:
