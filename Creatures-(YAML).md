@@ -19,7 +19,6 @@ Components:
   MonsterAI: Patch
   Tameable: Inherit
   Procreation: Inherit
-
 Character:
   Group:
   GroupWhenTamed:
@@ -29,7 +28,6 @@ Character:
   TamedCanAttackTamed:
   TamedCanBeAttackedByTamed:
   TamedCanAttackPlayer:
-
 MonsterAI:
   ConsumeItems:
     - Prefab:
@@ -38,13 +36,11 @@ MonsterAI:
   ConsumeSearchRange:
   ConsumeSearchInterval:
   TamedStayNearSpawn:
-
 Tameable:
   TamingTime:
   FedDuration:
   Commandable:
   StarvingGraceFactor:
-
 Procreation:
   UpdateInterval:
   TotalCheckRange: 
