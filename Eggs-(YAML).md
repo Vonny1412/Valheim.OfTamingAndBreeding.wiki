@@ -71,11 +71,6 @@ Clone:
   Scale: 
 ```
 
-If the egg prefab **does not exist**, OTAB can create it by cloning an existing item prefab.  
-
-* If the prefab already exists, `Clone` is ignored.
-* If the prefab does not exist, `Clone.From` is required.
-
 ### Fields
 
 | Field         | Type   | Default | Required | Description                                  |
@@ -84,6 +79,11 @@ If the egg prefab **does not exist**, OTAB can create it by cloning an existing 
 | `Name`        | string | null    | no       | Item name (localization key allowed).        |
 | `Description` | string | null    | no       | Item description (localization key allowed). |
 | `Scale`       | float  | 1       | no       | Scale of the cloned prefab.                  |
+
+If the egg prefab **does not exist**, OTAB can create it by cloning an existing item prefab.  
+
+* If the prefab already exists, `Clone` is ignored.
+* If the prefab does not exist, `Clone.From` is required.
 
 ---
 
@@ -272,10 +272,6 @@ EggGrow:
       ShowHatchEffect: true
 ```
 
-Important:  
-
-* Eggs only grow while the **stack size is exactly 1**. Stacked eggs do not progress until separated.
-
 ### Fields
 
 | Field                    | Type         | Default | Required | Description                                                     |
@@ -290,6 +286,9 @@ Important:
 | `RequireLiquidDepth`     | float        | 0.0     | no       | Minimum depth below liquid surface required (OTAB).             |
 | `Grown`                  | list(object) | —       | yes      | Weighted list of possible grown prefabs.                        |
 
+Important:  
+
+* Eggs only grow while the **stack size is exactly 1**. Stacked eggs do not progress until separated.
 * Global growing time can be adjusted by the config "GlobalGrowTimeFactor".
 
 ### RequireAnyBiome
@@ -343,11 +342,6 @@ Grown:
     ShowHatchEffect: true
 ```
 
-Notes:  
-
-* The selected `Grown` entry is chosen **once per egg** and stored internally (persistent, not rerolled every update).
-* Egg **item quality is transferred** to the spawned prefab (creature level or item quality, depending on prefab type).
-
 #### Fields
 
 | Field            | Type   | Default | Required | Description                                       |
@@ -356,6 +350,11 @@ Notes:
 | `Weight`         | float  | 1.0     | no       | Selection weight (higher values are more likely). |
 | `Tamed`          | bool   | true    | no       | Whether spawned creatures should be tamed.        |
 | `ShowHatchEffect`| bool   | true    | no       | Whether hatch effects are shown.                  |
+
+Notes:  
+
+* The selected `Grown` entry is chosen **once per egg** and stored internally (persistent, not rerolled every update).
+* Egg **item quality is transferred** to the spawned prefab (creature level or item quality, depending on prefab type).
 
 ---
 
