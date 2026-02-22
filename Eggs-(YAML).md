@@ -16,6 +16,9 @@ Data/MyWorld/Eggs/ChickenEgg.yml
 ```yml
 Clone:
   From:
+  Name:
+  Description:
+  Scale:
 
 Components:
   Item:
@@ -23,22 +26,17 @@ Components:
   EggGrow:
 
 Item:
-  Name:
-  Description:
   ItemType:
   Weight:
   MaxStackSize:
   MaxQuality:
   Teleportable:
   Value:
-
   ItemTintRgb:
   ParticlesTintRgb:
   LightsTintRgb:
   LightsScale:
   DisableParticles:
-
-  Scale:
   ScaleByQuality:
   ScaleWeightByQuality:
 
@@ -55,7 +53,6 @@ EggGrow:
     - <Biome>
   RequireLiquid:
   RequireLiquidDepth:
-
   Grown:
     - Prefab:
       Weight:
@@ -123,21 +120,16 @@ Defines the egg as an item (name, stack size, tooltip, tinting, scaling, etc.).
 
 ```yml
 Item:
-  Name: $item_chicken_egg
-  Description: $item_chicken_egg_description
   ItemType: Consumable
   Weight: 1
   MaxStackSize: 20
   Teleportable: true
   Value: 0
-
   ItemTintRgb: "#FFFFFF"
   ParticlesTintRgb: "#FFFFFF"
   LightsTintRgb: "#FFFFFF"
   LightsScale: 1
   DisableParticles: false
-
-  Scale: 1.0
   ScaleByQuality: 0.0
   ScaleWeightByQuality: 0.0
 ```
@@ -265,17 +257,14 @@ Controls how the egg hatches over time.
 EggGrow:
   GrowTime: 1800
   UpdateInterval: 10
-
   RequireNearbyFire: true
   RequireUnderRoof: false
   RequireCoverPercentige: 0.0
-
   RequireAnyBiome:
     - Meadows
     - BlackForest
   RequireLiquid: Water
   RequireLiquidDepth: 0.0
-
   Grown:
     - Prefab: Chicken
       Weight: 1
@@ -379,7 +368,6 @@ Components:
   Item: Inherit
   Floating: Inherit
   EggGrow: Patch
-
 EggGrow:
   GrowTime: 1200
   Grown:
@@ -394,20 +382,16 @@ EggGrow:
 ```yml
 Clone:
   From: ChickenEgg
-
+  Name: $my_custom_egg
 Components:
   Item: Patch
   Floating: Patch
   EggGrow: Patch
-
 Item:
-  Name: $my_custom_egg
   MaxStackSize: 50
   ItemTintRgb: "#FF66AA"
-
 Floating:
   WaterLevelOffset: 0.66
-
 EggGrow:
   GrowTime: 2400
   Grown:
