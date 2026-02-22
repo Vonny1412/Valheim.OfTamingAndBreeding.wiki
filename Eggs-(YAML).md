@@ -134,7 +134,7 @@ Item:
   ScaleWeightByQuality: 0.0
 ```
 
-### Common Fields
+### Fields
 
 | Field                  | Type   | Default | Required | Description                                                 |
 |------------------------|--------|---------|----------|-------------------------------------------------------------|
