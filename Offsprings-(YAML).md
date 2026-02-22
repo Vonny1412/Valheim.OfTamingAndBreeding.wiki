@@ -57,14 +57,14 @@ If the offspring prefab **does not exist**, OTAB can create it by cloning an exi
 
 ### Fields
 
-| Field                 | Description                                     |
-| --------------------- | ----------------------------------------------- |
-| `From`                | Name of the prefab to clone from                |
-| `Name`                | Override display name (can be localization key) |
-| `Scale`               | Scales the offspring model                      |
-| `MaxHealthFactor`     | Scales the base prefab’s maximum health         |
-| `RemoveEffects`       | List of effects to be removed from the cloned prefab |
-| `DebugEffects`        | Print out names of removeable effects           |
+| Field             | Type         | Default | Required | Description                                       |
+|-------------------|--------------|---------|----------|---------------------------------------------------|
+| `From`            | string       | —       | yes      | Prefab to clone from.                             |
+| `Name`            | string       | null    | no       | Display name override (localization key allowed). |
+| `Scale`           | float        | 1.0     | no       | Model scale multiplier.                           |
+| `MaxHealthFactor` | float        | 1.0     | no       | Max health factor of the base prefab.             |
+| `RemoveEffects`   | list(string) | empty   | no       | Effects removed from the cloned prefab.           |
+| `DebugEffects`    | bool         | false   | no       | Logs removable effect names.                      |
 
 ### Scaling Behavior
 
@@ -139,11 +139,11 @@ Growup:
 
 ### Fields
 
-| Field         | Description                                          |
-| ------------- | ---------------------------------------------------- |
-| `GrowTime`    | Time in seconds until growth                         |
-| `InheritTame` | If true, the grown creature inherits the tamed state |
-| `Grown`       | Weighted list of possible grown prefabs              |
+| Field        | Type         | Default | Required | Description                                           |
+|--------------|--------------|---------|----------|-------------------------------------------------------|
+| `GrowTime`   | float        | 60.0    | no       | Time in seconds until growth completes.               |
+| `InheritTame`| bool         | true    | no       | If true, the grown creature inherits the tamed state. |
+| `Grown`      | list(object) | —       | yes      | Weighted list of possible grown prefabs.              |
 
 * Global growing time can be adjusted by the config "GlobalGrowTimeFactor".
 
