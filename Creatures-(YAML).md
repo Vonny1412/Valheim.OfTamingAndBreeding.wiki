@@ -31,12 +31,13 @@ Character:
   TamedCanAttackPlayer:
 
 MonsterAI:
-  ConsumeRange:
-  ConsumeSearchRange:
-  ConsumeSearchInterval:
   ConsumeItems:
     - Prefab:
       FedDurationFactor:
+  ConsumeRange:
+  ConsumeSearchRange:
+  ConsumeSearchInterval:
+  TamedStayNearSpawn:
 
 Tameable:
   TamingTime:
@@ -175,22 +176,24 @@ A tamed deer with *TamedStickToFaction* set to *true* will never get attacked by
 
 ```yaml
 MonsterAI:
-  ConsumeRange:
-  ConsumeSearchRange:
-  ConsumeSearchInterval:
   ConsumeItems:
     - Prefab:
       FedDurationFactor:
+  ConsumeRange:
+  ConsumeSearchRange:
+  ConsumeSearchInterval:
+  TamedStayNearSpawn:
 ```
 
 ### Fields
 
 | Field                 | Description                       |
 | --------------------- | --------------------------------- |
+| ConsumeItems          | Allowed food items                |
 | ConsumeRange          | Distance required to consume food |
 | ConsumeSearchRange    | Radius for searching food         |
 | ConsumeSearchInterval | Seconds between searches          |
-| ConsumeItems          | Allowed food items                |
+| TamedStayNearSpawn    | If set to true the creature stays near its spawn point |
 
 `ConsumeItems: null` → keep vanilla list  
 `ConsumeItems: []` → eats nothing  
@@ -199,7 +202,7 @@ AnimalAI prefabs are automatically supported.
 If a prefab uses `AnimalAI` instead of `MonsterAI` and `Components.MonsterAI: Patch` is set,  
 OTAB injects an internal MonsterAI-compatible wrapper so the `MonsterAI` YAML works for animals and monsters alike.  
 
-`FedDurationFactor` is an OTAB multiplier applied to the creature's fed duration.  
+`ConsumeItems.FedDurationFactor` is an OTAB multiplier applied to the creature's fed duration.  
 
 ---
 
