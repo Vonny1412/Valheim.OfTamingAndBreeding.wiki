@@ -285,7 +285,7 @@ Procreation:
       MaxLevel:
 ```
 
-### Root Fields
+### Fields
 
 | Field                      | Type         | Default | Required | Description                                              |
 |----------------------------|--------------|---------|----------|----------------------------------------------------------|
@@ -319,7 +319,7 @@ Partner:
 * If offspring requires a partner (`NeedPartner: true`), the partner list must not be empty.
 * Even for same-species breeding, the prefab must be listed explicitly.
 
-#### Fields
+#### Partner Fields
 
 | Field    | Type   | Default | Required | Description                     |
 |----------|--------|---------|----------|---------------------------------|
@@ -349,7 +349,7 @@ Offspring:
 * `NeedPartnerPrefab` is only needed when you want to restrict an offspring to a specific partner, despite multiple partners being possible.
 * If `NeedPartner` is true and no valid partner is available, no procreation will occur.
 
-#### Fields
+#### Offspring Fields
 
 | Field               | Type   | Default | Required    | Description                                         |
 |---------------------|--------|---------|-------------|-----------------------------------------------------|
