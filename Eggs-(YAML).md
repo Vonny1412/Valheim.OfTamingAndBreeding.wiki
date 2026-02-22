@@ -6,7 +6,7 @@ The filename (without `.yml`) must match the egg prefab name.
 Example:  
 
 ```
-Data/MyWorld/Eggs/MyCustomEgg.yml
+Data/MyWorld/Eggs/GiraffeEgg.yml
 ```
 
 ---
