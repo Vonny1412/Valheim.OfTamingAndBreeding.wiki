@@ -80,6 +80,7 @@ If the egg prefab **does not exist**, OTAB can create it by cloning an existing 
 
 | Field         | Type   | Default | Required | Description                                  |
 |---------------|--------|---------|----------|----------------------------------------------|
+| `From`        | string | —       | yes      | Prefab to clone from.                        |
 | `Name`        | string | null    | no       | Item name (localization key allowed).        |
 | `Description` | string | null    | no       | Item description (localization key allowed). |
 | `Scale`       | float  | 1       | no       | Scale of the cloned prefab.                  |
