@@ -81,9 +81,7 @@ Clone:
 | `Scale`       | float  | 1       | no       | Scale of the cloned prefab.                  |
 
 If the egg prefab **does not exist**, OTAB can create it by cloning an existing item prefab.  
-
-* If the prefab already exists, `Clone` is ignored.
-* If the prefab does not exist, `Clone.From` is required.
+If the prefab already exists, `Clone` is ignored.  
 
 ---
 
