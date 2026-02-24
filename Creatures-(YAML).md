@@ -64,6 +64,7 @@ Procreation:
       NeedPartnerPrefab:
       LevelUpChance:
       MaxLevel:
+      SpawnTamed:
 ```
 
 Sections are optional.  
@@ -283,6 +284,7 @@ Procreation:
       NeedPartnerPrefab:
       LevelUpChance:
       MaxLevel:
+      SpawnTamed:
 ```
 
 ### Fields
@@ -340,6 +342,7 @@ Offspring:
     NeedPartnerPrefab:
     LevelUpChance:
     MaxLevel:
+    SpawnTamed:
 ```
 
 #### Offspring Fields
@@ -352,6 +355,7 @@ Offspring:
 | `NeedPartnerPrefab` | string | null    | no          | Restricts spawning to a specific partner prefab.    |
 | `LevelUpChance`     | float  | null    | no          | Chance to gain +1 level on spawn.                   |
 | `MaxLevel`          | int    | null    | conditional | Maximum level (required if `LevelUpChance` is set). |
+| `SpawnTamed`        | bool   | true    | no          | Spawn the upcoming offspring tamed or not           |
 
 * `NeedPartnerPrefab` is only needed when you want to restrict an offspring to a specific partner, despite multiple partners being possible.
 * If `NeedPartner` is true and no valid partner is available, no procreation will occur.
