@@ -35,6 +35,7 @@ MonsterAI:
   ConsumeRange:
   ConsumeSearchRange:
   ConsumeSearchInterval:
+  ConsumeAnimation:
   TamedStayNearSpawn:
 Tameable:
   TamingTime:
@@ -180,6 +181,7 @@ MonsterAI:
   ConsumeRange:
   ConsumeSearchRange:
   ConsumeSearchInterval:
+  ConsumeAnimation:
   TamedStayNearSpawn:
 ```
 
@@ -191,6 +193,7 @@ MonsterAI:
 | `ConsumeRange`          | float        | 2.0     | no       | Distance required to consume food.                        |
 | `ConsumeSearchRange`    | float        | 5.0     | no       | Radius used to search for food.                           |
 | `ConsumeSearchInterval` | float        | 10.0    | no       | Time in seconds between food searches.                    |
+| `ConsumeAnimation`      | string       | null    | no       | Name of custom animation when eating.                     |
 | `TamedStayNearSpawn`    | bool         | null    | no       | If true, the creature stays near its spawn point.         |
 
 `ConsumeItems: null` → keep vanilla list  
@@ -206,6 +209,11 @@ OTAB injects an internal MonsterAI-compatible wrapper so the `MonsterAI` YAML wo
 |---------------------|--------|---------|----------|--------------------------------------------------|
 | `Prefab`            | string | null    | yes      | Prefab name of the food item.                   |
 | `FedDurationFactor` | float  | 1.0     | no       | Multiplier applied to the feeding duration.     |
+
+#### ConsumeAnimation
+
+To get a list of available animations you can use:  
+`ConsumeAnimation: debug`  
 
 ---
 
