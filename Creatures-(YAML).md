@@ -359,6 +359,8 @@ Offspring:
 
 * `NeedPartnerPrefab` is only needed when you want to restrict an offspring to a specific partner, despite multiple partners being possible.
 * If `NeedPartner` is true and no valid partner is available, no procreation will occur.
+* `SpawnTamed` only has an effect when the selected entry in `Offspring` is an **offspring prefab**.  
+* If `Offspring` points to an **egg** (or any other **item prefab**), `SpawnTamed` is ignored.
 
 ---
 
