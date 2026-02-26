@@ -24,6 +24,7 @@ Components:
   Floating:
   EggGrow:
 Item:
+  CustomIconName:
   ItemType:
   Weight:
   MaxStackSize:
@@ -118,6 +119,7 @@ Defines the egg as an item (name, stack size, tooltip, tinting, scaling, etc.).
 
 ```yml
 Item:
+  CustomIconName:
   ItemType: Consumable
   Weight: 1
   MaxStackSize: 20
@@ -136,6 +138,7 @@ Item:
 
 | Field                  | Type   | Default | Required | Description                                                 |
 |------------------------|--------|---------|----------|-------------------------------------------------------------|
+| `CustomIconName`       | string | null    | no       | File name of a custom icon located in the Icons directory (without file extension). |
 | `ItemType`             | string | null    | no       | Valheim item type (string enum, e.g. `Misc`, `Consumable`). |
 | `Weight`               | float  | 1.0     | no       | Item weight.                                                |
 | `Value`                | int    | 0       | no       | Trader value.                                               |
