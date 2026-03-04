@@ -165,6 +165,7 @@ A tamed deer with *TamedStickToFaction* set to *true* will never get attacked by
 * Never
 * Always
 * WhenFed
+* WhenHungry
 * WhenStarving
 
 Important Notes:  
