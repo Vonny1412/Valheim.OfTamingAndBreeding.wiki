@@ -28,6 +28,7 @@ Character:
   TamedCanAttackTamed:
   TamedCanBeAttackedByTamed:
   TamedCanAttackPlayer:
+  TamedCanBeAttackedByPlayer:
 MonsterAI:
   ConsumeItems:
     - Prefab:
@@ -118,33 +119,21 @@ Character:
   TamedCanAttackTamed:
   TamedCanBeAttackedByTamed:
   TamedCanAttackPlayer:
+  TamedCanBeAttackedByPlayer:
 ```
 
 ### Fields
 
-| Field                       | Type         | Default | Required | Description                                                         |
-|-----------------------------|--------------|---------|----------|---------------------------------------------------------------------|
-| `Group`                     | string       | ""      | no       | Character group while wild.                                         |
-| `GroupWhenTamed`            | string       | null    | no       | Character group after taming.                                       |
-| `FactionWhenTamed`          | string       | null    | no       | Character faction after taming.                                     |
-| `TamedStickToFaction`       | bool         | false   | no       | Prevents hostility within the same faction (vanilla-like behavior). |
-| `TamedCanAttackTamed`       | string(enum) | Never   | no       | Controls aggression toward other tamed creatures.                   |
-| `TamedCanBeAttackedByTamed` | string(enum) | Never   | no       | Controls incoming aggression from tamed creatures.                  |
-| `TamedCanAttackPlayer`      | string(enum) | Never   | no       | Controls aggression toward players.                                 |
-
-`TamedCanAttackTamed`, `TamedCanBeAttackedByTamed`, and `TamedCanAttackPlayer` use:  
-
-* Never
-* Always
-* WhenStarving
-
-Important Notes:  
-
-* These only apply while the creature is tamed.
-* Vanilla Valheim filters (group, faction, aggravated state, etc.) are **still respected**
-* OTAB temporarily adjusts the internal tame-state **only during enemy evaluation**, ensuring full compatibility
-* Outgoing (`TamedCanAttackTamed`) and incoming (`TamedCanBeAttackedByTamed`) aggression are independent and can be asymmetric.
-* `TamedCanAttackTamed` and `TamedCanAttackPlayer` are evaluated independently.
+| Field                        | Type         | Default | Required | Description                                                         |
+|------------------------------|--------------|---------|----------|---------------------------------------------------------------------|
+| `Group`                      | string       | ""      | no       | Character group while wild.                                         |
+| `GroupWhenTamed`             | string       | null    | no       | Character group after taming.                                       |
+| `FactionWhenTamed`           | string       | null    | no       | Character faction after taming.                                     |
+| `TamedStickToFaction`        | bool         | false   | no       | Prevents hostility within the same faction (vanilla-like behavior). |
+| `TamedCanAttackTamed`        | string(enum) | Never   | no       | Controls aggression toward other tamed creatures.                   |
+| `TamedCanBeAttackedByTamed`  | string(enum) | Never   | no       | Controls incoming aggression from tamed creatures.                  |
+| `TamedCanAttackPlayer`       | string(enum) | Never   | no       | Controls aggression toward players.                                 |
+| `TamedCanBeAttackedByPlayer` | string(enum) | Never   | no       | Controls incoming aggression from players.                          |
 
 ### FactionWhenTamed
 
@@ -168,6 +157,22 @@ Important Notes:
 
 Prevents hostility inside same faction between wild vs. tamed creatures.  
 A tamed deer with *TamedStickToFaction* set to *true* will never get attacked by wild creatures of same faction.  
+
+### Aggression
+
+`TamedCanAttackTamed`, `TamedCanBeAttackedByTamed`, `TamedCanAttackPlayer` and `TamedCanBeAttackedByPlayer` use:  
+
+* Never
+* Always
+* WhenStarving
+
+Important Notes:  
+
+* These only apply while the creature is tamed.
+* Vanilla Valheim filters (group, faction, aggravated state, etc.) are **still respected**
+* OTAB temporarily adjusts the internal tame-state **only during enemy evaluation**, ensuring full compatibility
+* All aggression options are independent and can be asymmetric.
+* `TamedCanBeAttackedByPlayer` will make tamed creatures hostile towards players as long as condition is met.
 
 ---
 
