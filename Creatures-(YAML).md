@@ -29,6 +29,8 @@ Character:
   TamedCanBeAttackedByTamed:
   TamedCanAttackPlayer:
   TamedCanBeAttackedByPlayer:
+  TamedCanAttackGroup:
+  TamedCanBeAttackedByGroup:
 MonsterAI:
   ConsumeItems:
     - Prefab:
@@ -120,6 +122,8 @@ Character:
   TamedCanBeAttackedByTamed:
   TamedCanAttackPlayer:
   TamedCanBeAttackedByPlayer:
+  TamedCanAttackGroup:
+  TamedCanBeAttackedByGroup:
 ```
 
 ### Fields
@@ -134,6 +138,8 @@ Character:
 | `TamedCanBeAttackedByTamed`  | string(enum) | Never   | no       | Controls incoming aggression from tamed creatures.                  |
 | `TamedCanAttackPlayer`       | string(enum) | Never   | no       | Controls aggression toward players.                                 |
 | `TamedCanBeAttackedByPlayer` | string(enum) | Never   | no       | Controls incoming aggression from players.                          |
+| `TamedCanAttackGroup`        | string(enum) | Never   | no       | Controls aggression toward its own group.                           |
+| `TamedCanBeAttackedByGroup`  | string(enum) | Never   | no       | Controls incoming aggression from its own group.                    |
 
 ### FactionWhenTamed
 
@@ -160,13 +166,19 @@ A tamed deer with *TamedStickToFaction* set to *true* will never get attacked by
 
 ### Aggression
 
-`TamedCanAttackTamed`, `TamedCanBeAttackedByTamed`, `TamedCanAttackPlayer` and `TamedCanBeAttackedByPlayer` use:  
+* `TamedCanAttackTamed`
+* `TamedCanBeAttackedByTamed`
+* `TamedCanAttackPlayer`
+* `TamedCanBeAttackedByPlayer`
+* `TamedCanAttackGroup`
+* and `TamedCanBeAttackedByGroup`
+use:  
 
-* Never
-* Always
-* WhenFed
-* WhenHungry
-* WhenStarving
+* `Never`
+* `Always`
+* `WhenFed`
+* `WhenHungry`
+* `WhenStarving`
 
 Important Notes:  
 
