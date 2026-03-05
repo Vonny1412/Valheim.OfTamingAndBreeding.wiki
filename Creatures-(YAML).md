@@ -45,6 +45,7 @@ Tameable:
   TamingTime:
   FedDuration:
   Commandable:
+  Interactable:
   StarvingGraceFactor:
 Procreation:
   UpdateInterval:
@@ -244,6 +245,7 @@ Tameable:
   TamingTime:
   FedDuration:
   Commandable:
+  Interactable:
   StarvingGraceFactor:
 ```
 
@@ -254,12 +256,13 @@ Tameable:
 
 ### Fields
 
-| Field                 | Type  | Default | Required | Description                                   |
-|-----------------------|-------|---------|----------|-----------------------------------------------|
-| `TamingTime`          | float | 1800.0  | no       | Time in seconds required to tame.             |
-| `FedDuration`         | float | 600.0   | no       | Base fed duration in seconds.                 |
-| `Commandable`         | bool  | false   | no       | Enables follow / stay commands.               |
-| `StarvingGraceFactor` | float | null    | no       | Additional hungry tolerance factor.           |
+| Field                 | Type         | Default | Required | Description                                   |
+|-----------------------|--------------|---------|----------|-----------------------------------------------|
+| `TamingTime`          | float        | 1800.0  | no       | Time in seconds required to tame.             |
+| `FedDuration`         | float        | 600.0   | no       | Base fed duration in seconds.                 |
+| `Commandable`         | bool         | false   | no       | Enables follow / stay commands.               |
+| `Interactable`        | string(enum) | Always  | no       | Controls when the creature can be interacted with (pet/command). |
+| `StarvingGraceFactor` | float        | null    | no       | Additional hungry tolerance factor.           |
 
 ### Value Semantics
 
@@ -275,6 +278,18 @@ Negative values disable the feature without removing the component.
 
 * OTAB does not remove the `Tameable` component when values are negative. This keeps command handling and internal AI logic intact.
 * UI and interaction hints are adjusted so they match the disabled gameplay rules.
+
+### Interactable
+
+The field uses:  
+
+* `Never`
+* `Always`
+* `WhenFed`
+
+Important Notes:  
+
+* Setting Commandable:true and Interactable:Never will always block commanding!
 
 ### StarvingGraceFactor
 
