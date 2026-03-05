@@ -284,12 +284,14 @@ Negative values disable the feature without removing the component.
 The field uses:  
 
 * `Never`
-* `Always`
 * `WhenFed`
+* `WhenNotStarving`
+* `Always`
 
 Important Notes:  
 
 * Setting Commandable:true and Interactable:Never will always block commanding!
+* If interaction is blocked setting the tames name is also getting blocked
 
 ### StarvingGraceFactor
 
