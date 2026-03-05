@@ -24,13 +24,14 @@ Character:
   GroupWhenTamed:
   GroupWhenTamed:
   FactionWhenTamed: 
-  TamedStickToFaction:
   TamedCanAttackTamed:
   TamedCanBeAttackedByTamed:
   TamedCanAttackPlayer:
   TamedCanBeAttackedByPlayer:
   TamedCanAttackGroup:
   TamedCanBeAttackedByGroup:
+  TamedCanAttackFaction: 
+  TamedCanBeAttackedByFaction: 
 MonsterAI:
   ConsumeItems:
     - Prefab:
@@ -117,29 +118,32 @@ Character:
   Group:
   GroupWhenTamed:
   FactionWhenTamed:
-  TamedStickToFaction:
   TamedCanAttackTamed:
   TamedCanBeAttackedByTamed:
   TamedCanAttackPlayer:
   TamedCanBeAttackedByPlayer:
   TamedCanAttackGroup:
   TamedCanBeAttackedByGroup:
+  TamedCanAttackFaction: 
+  TamedCanBeAttackedByFaction: 
 ```
 
 ### Fields
 
-| Field                        | Type         | Default | Required | Description                                                         |
-|------------------------------|--------------|---------|----------|---------------------------------------------------------------------|
-| `Group`                      | string       | ""      | no       | Character group while wild.                                         |
-| `GroupWhenTamed`             | string       | null    | no       | Character group after taming.                                       |
-| `FactionWhenTamed`           | string       | null    | no       | Character faction after taming.                                     |
-| `TamedStickToFaction`        | bool         | false   | no       | Prevents hostility within the same faction (vanilla-like behavior). |
-| `TamedCanAttackTamed`        | string(enum) | Never   | no       | Controls aggression toward other tamed creatures.                   |
-| `TamedCanBeAttackedByTamed`  | string(enum) | Never   | no       | Controls incoming aggression from tamed creatures.                  |
-| `TamedCanAttackPlayer`       | string(enum) | Never   | no       | Controls aggression toward players.                                 |
-| `TamedCanBeAttackedByPlayer` | string(enum) | Never   | no       | Controls incoming aggression from players.                          |
-| `TamedCanAttackGroup`        | string(enum) | Never   | no       | Controls aggression toward its own group.                           |
-| `TamedCanBeAttackedByGroup`  | string(enum) | Never   | no       | Controls incoming aggression from its own group.                    |
+| Field                         | Type         | Default | Required | Description                                                         |
+|-------------------------------|--------------|---------|----------|---------------------------------------------------------------------|
+| `Group`                       | string       | ""      | no       | Character group while wild.                                         |
+| `GroupWhenTamed`              | string       | null    | no       | Character group after taming.                                       |
+| `FactionWhenTamed`            | string       | null    | no       | Character faction after taming.                                     |
+| `TamedStickToFaction`         | bool         | false   | no       | Prevents hostility within the same faction (vanilla-like behavior). |
+| `TamedCanAttackTamed`         | string(enum) | Never   | no       | Controls aggression toward other tamed creatures.                   |
+| `TamedCanBeAttackedByTamed`   | string(enum) | Never   | no       | Controls incoming aggression from tamed creatures.                  |
+| `TamedCanAttackPlayer`        | string(enum) | Never   | no       | Controls aggression toward players.                                 |
+| `TamedCanBeAttackedByPlayer`  | string(enum) | Never   | no       | Controls incoming aggression from players.                          |
+| `TamedCanAttackGroup`         | string(enum) | Never   | no       | Controls aggression toward its own group.                           |
+| `TamedCanBeAttackedByGroup`   | string(enum) | Never   | no       | Controls incoming aggression from its own group.                    |
+| `TamedCanAttackFaction`       | string(enum) | Always  | no       | Controls aggression toward its own faction.                         |
+| `TamedCanBeAttackedByFaction` | string(enum) | Always  | no       | Controls incoming aggression from its own faction.                  |
 
 ### FactionWhenTamed
 
@@ -159,11 +163,6 @@ Character:
 * PlayerSpawned
 * TrainingDummy
 
-### TamedStickToFaction
-
-Prevents hostility inside same faction between wild vs. tamed creatures.  
-A tamed deer with *TamedStickToFaction* set to *true* will never get attacked by wild creatures of same faction.  
-
 ### Aggression
 
 * `TamedCanAttackTamed`
@@ -171,7 +170,9 @@ A tamed deer with *TamedStickToFaction* set to *true* will never get attacked by
 * `TamedCanAttackPlayer`
 * `TamedCanBeAttackedByPlayer`
 * `TamedCanAttackGroup`
-* and `TamedCanBeAttackedByGroup`
+* `TamedCanBeAttackedByGroup`
+* `TamedCanAttackFaction`
+* and `TamedCanBeAttackedByFaction`
 use:  
 
 * `Never`
