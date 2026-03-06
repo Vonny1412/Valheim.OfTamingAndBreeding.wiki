@@ -47,6 +47,7 @@ Tameable:
   Commandable:
   Interactable:
   StarvingGraceFactor:
+  RequireGlobalKeys:
 Procreation:
   UpdateInterval:
   TotalCheckRange: 
@@ -249,6 +250,7 @@ Tameable:
   Commandable:
   Interactable:
   StarvingGraceFactor:
+  RequireGlobalKeys:
 ```
 
 * If `Components.Tameable` is set to `Patch`, a `Tameable` section must exist.
@@ -265,6 +267,7 @@ Tameable:
 | `Commandable`         | bool         | false   | no       | Enables follow / stay commands.               |
 | `Interactable`        | string(enum) | Always  | no       | Controls when the creature can be interacted with (pet/command). |
 | `StarvingGraceFactor` | float        | null    | no       | Additional hungry tolerance factor.           |
+| `RequireGlobalKeys`   | string(enum) | null    | no       | Restricts taming until specific global keys are present. |
 
 ### Value Semantics
 
@@ -302,6 +305,38 @@ StarvingAfter = FedDuration × (1 + StarvingGraceFactor)
 ```
 
 Defines additional time before the creature becomes starving.  
+
+### RequireGlobalKeys
+
+Defines one or more global keys that must be present before the creature can be tamed.  
+
+This field supports **OR / AND logic** through a multi-list structure.  
+
+- **Top level entries act as OR conditions.**
+- **Comma-separated values inside one entry act as AND conditions.**
+
+A creature becomes tameable when **any top-level entry is satisfied**.
+
+**Example**
+
+```yaml
+RequireGlobalKeys:
+- defeated_dragon, Season_Winter
+- defeated_eikthyr, defeated_gdking, defeated_bonemass
+```
+
+> `Season_*` keys are only available if the mod "Seasons" is installed and global keys are enabled in the Seasons configuration.
+
+This means the creature can be tamed if **either** of the following conditions is met:
+
+**Condition 1:**
+* Moder has been defeated
+* **AND** it is winter
+
+**OR Condition 2:**
+* Eikthyr has been defeated
+* **AND** The Elder has been defeated
+* **AND** Bonemass has been defeated
 
 ---
 
