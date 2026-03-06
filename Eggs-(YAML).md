@@ -268,6 +268,7 @@ EggGrow:
   RequireLiquid: Water
   RequireLiquidDepth: 0.0
   RequireGlobalKeys:
+    - defeated_eikthyr
   Grown:
     - Prefab: Chicken
       Weight: 1
