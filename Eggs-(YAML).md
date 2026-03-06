@@ -50,6 +50,7 @@ EggGrow:
     - <Biome>
   RequireLiquid:
   RequireLiquidDepth:
+  RequireGlobalKeys:
   Grown:
     - Prefab:
       Weight:
@@ -266,6 +267,7 @@ EggGrow:
     - BlackForest
   RequireLiquid: Water
   RequireLiquidDepth: 0.0
+  RequireGlobalKeys:
   Grown:
     - Prefab: Chicken
       Weight: 1
@@ -285,6 +287,7 @@ EggGrow:
 | `RequireAnyBiome`        | list(string) | empty   | no       | Only grows if located in any listed biome (OTAB).               |
 | `RequireLiquid`          | string       | null    | no       | Only grows in the specified liquid (`Water` / `Tar`) (OTAB).    |
 | `RequireLiquidDepth`     | float        | 0.0     | no       | Minimum depth below liquid surface required (OTAB).             |
+| `RequireGlobalKeys`      | string(enum) | null    | no       | Restricts egg growing until specific global keys are present.   |
 | `Grown`                  | list(object) | —       | yes      | Weighted list of possible grown prefabs.                        |
 
 Important:  
@@ -328,6 +331,38 @@ Supported liquids:
 
 * `Water`
 * `Tar`
+
+### RequireGlobalKeys
+
+Defines one or more global keys that must be present before the egg can grow and hatch.  
+
+This field supports **OR / AND logic** through a multi-list structure.  
+
+- **Top level entries act as OR conditions.**
+- **Comma-separated values inside one entry act as AND conditions.**
+
+An egg can grow and hatch when **any top-level entry is satisfied**.
+
+**Example**
+
+```yaml
+RequireGlobalKeys:
+- defeated_dragon, Season_Winter
+- defeated_eikthyr, defeated_gdking, defeated_bonemass
+```
+
+> `Season_*` keys are only available if the mod "Seasons" is installed and global keys are enabled in the Seasons configuration.
+
+This means the egg can hatch if either of the following conditions is met:
+
+**Condition 1:**
+* Moder has been defeated
+* **AND** it is winter
+
+**OR Condition 2:**
+* Eikthyr has been defeated
+* **AND** The Elder has been defeated
+* **AND** Bonemass has been defeated
 
 ---
 
