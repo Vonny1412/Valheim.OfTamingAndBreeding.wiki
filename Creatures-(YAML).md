@@ -186,9 +186,8 @@ use:
 
 Important Notes:  
 
+* These only apply while the creature is tamed (except for NeverEver).
 * `NeverEver` overwrites all other is-enemy conditions and ignores tame status.
-* These only apply while the creature is tamed.
-* Vanilla Valheim filters (group, faction, aggravated state, etc.) are **still respected**
 * OTAB temporarily adjusts the internal tame-state **only during enemy evaluation**, ensuring full compatibility
 * All aggression options are independent and can be asymmetric.
 * `CanBeAttackedByPlayer` will make tamed creatures hostile towards players as long as condition is met.
