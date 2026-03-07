@@ -186,7 +186,7 @@ use:
 
 Important Notes:  
 
-* `NeverEver` overwrites all other is-enemy conditions.
+* `NeverEver` overwrites all other is-enemy conditions and ignores tame status.
 * These only apply while the creature is tamed.
 * Vanilla Valheim filters (group, faction, aggravated state, etc.) are **still respected**
 * OTAB temporarily adjusts the internal tame-state **only during enemy evaluation**, ensuring full compatibility
