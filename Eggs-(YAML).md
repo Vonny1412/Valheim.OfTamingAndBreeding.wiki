@@ -29,6 +29,7 @@ Clone:
   LightsScale:
   DisableParticles:
 Components:
+  Item:
   Floating:
   EggGrow:
 Item:
