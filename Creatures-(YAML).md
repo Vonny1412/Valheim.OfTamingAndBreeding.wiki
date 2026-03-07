@@ -175,6 +175,7 @@ Character:
 * `CanBeAttackedByGroup`
 * `CanAttackFaction`
 * and `CanBeAttackedByFaction`
+
 use:  
 
 * `NeverEver`
