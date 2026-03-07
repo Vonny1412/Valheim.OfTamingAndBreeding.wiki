@@ -199,6 +199,28 @@ Important Notes:
 >
 > Only `NeverEver` is a **hard override** that always prevents hostility.
 
+**Pseudocode:**
+```
+if NeverEver:
+    return false
+
+if Player vs Tamed:
+    return ConditionResult
+
+if Creature vs Creature:
+    if SameGroup and GroupCondition and (not BothTamed or TamedCondition):
+        return true
+    else if SameFaction and FactionCondition and (not BothTamed or TamedCondition):
+        return true
+    else if BothTamed and TamedCondition:
+        return Vanilla(with target treated as not tamed)
+    else:
+        return Vanilla
+
+otherwise:
+    return Vanilla
+```
+
 ---
 
 ## MonsterAI
