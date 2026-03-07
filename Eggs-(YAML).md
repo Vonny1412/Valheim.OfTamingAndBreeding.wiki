@@ -22,10 +22,6 @@ Clone:
   Scale:
   Weight:
   Teleportable:
-  MaxStackSize:
-  MaxQuality:
-  ScaleByQuality:
-  ScaleWeightByQuality:
   CustomIconName:
   ItemTintRgb:
   ParticlesTintRgb:
@@ -35,6 +31,11 @@ Clone:
 Components:
   Floating:
   EggGrow:
+Item:
+  MaxStackSize:
+  MaxQuality:
+  ScaleByQuality:
+  ScaleWeightByQuality:
 Floating:
   WaterLevelOffset:
 EggGrow:
@@ -71,10 +72,6 @@ Clone:
   Scale:
   Weight:
   Teleportable:
-  MaxStackSize:
-  MaxQuality:
-  ScaleByQuality:
-  ScaleWeightByQuality:
   CustomIconName:
   ItemTintRgb:
   ParticlesTintRgb:
@@ -97,16 +94,94 @@ If the prefab already exists, `Clone` is ignored.
 | `Scale`                | float  | 1       | no       | Scale of the cloned prefab.                                                 |
 | `Weight`               | float  | 1.0     | no       | Item weight.                                                                |
 | `Teleportable`         | bool   | true    | no       | Whether the item can be teleported.                                         |
-| `MaxStackSize`         | int    | 1       | no       | Maximum stack size.                                                         |
-| `MaxQuality`           | int    | 1       | no       | Maximum quality level.                                                      |
-| `ScaleWeightByQuality` | float  | 1.0     | no       | Multiplies item weight per quality level.                                   |
-| `ScaleByQuality`       | float  | 1.0     | no       | Multiplies model scale per quality level.                                   |
 | `CustomIconName`       | string | null    | no       | File name of a custom icon located in the Icons directory (without file extension). |
 | `ItemTintRgb`          | string | null    | no       | RGB tint applied to the item model and icon.                                |
 | `ParticlesTintRgb`     | string | null    | no       | RGB tint applied to particle systems.                                       |
 | `LightsTintRgb`        | string | null    | no       | RGB tint applied to light components.                                       |
 | `LightsScale`          | float  | 1.0     | no       | Multiplier for light range (`0` disables lights).                           |
 | `DisableParticles`     | bool   | false   | no       | Disables particle renderers.                                                |
+
+### Tinting
+
+The following fields tint visuals:
+
+* `ItemTintRgb`
+* `ParticlesTintRgb`
+* `LightsTintRgb`
+
+`LightsScale` scales light range (use `0` to disable lights).
+`DisableParticles` disables particle renderers.
+
+Tinting also affects the item icon (a tinted icon is generated automatically).
+
+#### Tint value formats
+
+All `*TintRgb` fields support **two equivalent formats**:
+
+**RGB integer values**
+
+```yml
+ItemTintRgb: 152, 217, 95
+```
+
+**Hex color**
+
+```yml
+ItemTintRgb: "#ffcc00"
+```
+
+Both formats produce identical results.
+
+---
+
+## Components
+
+```yml
+Components:
+  Item: Inherit
+  Floating: Inherit
+  EggGrow: Patch
+```
+
+Controls whether OTAB patches the egg prefab or keeps the original behavior.  
+
+### Values
+
+| Value   | Meaning                               |
+| ------- | ------------------------------------- |
+| Patch   | Apply YAML data (only fields you set) |
+| Inherit | Keep original prefab behavior         |
+| Remove  | Remove component (if allowed)         |
+
+### Notes
+
+* If a component is set to `Patch`, the matching section must exist.
+* If a section exists but the component is set to `Inherit`, the section is ignored.
+* `Floating` and `EggGrow` can be removed (if allowed). `Item` cannot.
+
+---
+
+## Item
+
+```yml
+Components:
+  Item: Patch
+
+Item:
+  MaxStackSize: 
+  MaxQuality: 
+  ScaleByQuality: 
+  ScaleWeightByQuality: 
+```
+
+### Fields
+
+| Field                  | Type   | Default | Required | Description                                                                 |
+|------------------------|--------|---------|----------|-----------------------------------------------------------------------------|
+| `MaxStackSize`         | int    | 1       | no       | Maximum stack size.                                                         |
+| `MaxQuality`           | int    | 1       | no       | Maximum quality level.                                                      |
+| `ScaleWeightByQuality` | float  | 1.0     | no       | Multiplies item weight per quality level.                                   |
+| `ScaleByQuality`       | float  | 1.0     | no       | Multiplies model scale per quality level.                                   |
 
 ### `MaxQuality` and stacking behavior
 
@@ -143,66 +218,9 @@ Item:
 
 Reason: vanilla Valheim can upgrade an entire stack while charging only once, which would upgrade many eggs for the cost of one.
 
-### Tinting
-
-The following fields tint visuals:
-
-* `ItemTintRgb`
-* `ParticlesTintRgb`
-* `LightsTintRgb`
-
-`LightsScale` scales light range (use `0` to disable lights).
-`DisableParticles` disables particle renderers.
-
-Tinting also affects the item icon (a tinted icon is generated automatically).
-
-#### Tint value formats
-
-All `*TintRgb` fields support **two equivalent formats**:
-
-**RGB integer values**
-
-```yml
-ItemTintRgb: 152, 217, 95
-```
-
-**Hex color**
-
-```yml
-ItemTintRgb: "#ffcc00"
-```
-
-Both formats produce identical results.
-
 ### Scaling
 
 * `ScaleByQuality` and `ScaleWeightByQuality` affect Valheim’s built-in quality scaling behavior.
-
----
-
-## Components
-
-```yml
-Components:
-  Floating: Inherit
-  EggGrow: Patch
-```
-
-Controls whether OTAB patches the egg prefab or keeps the original behavior.  
-
-### Values
-
-| Value   | Meaning                               |
-| ------- | ------------------------------------- |
-| Patch   | Apply YAML data (only fields you set) |
-| Inherit | Keep original prefab behavior         |
-| Remove  | Remove component (if allowed)         |
-
-### Notes
-
-* If a component is set to `Patch`, the matching section must exist.
-* If a section exists but the component is set to `Inherit`, the section is ignored.
-* `Floating` and `EggGrow` can be removed (if allowed).
 
 ---
 
@@ -399,17 +417,12 @@ EggGrow:
 Clone:
   From: ChickenEgg
   Name: $my_custom_egg
-
-
-
-
-
-Components:
-  Floating: Patch
-  EggGrow: Patch
-Item:
   MaxStackSize: 50
   ItemTintRgb: "#FF66AA"
+Components:
+  Item: Inherit
+  Floating: Patch
+  EggGrow: Patch
 Floating:
   WaterLevelOffset: 0.66
 EggGrow:
