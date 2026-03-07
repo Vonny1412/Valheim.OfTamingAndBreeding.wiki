@@ -18,26 +18,23 @@ Clone:
   From:
   Name:
   Description:
-  Scale:
-Components:
-  Item:
-  Floating:
-  EggGrow:
-Item:
-  CustomIconName:
   ItemType:
+  Scale:
   Weight:
+  Teleportable:
   MaxStackSize:
   MaxQuality:
-  Teleportable:
-  Value:
+  ScaleByQuality:
+  ScaleWeightByQuality:
+  CustomIconName:
   ItemTintRgb:
   ParticlesTintRgb:
   LightsTintRgb:
   LightsScale:
   DisableParticles:
-  ScaleByQuality:
-  ScaleWeightByQuality:
+Components:
+  Floating:
+  EggGrow:
 Floating:
   WaterLevelOffset:
 EggGrow:
@@ -67,92 +64,49 @@ Behavior depends on the `Components` configuration.
 
 ```yml
 Clone:
-  From: ChickenEgg
-  Name: 
-  Description: 
-  Scale: 
+  From:
+  Name:
+  Description:
+  ItemType:
+  Scale:
+  Weight:
+  Teleportable:
+  MaxStackSize:
+  MaxQuality:
+  ScaleByQuality:
+  ScaleWeightByQuality:
+  CustomIconName:
+  ItemTintRgb:
+  ParticlesTintRgb:
+  LightsTintRgb:
+  LightsScale:
+  DisableParticles:
 ```
-
-### Fields
-
-| Field         | Type   | Default | Required | Description                                  |
-|---------------|--------|---------|----------|----------------------------------------------|
-| `From`        | string | —       | yes      | Prefab to clone from.                        |
-| `Name`        | string | null    | no       | Item name (localization key allowed).        |
-| `Description` | string | null    | no       | Item description (localization key allowed). |
-| `Scale`       | float  | 1       | no       | Scale of the cloned prefab.                  |
 
 If the egg prefab **does not exist**, OTAB can create it by cloning an existing item prefab.  
 If the prefab already exists, `Clone` is ignored.  
 
----
-
-## Components
-
-```yml
-Components:
-  Item: Patch
-  Floating: Inherit
-  EggGrow: Patch
-```
-
-Controls whether OTAB patches the egg prefab or keeps the original behavior.  
-
-### Values
-
-| Value   | Meaning                               |
-| ------- | ------------------------------------- |
-| Patch   | Apply YAML data (only fields you set) |
-| Inherit | Keep original prefab behavior         |
-| Remove  | Remove component (if allowed)         |
-
-### Notes
-
-* If a component is set to `Patch`, the matching section must exist.
-* If a section exists but the component is set to `Inherit`, the section is ignored.
-* `Floating` and `EggGrow` can be removed (if allowed). (`Item` cannot.)
-
----
-
-## Item
-
-Defines the egg as an item (name, stack size, tooltip, tinting, scaling, etc.).  
-
-```yml
-Item:
-  CustomIconName:
-  ItemType: Consumable
-  Weight: 1
-  MaxStackSize: 20
-  Teleportable: true
-  Value: 0
-  ItemTintRgb: "#FFFFFF"
-  ParticlesTintRgb: "#FFFFFF"
-  LightsTintRgb: "#FFFFFF"
-  LightsScale: 1
-  DisableParticles: false
-  ScaleByQuality: 0.0
-  ScaleWeightByQuality: 0.0
-```
-
 ### Fields
 
-| Field                  | Type   | Default | Required | Description                                                 |
-|------------------------|--------|---------|----------|-------------------------------------------------------------|
+| Field                  | Type   | Default | Required | Description                                                                 |
+|------------------------|--------|---------|----------|-----------------------------------------------------------------------------|
+| `From`                 | string | —       | yes      | Prefab to clone from.                                                       |
+| `Name`                 | string | null    | no       | Item name (localization key allowed).                                       |
+| `Description`          | string | null    | no       | Item description (localization key allowed).                                |
+| `ItemType`             | string | null    | no       | Valheim item type (string enum, e.g. `Misc`, `Consumable`).                 |
+| `Scale`                | float  | 1       | no       | Scale of the cloned prefab.                                                 |
+| `Weight`               | float  | 1.0     | no       | Item weight.                                                                |
+| `Teleportable`         | bool   | true    | no       | Whether the item can be teleported.                                         |
+| `MaxStackSize`         | int    | 1       | no       | Maximum stack size.                                                         |
+| `MaxQuality`           | int    | 1       | no       | Maximum quality level.                                                      |
+| `ScaleWeightByQuality` | float  | 1.0     | no       | Multiplies item weight per quality level.                                   |
+| `ScaleByQuality`       | float  | 1.0     | no       | Multiplies model scale per quality level.                                   |
 | `CustomIconName`       | string | null    | no       | File name of a custom icon located in the Icons directory (without file extension). |
-| `ItemType`             | string | null    | no       | Valheim item type (string enum, e.g. `Misc`, `Consumable`). |
-| `Weight`               | float  | 1.0     | no       | Item weight.                                                |
-| `Value`                | int    | 0       | no       | Trader value.                                               |
-| `Teleportable`         | bool   | true    | no       | Whether the item can be teleported.                         |
-| `MaxStackSize`         | int    | 1       | no       | Maximum stack size.                                         |
-| `MaxQuality`           | int    | 1       | no       | Maximum quality level.                                      |
-| `ItemTintRgb`          | string | null    | no       | RGB tint applied to the item model and icon.                |
-| `ParticlesTintRgb`     | string | null    | no       | RGB tint applied to particle systems.                       |
-| `LightsTintRgb`        | string | null    | no       | RGB tint applied to light components.                       |
-| `LightsScale`          | float  | 1.0     | no       | Multiplier for light range (`0` disables lights).           |
-| `DisableParticles`     | bool   | false   | no       | Disables particle renderers.                                |
-| `ScaleWeightByQuality` | float  | 1.0     | no       | Multiplies item weight per quality level.                   |
-| `ScaleByQuality`       | float  | 1.0     | no       | Multiplies model scale per quality level.                   |
+| `ItemTintRgb`          | string | null    | no       | RGB tint applied to the item model and icon.                                |
+| `ParticlesTintRgb`     | string | null    | no       | RGB tint applied to particle systems.                                       |
+| `LightsTintRgb`        | string | null    | no       | RGB tint applied to light components.                                       |
+| `LightsScale`          | float  | 1.0     | no       | Multiplier for light range (`0` disables lights).                           |
+| `DisableParticles`     | bool   | false   | no       | Disables particle renderers.                                                |
 
 ### `MaxQuality` and stacking behavior
 
@@ -226,6 +180,32 @@ Both formats produce identical results.
 
 ---
 
+## Components
+
+```yml
+Components:
+  Floating: Inherit
+  EggGrow: Patch
+```
+
+Controls whether OTAB patches the egg prefab or keeps the original behavior.  
+
+### Values
+
+| Value   | Meaning                               |
+| ------- | ------------------------------------- |
+| Patch   | Apply YAML data (only fields you set) |
+| Inherit | Keep original prefab behavior         |
+| Remove  | Remove component (if allowed)         |
+
+### Notes
+
+* If a component is set to `Patch`, the matching section must exist.
+* If a section exists but the component is set to `Inherit`, the section is ignored.
+* `Floating` and `EggGrow` can be removed (if allowed).
+
+---
+
 ## Floating
 
 ```yml
@@ -242,7 +222,7 @@ Controls whether the egg **floats on water** instead of sinking.
 
 | Field             | Type  | Default | Required | Description                                    |
 |-------------------|-------|---------|----------|------------------------------------------------|
-| `WaterLevelOffset`| float | 0.5     | yes      | Vertical offset relative to the water surface. |
+| `WaterLevelOffset`| float | null     | no      | Vertical offset relative to the water surface. |
 
 Notes:  
 
@@ -419,8 +399,12 @@ EggGrow:
 Clone:
   From: ChickenEgg
   Name: $my_custom_egg
+
+
+
+
+
 Components:
-  Item: Patch
   Floating: Patch
   EggGrow: Patch
 Item:
