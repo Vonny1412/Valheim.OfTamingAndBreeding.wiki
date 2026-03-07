@@ -24,14 +24,14 @@ Character:
   GroupWhenTamed:
   GroupWhenTamed:
   FactionWhenTamed: 
-  TamedCanAttackTamed:
-  TamedCanBeAttackedByTamed:
-  TamedCanAttackPlayer:
-  TamedCanBeAttackedByPlayer:
-  TamedCanAttackGroup:
-  TamedCanBeAttackedByGroup:
-  TamedCanAttackFaction: 
-  TamedCanBeAttackedByFaction: 
+  CanAttackTamed:
+  CanBeAttackedByTamed:
+  CanAttackPlayer:
+  CanBeAttackedByPlayer:
+  CanAttackGroup:
+  CanBeAttackedByGroup:
+  CanAttackFaction: 
+  CanBeAttackedByFaction: 
 MonsterAI:
   ConsumeItems:
     - Prefab:
@@ -120,14 +120,14 @@ Character:
   Group:
   GroupWhenTamed:
   FactionWhenTamed:
-  TamedCanAttackTamed:
-  TamedCanBeAttackedByTamed:
-  TamedCanAttackPlayer:
-  TamedCanBeAttackedByPlayer:
-  TamedCanAttackGroup:
-  TamedCanBeAttackedByGroup:
-  TamedCanAttackFaction: 
-  TamedCanBeAttackedByFaction: 
+  CanAttackTamed:
+  CanBeAttackedByTamed:
+  CanAttackPlayer:
+  CanBeAttackedByPlayer:
+  CanAttackGroup:
+  CanBeAttackedByGroup:
+  CanAttackFaction: 
+  CanBeAttackedByFaction: 
 ```
 
 ### Fields
@@ -138,14 +138,14 @@ Character:
 | `GroupWhenTamed`              | string       | null    | no       | Character group after taming.                                       |
 | `FactionWhenTamed`            | string       | null    | no       | Character faction after taming.                                     |
 | `TamedStickToFaction`         | bool         | false   | no       | Prevents hostility within the same faction (vanilla-like behavior). |
-| `TamedCanAttackTamed`         | string(enum) | Never   | no       | Controls aggression toward other tamed creatures.                   |
-| `TamedCanBeAttackedByTamed`   | string(enum) | Never   | no       | Controls incoming aggression from tamed creatures.                  |
-| `TamedCanAttackPlayer`        | string(enum) | Never   | no       | Controls aggression toward players.                                 |
-| `TamedCanBeAttackedByPlayer`  | string(enum) | Never   | no       | Controls incoming aggression from players.                          |
-| `TamedCanAttackGroup`         | string(enum) | Never   | no       | Controls aggression toward its own group.                           |
-| `TamedCanBeAttackedByGroup`   | string(enum) | Never   | no       | Controls incoming aggression from its own group.                    |
-| `TamedCanAttackFaction`       | string(enum) | Always  | no       | Controls aggression toward its own faction.                         |
-| `TamedCanBeAttackedByFaction` | string(enum) | Always  | no       | Controls incoming aggression from its own faction.                  |
+| `CanAttackTamed`         | string(enum) | Never   | no       | Controls aggression toward other tamed creatures.                   |
+| `CanBeAttackedByTamed`   | string(enum) | Never   | no       | Controls incoming aggression from tamed creatures.                  |
+| `CanAttackPlayer`        | string(enum) | Never   | no       | Controls aggression toward players.                                 |
+| `CanBeAttackedByPlayer`  | string(enum) | Never   | no       | Controls incoming aggression from players.                          |
+| `CanAttackGroup`         | string(enum) | Never   | no       | Controls aggression toward its own group.                           |
+| `CanBeAttackedByGroup`   | string(enum) | Never   | no       | Controls incoming aggression from its own group.                    |
+| `CanAttackFaction`       | string(enum) | Always  | no       | Controls aggression toward its own faction.                         |
+| `CanBeAttackedByFaction` | string(enum) | Always  | no       | Controls incoming aggression from its own faction.                  |
 
 ### FactionWhenTamed
 
@@ -167,14 +167,14 @@ Character:
 
 ### Aggression
 
-* `TamedCanAttackTamed`
-* `TamedCanBeAttackedByTamed`
-* `TamedCanAttackPlayer`
-* `TamedCanBeAttackedByPlayer`
-* `TamedCanAttackGroup`
-* `TamedCanBeAttackedByGroup`
-* `TamedCanAttackFaction`
-* and `TamedCanBeAttackedByFaction`
+* `CanAttackTamed`
+* `CanBeAttackedByTamed`
+* `CanAttackPlayer`
+* `CanBeAttackedByPlayer`
+* `CanAttackGroup`
+* `CanBeAttackedByGroup`
+* `CanAttackFaction`
+* and `CanBeAttackedByFaction`
 use:  
 
 * `NeverEver`
@@ -191,7 +191,7 @@ Important Notes:
 * Vanilla Valheim filters (group, faction, aggravated state, etc.) are **still respected**
 * OTAB temporarily adjusts the internal tame-state **only during enemy evaluation**, ensuring full compatibility
 * All aggression options are independent and can be asymmetric.
-* `TamedCanBeAttackedByPlayer` will make tamed creatures hostile towards players as long as condition is met.
+* `CanBeAttackedByPlayer` will make tamed creatures hostile towards players as long as condition is met.
 
 ---
 
