@@ -193,6 +193,12 @@ Important Notes:
 * All aggression options are independent and can be asymmetric.
 * `CanBeAttackedByPlayer` will make tamed creatures hostile towards players as long as condition is met.
 
+> **Also Important:** `Always` and `Never` are **not absolute rules**.
+> They only determine whether aggression is **allowed at that rule level**.
+> Other relationship rules (e.g. group or faction) may still override the result.
+>
+> Only `NeverEver` is a **hard override** that always prevents hostility.
+
 ---
 
 ## MonsterAI
