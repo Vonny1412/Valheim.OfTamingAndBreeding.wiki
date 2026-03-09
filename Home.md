@@ -5,4 +5,4 @@ The mod focuses on server-authoritative behavior, configurable creatures, and re
 
 For gameplay information about creatures, eggs, offspring behavior, and breeding rules, see the **player-facing wiki**:
 
-➡ [OTAB Gameplay Wiki](LINK_PLACEHOLDER)
+➡ [OTAB Gameplay Wiki](https://vonny1412.github.io/otab-wiki/)
