@@ -13,6 +13,7 @@
 - [[Custom Procreation System]]
 - [[Egg & Offspring Progression System]]
 - [[Creature Behavior & Interaction]]
+- [[Behavior Conditions & Enemy Resolution]]
 
 ---
 
