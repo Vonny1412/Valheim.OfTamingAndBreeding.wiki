@@ -334,10 +334,10 @@ If this option is **enabled**, and the creature is still within a reasonable dis
 The distance check is based on:
 
 ```
-m_randomMoveRange × <multiplier>
+m_randomMoveRange × 10
 ```
 
-The multiplier is configurable and determines how far creatures may roam before returning.
+The multiplier is currently hardcoded and may be added as an option in the configurations later.
 
 ---
 
