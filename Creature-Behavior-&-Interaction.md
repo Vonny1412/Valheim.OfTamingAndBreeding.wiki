@@ -2,21 +2,25 @@ OTAB introduces a collection of **independent, composable behavior rules**
 that together allow creatures to feel more **alive, reactive and situational** —
 without hardcoding assumptions about how a creature *must* behave.
 
-This page explains the **design goals** behind OTAB’s behavior systems
-and highlights what kinds of behavior can be expressed.
+This page explains the **design philosophy** behind OTAB’s behavior systems
+and how these systems shape creature behavior.
+
+For the exact rule semantics, condition evaluation and enemy resolution logic,
+see **Behavior Conditions & Enemy Resolution**.
 
 ---
 
-## Design Goal: Believable, Not Scripted
+# Design Goal: Believable, Not Scripted
 
 Vanilla Valheim creatures often behave in ways that are:
 
-* Technically correct
-* Deterministic
-* Easy to predict
-* Sometimes unintentionally exploitable
+* technically correct
+* deterministic
+* easy to predict
+* sometimes unintentionally exploitable
 
 OTAB does not aim to replace vanilla AI.
+
 Instead, it **augments and constrains behavior** in places where predictability
 breaks immersion or causes systemic problems.
 
@@ -25,7 +29,7 @@ but **behavior that players can reason about** and that feels intentional.
 
 ---
 
-## Explicit Feeding & Intentional Taming
+# Explicit Feeding & Intentional Taming
 
 One core design decision in OTAB is separating:
 
@@ -34,27 +38,27 @@ One core design decision in OTAB is separating:
 * *Becoming tame*
 * *Being allowed to reproduce*
 
-### Player-Dropped Food as a Trigger
+## Player-Dropped Food as a Trigger
 
-With `RequireFoodDroppedByPlayer` enabled:
+Animals may still eat food they find nearby.
 
-* Animals may still eat any nearby food
-* But **only player-dropped food**:
-  * Starts fed timers
-  * Advances taming
-  * Enables reproduction
+However, only **player-dropped food** is allowed to trigger systems such as:
 
-This avoids situations like:
+* taming progression
+* reproduction eligibility
+* fed timers
 
-* Wolves taming themselves after killing prey
-* Passive breeding loops from ambient drops
-* Accidental taming without player intent
+This avoids situations such as:
+
+* wolves taming themselves after killing prey
+* passive breeding loops from ambient drops
+* accidental taming without player intent
 
 Taming and breeding become **explicit player actions**, not environmental accidents.
 
 ---
 
-## Weighted Food Search (Less Robotic AI)
+# Weighted Food Search (Less Robotic AI)
 
 Vanilla food search logic is deterministic:
 
@@ -62,287 +66,187 @@ Vanilla food search logic is deterministic:
 
 OTAB optionally replaces this with a **weighted search system**:
 
-* Nearby food has higher weight
-* Distant food has lower weight
-* Selection is randomized, not fixed
+* nearby food has higher weight
+* distant food has lower weight
+* selection is randomized rather than fixed
 
-Result:
+The result is subtle but important:
 
-* Animals spread out more naturally
-* Feeding does not look synchronized
-* Movement feels less mechanical
+* animals spread out more naturally
+* feeding behavior looks less synchronized
+* movement appears less mechanical
 
-This change is subtle, but dramatically improves perceived behavior quality
-without adding expensive logic.
+This change improves perceived behavior quality
+without introducing complex or expensive AI logic.
 
 ---
 
-## Situational Aggression & Social Rules
+# Situational Aggression & Social Rules
 
 OTAB allows fine-grained control over **who can attack whom**, and **when**.
 
+This enables creatures to behave differently depending on their situation.
+
 Examples include:
 
-* Tamed creatures attacking other tamed creatures
-* Tamed creatures attacking players
-* Conditional aggression (e.g. only when starving)
-
-This enables scenarios like:
-
-* Territorial animals that tolerate others — until food runs out
-* Dangerous tames that require management
-* Creatures that are safe companions *most of the time*
+* territorial animals that tolerate others — until food runs out
+* dangerous tames that require management
+* creatures that are safe companions most of the time
 
 ### Example: Deathsquito
 
 For aggressive creatures like Deathsquitos, OTAB can be configured so that:
 
-* They are tameable
-* They follow normal behavior when fed
-* They may attack players **only when starving**
+* they are technically tameable
+* they behave normally while fed
+* starvation may cause them to become hostile again
 
 This keeps them dangerous without making them uncontrollable.
 
 ---
 
-## Starvation as a Behavioral State (Not Just Hunger)
+# Starvation as a Behavioral State
 
 OTAB introduces a distinction between **Hungry** and **Starving**.
 
 Vanilla Valheim only tracks whether a creature is fed or not.
-OTAB extends this with an additional state:
+OTAB extends this by allowing hunger to evolve into a more severe state.
 
-* **Hungry** → fed timer expired (vanilla state)
-* **Starving** → hungry long enough that behavioral rules may change
+The intention is not to punish players for missing a feeding timer,
+but to allow hunger to become a **situational modifier**.
 
-This allows hunger to become a **situational modifier**, not an immediate punishment.
+A creature that remains hungry long enough may eventually reach a point
+where its behavior changes.
 
-## Grace Period Model
+This allows hunger to influence:
 
-Starvation does not begin immediately after the fed timer expires.
+* aggression
+* social tolerance
+* interaction permissions
+* creature stability
 
-Instead, each creature defines a:
-
-```yaml
-StarvingGraceFactor: 5
-```
-
-Starving is calculated as:
-
-```
-StarvingAfter = now + FedDuration × (1 + StarvingGraceFactor)
-```
-
-This means:
-
-* Hunger begins when the fed timer ends
-* Starvation begins only after an additional grace period
-* The grace period scales naturally with the creature’s fed duration
-
-Example with vanilla values:
-
-* `FedDuration: 600`
-* `StarvingGraceFactor: 5`
-
-→ Starvation occurs after 3600 seconds (two in-game days)
-
-This makes starvation:
-
-* Predictable
-* Proportional to feeding frequency
-* Adjustable per creature
+without forcing constant micromanagement.
 
 ---
 
-## Starvation Is Independent of Taming Restrictions
+# Behavioral Layers
 
-Starvation timing is updated whenever a creature consumes food.
+Creature behavior in OTAB emerges from several **independent behavioral layers**.
 
-Importantly:
+Examples include:
 
-* Starvation state does **not** depend on `RequireFoodDroppedByPlayer`
-* Any consumed food affects starvation timing
-* Player-dropped restrictions only control:
+* feeding state (fed, hungry, starving)
+* social permissions (who may attack whom)
+* environmental constraints
+* reproduction rules
+* interaction permissions
 
-  * Taming progression
-  * Reproduction eligibility
-  * Fed timer reset logic
+Each system operates independently.
 
-This separation ensures:
+This allows creatures to exhibit complex and situational behavior
+without requiring complicated AI scripts.
 
-* Behavioral realism is preserved
-* Taming remains intentional
-* Starvation cannot be exploited via feeding edge cases
-
-A starving creature that finds food will calm down —
-regardless of who originally dropped it.
+Instead of a single large behavior system, OTAB relies on
+**small rules that combine into larger patterns**.
 
 ---
 
-## MonsterAI vs AnimalAI: Different Responses to Starvation
-
-Starvation affects AI types differently.
-
-### MonsterAI Creatures
-
-For creatures using `MonsterAI`:
-
-* Starving aggression may trigger combat (`WhenStarving`)
-* If combat blocks feeding behavior,
-  OTAB allows food consumption to override combat
-* If food is successfully consumed, combat may end naturally
-
-This prevents deadlock scenarios such as:
-
-> Creature attacks because it is starving  
-> Combat prevents eating  
-> Creature remains permanently aggressive  
-
-Instead, food can break the aggression cycle.
-
-### AnimalAI Creatures
-
-Creatures using `AnimalAI` retain their natural behavior:
-
-* They may flee
-* They may panic
-
-This preserves:
-
-* Instinct-driven prey behavior
-* Natural variation between creature types
-
-As a result:
-
-* Monsters appear driven by hunger
-* Animals appear driven by instinct
-
-The difference is intentional.
-
----
-
-## Starvation as a Composable Modifier
-
-Starvation by itself does nothing.
-
-It only has gameplay impact if paired with rules such as:
-
-```yaml
-TamedCanAttackPlayer: WhenStarving
-TamedCanAttackTamed: WhenStarving
-```
-
-This makes starvation a **behavioral trigger**, not a hardcoded penalty.
-
-A creature can:
-
-* Become aggressive when starving
-* Remain socially restricted
-* Lose privileges
-* Potentially suffer health penalties (optional future extensions)
-
-Starvation is not a script.
-
-It is a condition other systems may react to.
-
----
-
-## Why This Design Matters
-
-The goal is not to punish players for forgetting to feed creatures.
-
-The goal is to create creatures that:
-
-* React differently under stress
-* Change behavior situationally
-* Can be calmed intentionally
-* Require attention without constant micromanagement
-
-Feeding becomes:
-
-* A management tool
-* A social stabilizer
-* A behavioral reset mechanism
-
-Not merely a timer.
-
----
-
-## Environmental Constraints on Reproduction
+# Environmental Constraints on Reproduction
 
 OTAB allows reproduction rules to depend on **environmental state** —
 within the boundaries of what is explicitly implemented.
 
 Currently supported examples include:
 
-* Disabling reproduction while swimming
+* disabling reproduction while swimming
 
-This avoids immersion-breaking behavior such as:
+This avoids immersion-breaking situations such as:
 
-* Land animals becoming pregnant or giving birth while swimming
+* land animals becoming pregnant or giving birth while swimming
 
 The goal is not to simulate biology in detail,
-but to prevent situations that feel unintuitive or clearly unintended.
+but to prevent situations that feel clearly unintended.
 
-> **Note:**  
+> **Note:**
 > Additional constraints such as *solid ground*, *shelter*, or *cover requirements*
-> are **not implemented at this time**, but are considered viable future extensions.
+> are not implemented at this time but remain possible future extensions.
 
 ---
 
-## Partner Binding & Mourning (Behavioral Continuity)
+# Partner Binding & Mourning (Behavioral Continuity)
 
 OTAB’s procreation system introduces **partner binding per cycle**.
 
 While technically part of reproduction,
-this also has strong behavioral implications:
+this also has strong behavioral implications.
 
-* Creatures do not instantly switch partners
-* Loss of a partner triggers a mourning phase
-* Bonded behavior remains stable until a cycle ends
+* creatures do not instantly switch partners
+* loss of a partner triggers a mourning phase
+* bonded behavior remains stable until a cycle ends
 
-This prevents:
+This prevents situations such as:
 
-* Rapid partner switching in crowded areas
-* Mixed offspring outcomes in a single cycle
-* Unintuitive reproduction behavior
+* rapid partner switching in crowded areas
+* mixed offspring outcomes within a single cycle
+* unintuitive reproduction behavior
 
-The result is behavior that feels **consistent over time**, not opportunistic.
+The result is behavior that feels **consistent over time**,
+rather than opportunistic.
 
 ---
 
-## Independent Systems, Composable Behavior
+# Independent Systems, Composable Behavior
 
-All behavior features are:
+All behavior systems in OTAB are designed to be:
 
-* Independent
-* Optional
-* Explicitly configured
-* Server-authoritative
+* independent
+* optional
+* explicitly configured
+* server-authoritative
 
 This allows combinations such as:
 
-* A creature that is tameable but socially aggressive
-* A passive breeder that refuses to reproduce while swimming
-* A dangerous tame that requires constant feeding
-* A peaceful animal that only reproduces under strict conditions
+* a creature that is tameable but socially aggressive
+* a passive breeder that refuses to reproduce while swimming
+* a dangerous tame that requires constant feeding
+* a peaceful animal that only reproduces under strict conditions
 
 No single rule defines behavior.
-Behavior emerges from **how rules are combined**.
+
+Instead, behavior emerges from **how rules interact**.
+
+The exact rule semantics and condition evaluation order are documented in
+**Behavior Conditions & Enemy Resolution**.
 
 ---
 
-## Why This Matters
+# Why This Design Matters
 
-OTAB’s behavior systems are not about making creatures stronger or weaker.
+The goal of OTAB’s behavior systems is not to make creatures stronger or weaker.
 
-They are about making them:
+The goal is to make them:
 
-* Predictable without being boring
-* Dangerous without being unfair
-* Manageable without being trivial
-* Alive without being random
+* predictable without being boring
+* dangerous without being unfair
+* manageable without being trivial
+* alive without being random
 
 Creature behavior becomes something players **learn, plan around and respect** —
-not something they exploit or ignore.
+not something they simply exploit or ignore.
 
+---
+
+## Kurze Einschätzung
+
+Mit dieser Struktur hast du jetzt eine **sehr saubere technische Dokumentation**:
+
+```
+Creature Behavior & Interaction
+        ↓
+Behavior Conditions & Enemy Resolution
+```
+
+Das entspricht tatsächlich ziemlich genau dem Aufbau vieler Engine-Dokus:
+
+* **Concept page**
+* **Mechanics page**
