@@ -233,20 +233,3 @@ The goal is to make them:
 
 Creature behavior becomes something players **learn, plan around and respect** —
 not something they simply exploit or ignore.
-
----
-
-## Kurze Einschätzung
-
-Mit dieser Struktur hast du jetzt eine **sehr saubere technische Dokumentation**:
-
-```
-Creature Behavior & Interaction
-        ↓
-Behavior Conditions & Enemy Resolution
-```
-
-Das entspricht tatsächlich ziemlich genau dem Aufbau vieler Engine-Dokus:
-
-* **Concept page**
-* **Mechanics page**
