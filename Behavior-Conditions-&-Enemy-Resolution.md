@@ -1,4 +1,4 @@
-OTAB uses a small set of **behavior conditions** to control aggression, interaction, and social relationships between creatures.
+OTAB uses a small set of **behavior conditions** to control hostility, interaction, and social relationships between creatures.
 
 These conditions are intentionally simple.  
 Complex behavior emerges from **how they are combined**, not from individual rules.
@@ -7,9 +7,9 @@ This page documents the **exact semantics** of those conditions and how OTAB res
 
 ---
 
-# Aggression Conditions
+# Hostility Conditions
 
-The following aggression conditions exist:
+The following hostility conditions exist:
 
 * `Default`
 * `Never`
@@ -46,13 +46,13 @@ Use `Default` when a creature has **no special behavior** for that relationship.
 
 ## `Force`
 
-`Force` means OTAB explicitly allows aggression for that interaction.
+`Force` means OTAB explicitly allows hostility for that interaction.
 
 If the rule is relevant, OTAB will treat the interaction as hostile and will **not** fall back to vanilla behavior.
 
 ## `Never`
 
-`Never` means OTAB explicitly blocks aggression for that interaction.
+`Never` means OTAB explicitly blocks hostility for that interaction.
 
 If the rule is relevant, OTAB will treat the interaction as **non-hostile** and will **not** fall back to vanilla behavior.
 
@@ -68,8 +68,8 @@ These are explicit OTAB override rules.
 
 That means:
 
-* if the condition is met, OTAB allows aggression
-* if the condition is not met, OTAB denies aggression
+* if the condition is met, OTAB allows hostility
+* if the condition is not met, OTAB denies hostility
 * vanilla behavior is **not** used as fallback for that interaction
 
 So for example:
@@ -115,10 +115,10 @@ This rule exists to prevent deadlock scenarios such as:
 
 ```text
 Creature becomes starving
-→ starvation triggers aggression
+→ starvation triggers hostility
 → creature enters combat
 → combat prevents eating
-→ starvation aggression never ends
+→ hostility by starvation never ends
 ```
 
 Allowing food consumption to interrupt combat ensures that starvation can **naturally resolve itself**.
@@ -127,7 +127,7 @@ Once food is consumed:
 
 * the starvation timer is refreshed
 * the creature is no longer starving
-* aggression conditions depending on starvation are no longer valid
+* hostility conditions depending on starvation are no longer valid
 
 ---
 
@@ -166,9 +166,9 @@ In this situation:
 * the creature behaves normally while fed
 * it becomes potentially hostile once starvation begins
 
-However, this aggression is **relatively controllable**.
+However, this hostility is **relatively controllable**.
 
-A player can interrupt the aggression by dropping food nearby.
+A player can interrupt the hostility by dropping food nearby.
 
 The sequence becomes:
 
@@ -176,7 +176,7 @@ The sequence becomes:
 2. starvation forces food priority
 3. creature consumes food
 4. starvation resets
-5. aggression condition becomes false
+5. hostility condition becomes false
 
 As a result, the creature stops attacking.
 
@@ -199,7 +199,7 @@ In this state:
 * the creature may **ignore food on the ground**
 * combat continues normally
 
-Aggression triggered by `WhenHungry` therefore tends to persist until:
+Hostility triggered by `WhenHungry` therefore tends to persist until:
 
 * the creature dies
 * the opponent dies
@@ -212,7 +212,7 @@ This reflects the idea that a creature which is **hungry but not starving** stil
 
 # MonsterAI vs AnimalAI
 
-Starvation-driven aggression primarily affects creatures using **MonsterAI**, because these creatures are capable of entering combat.
+Starvation-driven hostility primarily affects creatures using **MonsterAI**, because these creatures are capable of entering combat.
 
 Creatures using **AnimalAI** typically react differently:
 
@@ -233,7 +233,7 @@ Monster behavior appears **driven by hunger**, while animals remain **instinct-d
 
 OTAB evaluates hostility using a custom **IsEnemy resolution system**.
 
-Importantly, aggression rules are **not symmetrical**.
+Importantly, hostility rules are **not symmetrical**.
 
 Each creature defines its own behavioral permissions independently.
 
@@ -241,7 +241,7 @@ This means that the relationship between two creatures is determined by **combin
 
 ---
 
-# Asymmetrical Aggression
+# Asymmetrical Hostility
 
 Example:
 
@@ -284,7 +284,7 @@ Result:
 `Force` means creature **A** explicitly allows that interaction.  
 `Default` means creature **B** does not override it on its own.
 
-Because aggression is resolved from the combined rule set, incoming and outgoing settings can still produce hostility even when only one side actively overrides the default behavior.
+Because hostility is resolved from the combined rule set, incoming and outgoing settings can still produce hostility even when only one side actively overrides the default behavior.
 
 ---
 
@@ -359,9 +359,9 @@ A more practical way to read it is:
 
 ```text
 Default -> OTAB does not decide, vanilla may decide
-Force   -> OTAB allows aggression
-WhenX   -> OTAB allows aggression only if the condition is met
-Never   -> OTAB blocks aggression
+Force   -> OTAB allows hostility
+WhenX   -> OTAB allows hostility only if the condition is met
+Never   -> OTAB blocks hostility
 ```
 
 If a relevant non-`Default` rule is used, OTAB does **not** fall back to vanilla for that interaction.
