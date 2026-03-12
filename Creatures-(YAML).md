@@ -140,16 +140,16 @@ Character:
 | `Group`                       | string       | ""      | no       | Character group while wild.                                         |
 | `GroupWhenTamed`              | string       | null    | no       | Character group after taming.                                       |
 | `FactionWhenTamed`            | string       | null    | no       | Character faction after taming.                                     |
-| `TamedCanAttackPlayer`        | string(enum) | Default | no       | Controls aggression toward players.                                 |
-| `TamedCanBeAttackedByPlayer`  | string(enum) | Default | no       | Controls incoming aggression from players.                          |
-| `TamedCanAttackTamed`         | string(enum) | Default | no       | Controls aggression toward other tamed creatures.                   |
-| `TamedCanBeAttackedByTamed`   | string(enum) | Default | no       | Controls incoming aggression from tamed creatures.                  |
-| `TamedCanAttackWild`          | string(enum) | Default | no       | Controls aggression toward wild creatures.                          |
-| `TamedCanBeAttackedByWild`    | string(enum) | Default | no       | Controls incoming aggression from wild creatures.                   |
-| `TamedCanAttackGroup`         | string(enum) | Default | no       | Controls aggression toward its own group.                           |
-| `TamedCanBeAttackedByGroup`   | string(enum) | Default | no       | Controls incoming aggression from its own group.                    |
-| `TamedCanAttackFaction`       | string(enum) | Default | no       | Controls aggression toward its own faction.                         |
-| `TamedCanBeAttackedByFaction` | string(enum) | Default | no       | Controls incoming aggression from its own faction.                  |
+| `TamedCanAttackPlayer`        | string(enum) | Default | no       | Controls hostility toward players.                                 |
+| `TamedCanBeAttackedByPlayer`  | string(enum) | Default | no       | Controls incoming hostility from players.                          |
+| `TamedCanAttackTamed`         | string(enum) | Default | no       | Controls hostility toward other tamed creatures.                   |
+| `TamedCanBeAttackedByTamed`   | string(enum) | Default | no       | Controls incoming hostility from tamed creatures.                  |
+| `TamedCanAttackWild`          | string(enum) | Default | no       | Controls hostility toward wild creatures.                          |
+| `TamedCanBeAttackedByWild`    | string(enum) | Default | no       | Controls incoming hostility from wild creatures.                   |
+| `TamedCanAttackGroup`         | string(enum) | Default | no       | Controls hostility toward its own group.                           |
+| `TamedCanBeAttackedByGroup`   | string(enum) | Default | no       | Controls incoming hostility from its own group.                    |
+| `TamedCanAttackFaction`       | string(enum) | Default | no       | Controls hostility toward its own faction.                         |
+| `TamedCanBeAttackedByFaction` | string(enum) | Default | no       | Controls incoming hostility from its own faction.                  |
 
 ### FactionWhenTamed
 
@@ -169,7 +169,7 @@ Character:
 * PlayerSpawned
 * TrainingDummy
 
-### Aggression
+### Hostility
 
 All `TamedCan*` options use:  
 
@@ -187,7 +187,7 @@ Important Notes:
 * `Force`, `WhenFed`, `WhenHungry`, `WhenStarving`, and `Never` are OTAB overrides.
 * If one of those override conditions is relevant, OTAB will not fall back to vanilla behavior for that interaction.
 * `Never` is a hard OTAB denial for the relevant interaction.
-* All aggression options are independent and can be asymmetric.
+* All hostility options are independent and can be asymmetric.
 * `TamedCanBeAttackedBy...` may indirectly cause hostility, because allowing one side to be attacked can make the other side treat it as a valid enemy.
 * For creature-vs-creature checks, OTAB evaluates relationship priority in this order: `Group` → `Faction` → `Tamed` → `Wild`.
 * For `Tamed vs Tamed` interactions outside shared group or faction handling, OTAB temporarily adjusts the internal tame-state during enemy evaluation to preserve vanilla compatibility.
@@ -201,9 +201,9 @@ Important Notes:
 
 ```text
 Default -> OTAB does not decide, vanilla may decide
-Force   -> OTAB allows aggression
-WhenX   -> OTAB allows aggression only if the condition is met
-Never   -> OTAB blocks aggression
+Force   -> OTAB allows hostility
+WhenX   -> OTAB allows hostility only if the condition is met
+Never   -> OTAB blocks hostility
 ```
 
 **More detailed:**
