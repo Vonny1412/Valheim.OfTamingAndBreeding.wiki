@@ -7,7 +7,7 @@ This page documents the **exact semantics** of those conditions and how OTAB res
 
 ---
 
-# Hostility Conditions
+## Hostility Conditions
 
 The following hostility conditions exist:
 
@@ -34,9 +34,9 @@ It does **not** describe the player's state.
 
 ---
 
-# Meaning of the Conditions
+## Meaning of the Conditions
 
-## `Default`
+### `Default`
 
 `Default` means OTAB does **not** override that interaction.
 
@@ -44,19 +44,19 @@ If no other relevant OTAB rule takes ownership of the interaction, vanilla behav
 
 Use `Default` when a creature has **no special behavior** for that relationship.
 
-## `Force`
+### `Force`
 
 `Force` means OTAB explicitly allows hostility for that interaction.
 
 If the rule is relevant, OTAB will treat the interaction as hostile and will **not** fall back to vanilla behavior.
 
-## `Never`
+### `Never`
 
 `Never` means OTAB explicitly blocks hostility for that interaction.
 
 If the rule is relevant, OTAB will treat the interaction as **non-hostile** and will **not** fall back to vanilla behavior.
 
-## Conditional Values
+### Conditional Values
 
 The conditional values are:
 
@@ -86,7 +86,7 @@ means:
 
 ---
 
-# Hunger and Starvation Semantics
+## Hunger and Starvation Semantics
 
 OTAB distinguishes between three feeding states:
 
@@ -105,7 +105,7 @@ represent **very different behavioral situations**.
 
 ---
 
-# Starvation Behavior and Combat Priority
+## Starvation Behavior and Combat Priority
 
 When a creature becomes **starving**, OTAB forces a behavioral priority change:
 
@@ -131,7 +131,7 @@ Once food is consumed:
 
 ---
 
-# Starvation vs `RequireFoodDroppedByPlayer`
+## Starvation vs `RequireFoodDroppedByPlayer`
 
 The configuration option:
 
@@ -153,7 +153,7 @@ This separation ensures that starvation behavior remains **biologically believab
 
 ---
 
-# Example: `TamedCanAttackPlayer: WhenStarving`
+## Example: `TamedCanAttackPlayer: WhenStarving`
 
 Consider the configuration:
 
@@ -182,7 +182,7 @@ As a result, the creature stops attacking.
 
 ---
 
-# Behavior of `WhenHungry`
+## Behavior of `WhenHungry`
 
 Using:
 
@@ -210,7 +210,7 @@ This reflects the idea that a creature which is **hungry but not starving** stil
 
 ---
 
-# MonsterAI vs AnimalAI
+## MonsterAI vs AnimalAI
 
 Starvation-driven hostility primarily affects creatures using **MonsterAI**, because these creatures are capable of entering combat.
 
@@ -229,7 +229,7 @@ Monster behavior appears **driven by hunger**, while animals remain **instinct-d
 
 ---
 
-# Enemy Resolution Model
+## Enemy Resolution Model
 
 OTAB evaluates hostility using a custom **IsEnemy resolution system**.
 
@@ -241,7 +241,7 @@ This means that the relationship between two creatures is determined by **combin
 
 ---
 
-# Asymmetrical Hostility
+## Asymmetrical Hostility
 
 Example:
 
@@ -288,7 +288,7 @@ Because hostility is resolved from the combined rule set, incoming and outgoing 
 
 ---
 
-# Relationship Priority
+## Relationship Priority
 
 For creature-vs-creature checks, OTAB resolves relationships in this priority order:
 
@@ -308,7 +308,84 @@ For example:
 
 ---
 
-# Simplified Enemy Resolution Model
+## Special Case: Inter-Tamed Group and Faction Hostility
+
+Hostility between **tamed creatures that belong to the same group or faction**
+requires **two separate permissions**.
+
+This is intentional and prevents accidental hostility between tamed creatures.
+
+To allow hostility between tamed members of the same group or faction, both of the following must allow it:
+
+* the relationship rule (`TamedCanAttackGroup` or `TamedCanAttackFaction`)
+* the general tamed-vs-tamed rule (`TamedCanAttackTamed`)
+
+Example:
+
+```yaml
+TamedCanAttackGroup: Force
+TamedCanAttackTamed: Force
+````
+
+In this configuration the creature may attack **tamed members of its own group**.
+
+---
+
+### Why Two Rules Are Required
+
+Group and faction rules describe **social relationships**, while `TamedCanAttackTamed`
+controls whether tamed creatures are allowed to attack each other **at all**.
+
+Without the `TamedCanAttackTamed` permission, OTAB assumes that tamed creatures should **not attack other tamed creatures**, even if a group or faction rule would otherwise allow it.
+
+For example:
+
+```yaml
+TamedCanAttackGroup: Force
+```
+
+alone **does not enable hostility** between tamed creatures of the same group.
+
+---
+
+### Design Limitation
+
+It is **not possible** to configure a creature so that it attacks **only tamed members of its own group**, while ignoring all other tamed creatures.
+
+For example, the following behavior cannot be expressed:
+
+```
+attack tamed creatures of the same group
+but ignore other tamed creatures
+```
+
+This restriction exists because the `Tamed` relationship layer is evaluated **before** the specific group or faction hostility is finalized.
+
+Allowing such behavior would create ambiguous hostility states between rule layers.
+
+---
+
+### Recommended Solution
+
+If different behavior is required after taming, it is usually better to change the creature’s group instead.
+
+Example:
+
+```yaml
+Group: fuling
+GroupWhenTamed: fulingtraitor
+```
+
+This cleanly separates:
+
+* wild creatures
+* tamed creatures
+
+and avoids conflicting hostility rules.
+
+---
+
+## Simplified Enemy Resolution Model
 
 The following pseudocode illustrates the general resolution order used by OTAB.
 
@@ -368,7 +445,7 @@ If a relevant non-`Default` rule is used, OTAB does **not** fall back to vanilla
 
 ---
 
-# Interaction Conditions
+## Interaction Conditions
 
 Interaction conditions control whether a player can interact with a creature.
 
@@ -387,7 +464,7 @@ Possible interactions include:
 
 ---
 
-# `Interactable: WhenFed`
+## `Interactable: WhenFed`
 
 If a creature uses:
 
@@ -409,7 +486,7 @@ The intention is to ensure that the hunger system has **visible gameplay consequ
 
 ---
 
-# Command Loss when Hunger Begins
+## Command Loss when Hunger Begins
 
 If a creature that is currently following the player becomes **hungry**, OTAB resets active command states.
 
@@ -422,7 +499,7 @@ This ensures that hungry creatures cannot remain permanently bound to player com
 
 ---
 
-# `TamedStayNearSpawn`
+## `TamedStayNearSpawn`
 
 After losing commands, creature behavior depends on the configuration:
 
@@ -442,7 +519,7 @@ The multiplier is currently hardcoded and may be added as an option in the confi
 
 ---
 
-# When Creatures Are Too Far Away
+## When Creatures Are Too Far Away
 
 If a creature is:
 
