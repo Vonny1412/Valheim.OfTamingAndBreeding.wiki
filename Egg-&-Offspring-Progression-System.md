@@ -3,8 +3,20 @@
 OTAB treats **eggs, offsprings and creatures** as part of a single,
 explicit **progression pipeline**.
 
-Instead of jumping directly from “item” to “adult creature”,
-OTAB allows multiple **intentional intermediate stages**.
+In vanilla Valheim, creatures already progress through a simple
+life cycle:
+
+```
+
+Egg → Offspring → Adult Creature
+
+```
+
+OTAB builds on this foundation by allowing additional
+**intentional intermediate stages** within that progression.
+
+Instead of always following a single fixed path,
+OTAB allows creatures to pass through multiple controlled states.
 
 This enables:
 
@@ -42,12 +54,17 @@ Both eggs and offsprings in OTAB progress through **explicit states**.
 Conceptually:
 
 ```
+
 Egg (inactive)
- -> Growing Egg
-    -> Hatch Result (Egg / Offspring / Item)
-       -> Growing Offspring
-          -> Adult Creature
+→ Growing Egg
+→ Hatch Result (Egg / Offspring / Item)
+→ Growing Offspring
+→ Adult Creature
+
 ```
+
+Compared to vanilla, OTAB simply allows **more possible transitions**
+between these stages.
 
 Each state:
 
@@ -61,7 +78,7 @@ This makes complex designs possible without fragile timing hacks.
 
 ## Multi-Stage Eggs (Matryoshka Eggs)
 
-OTAB supports eggs that do **not hatch directly into a creature**.
+OTAB supports eggs that do **not always hatch directly into an offspring**.
 
 Instead, an egg may:
 
@@ -88,7 +105,7 @@ A single grow timer cannot represent these cleanly.
 
 Some eggs in OTAB are intentionally designed as **ritual-based**.
 
-Unlike vanilla eggs, these may require:
+Unlike normal eggs, these may require:
 
 * Player presence
 * Repeated interaction
@@ -96,9 +113,13 @@ Unlike vanilla eggs, these may require:
 
 ### Design Difference to Vanilla
 
-Vanilla eggs allow:
+Vanilla eggs typically allow the following pattern:
 
-> Place egg → leave area → return later → egg hatched
+```
+
+Place egg → leave area → return later → egg hatched
+
+```
 
 Ritual and multi-stage eggs intentionally limit this behavior.
 
@@ -112,10 +133,10 @@ This keeps ritual outcomes **intentional**, not passive.
 
 ---
 
-## Unquiet Items (Pseudo-Eggs)
+## Waking Items (Pseudo-Eggs)
 
 During development, a class of items emerged naturally:
-**Unquiet items**.
+**Waking items**.
 
 These items:
 
@@ -123,10 +144,10 @@ These items:
 * Represent unstable or incomplete states
 * Require further progression to resolve
 
-They commonly use the `unquiet*` naming convention,
+They commonly use the `Waking *` naming convention,
 but this is only a convention — not a technical requirement.
 
-Unquiet items represent:
+Waking items represent:
 
 * Dormant entities
 * Interrupted transformations
@@ -205,3 +226,4 @@ Without turning creature acquisition into
 a passive or purely timer-based system.
 
 Progression in OTAB is meant to be **observed, understood and chosen**.
+```
