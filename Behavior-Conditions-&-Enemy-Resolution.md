@@ -1,6 +1,6 @@
-OTAB uses a small set of **behavior conditions** to control aggression, interaction and social relationships between creatures.
+OTAB uses a small set of **behavior conditions** to control aggression, interaction, and social relationships between creatures.
 
-These conditions are intentionally simple.
+These conditions are intentionally simple.  
 Complex behavior emerges from **how they are combined**, not from individual rules.
 
 This page documents the **exact semantics** of those conditions and how OTAB resolves enemy relationships at runtime.
@@ -11,8 +11,9 @@ This page documents the **exact semantics** of those conditions and how OTAB res
 
 The following aggression conditions exist:
 
+* `Default`
 * `Never`
-* `Always`
+* `Force`
 * `WhenFed`
 * `WhenHungry`
 * `WhenStarving`
@@ -21,8 +22,8 @@ These conditions are **always evaluated from the perspective of the creature tha
 
 For example:
 
-```
-CanAttackPlayer: WhenStarving
+```yaml
+TamedCanAttackPlayer: WhenStarving
 ```
 
 means:
@@ -30,6 +31,58 @@ means:
 > This creature is allowed to attack players **only when it is starving**.
 
 It does **not** describe the player's state.
+
+---
+
+# Meaning of the Conditions
+
+## `Default`
+
+`Default` means OTAB does **not** override that interaction.
+
+If no other relevant OTAB rule takes ownership of the interaction, vanilla behavior may still decide the result.
+
+Use `Default` when a creature has **no special behavior** for that relationship.
+
+## `Force`
+
+`Force` means OTAB explicitly allows aggression for that interaction.
+
+If the rule is relevant, OTAB will treat the interaction as hostile and will **not** fall back to vanilla behavior.
+
+## `Never`
+
+`Never` means OTAB explicitly blocks aggression for that interaction.
+
+If the rule is relevant, OTAB will treat the interaction as **non-hostile** and will **not** fall back to vanilla behavior.
+
+## Conditional Values
+
+The conditional values are:
+
+* `WhenFed`
+* `WhenHungry`
+* `WhenStarving`
+
+These are explicit OTAB override rules.
+
+That means:
+
+* if the condition is met, OTAB allows aggression
+* if the condition is not met, OTAB denies aggression
+* vanilla behavior is **not** used as fallback for that interaction
+
+So for example:
+
+```yaml
+TamedCanAttackPlayer: WhenStarving
+```
+
+means:
+
+* starving → may attack
+* not starving → may **not** attack
+* OTAB has already decided, so vanilla is not asked to decide instead
 
 ---
 
@@ -60,7 +113,7 @@ When a creature becomes **starving**, OTAB forces a behavioral priority change:
 
 This rule exists to prevent deadlock scenarios such as:
 
-```
+```text
 Creature becomes starving
 → starvation triggers aggression
 → creature enters combat
@@ -82,7 +135,7 @@ Once food is consumed:
 
 The configuration option:
 
-```
+```yaml
 RequireFoodDroppedByPlayer
 ```
 
@@ -100,12 +153,12 @@ This separation ensures that starvation behavior remains **biologically believab
 
 ---
 
-# Example: `CanAttackPlayer: WhenStarving`
+# Example: `TamedCanAttackPlayer: WhenStarving`
 
 Consider the configuration:
 
-```
-CanAttackPlayer: WhenStarving
+```yaml
+TamedCanAttackPlayer: WhenStarving
 ```
 
 In this situation:
@@ -133,8 +186,8 @@ As a result, the creature stops attacking.
 
 Using:
 
-```
-CanAttackPlayer: WhenHungry
+```yaml
+TamedCanAttackPlayer: WhenHungry
 ```
 
 creates a much more dangerous situation.
@@ -194,21 +247,19 @@ Example:
 
 Creature **A**
 
-```
-CanBeAttackedByTamed: Never
+```yaml
+TamedCanBeAttackedByTamed: Never
 ```
 
 Creature **B**
 
-```
-CanAttackTamed: Always
+```yaml
+TamedCanAttackTamed: Force
 ```
 
 Result:
 
-**Creature B will attack creature A.**
-
-The reason is that the final enemy decision considers the **combined rule set** rather than evaluating each rule in isolation.
+**Creature B will not attack creature A**, because `Never` is an explicit OTAB denial for that relevant interaction.
 
 ---
 
@@ -216,21 +267,44 @@ Another example:
 
 Creature **A**
 
-```
-CanBeAttackedByTamed: Always
+```yaml
+TamedCanBeAttackedByTamed: Force
 ```
 
 Creature **B**
 
-```
-CanAttackTamed: Never
+```yaml
+TamedCanAttackTamed: Default
 ```
 
 Result:
 
-**Creature B will still attack creature A.**
+**Creature B may attack creature A**, depending on the rest of the relationship context.
 
-In this situation creature **A effectively permits hostility**, allowing the relationship to resolve as hostile even though creature **B would not normally initiate it on its own.
+`Force` means creature **A** explicitly allows that interaction.  
+`Default` means creature **B** does not override it on its own.
+
+Because aggression is resolved from the combined rule set, incoming and outgoing settings can still produce hostility even when only one side actively overrides the default behavior.
+
+---
+
+# Relationship Priority
+
+For creature-vs-creature checks, OTAB resolves relationships in this priority order:
+
+1. **Same Group**
+2. **Allied Faction**
+3. **Both Tamed**
+4. **Tamed vs Wild**
+5. **Vanilla fallback** (only if no relevant OTAB override took ownership of the interaction)
+
+This means that higher relationship layers take priority over lower ones.
+
+For example:
+
+* group rules take priority over faction rules
+* faction rules take priority over generic tamed rules
+* tamed-vs-wild rules are only used when neither side shares group or faction handling
 
 ---
 
@@ -240,31 +314,57 @@ The following pseudocode illustrates the general resolution order used by OTAB.
 
 This model is **simplified for documentation purposes** and does not exactly mirror the implementation.
 
-```
-if NeverEver:
+```text
+if a relevant OTAB rule says Never:
     return false
 
 if Player vs Tamed:
-    return ConditionResult
-
-if Creature vs Creature:
-    if SameGroup and GroupCondition and (not BothTamed or TamedCondition):
-        return true
-
-    else if SameFaction and FactionCondition and (not BothTamed or TamedCondition):
-        return true
-
-    else if BothTamed and TamedCondition:
-        return Vanilla(with target treated as not tamed)
-
+    if relevant player rule exists:
+        return player rule result
     else:
         return Vanilla
 
-otherwise:
-    return Vanilla
+if Creature vs Creature:
+    if SameGroup:
+        if relevant group rule exists:
+            return GroupCondition and (not BothTamed or TamedCondition)
+        else:
+            return Vanilla
+
+    if AlliedFaction:
+        if relevant faction rule exists:
+            return FactionCondition and (not BothTamed or TamedCondition)
+        else:
+            return Vanilla
+
+    if BothTamed:
+        if relevant tamed rule exists:
+            if TamedCondition:
+                return Vanilla(with target treated as not tamed)
+            else:
+                return false
+        else:
+            return Vanilla
+
+    if one side is tamed and the other is wild:
+        if relevant wild rule exists:
+            return WildCondition
+        else:
+            return Vanilla
+
+return Vanilla
 ```
 
-This layered evaluation allows OTAB to extend hostility logic **without completely replacing vanilla behavior**.
+A more practical way to read it is:
+
+```text
+Default -> OTAB does not decide, vanilla may decide
+Force   -> OTAB allows aggression
+WhenX   -> OTAB allows aggression only if the condition is met
+Never   -> OTAB blocks aggression
+```
+
+If a relevant non-`Default` rule is used, OTAB does **not** fall back to vanilla for that interaction.
 
 ---
 
@@ -274,9 +374,10 @@ Interaction conditions control whether a player can interact with a creature.
 
 Supported interaction conditions include:
 
-* `Always`
+* `Never`
 * `WhenFed`
 * `WhenNotStarving`
+* `Always`
 
 Possible interactions include:
 
@@ -290,7 +391,7 @@ Possible interactions include:
 
 If a creature uses:
 
-```
+```yaml
 Interactable: WhenFed
 ```
 
@@ -325,7 +426,7 @@ This ensures that hungry creatures cannot remain permanently bound to player com
 
 After losing commands, creature behavior depends on the configuration:
 
-```
+```yaml
 TamedStayNearSpawn
 ```
 
@@ -333,11 +434,11 @@ If this option is **enabled**, and the creature is still within a reasonable dis
 
 The distance check is based on:
 
-```
+```text
 m_randomMoveRange × 10
 ```
 
-The multiplier is currently hardcoded and may be added as an option in the configurations later.
+The multiplier is currently hardcoded and may be added as an option in the configuration later.
 
 ---
 
