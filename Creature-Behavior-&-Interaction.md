@@ -81,7 +81,7 @@ without introducing complex or expensive AI logic.
 
 ---
 
-# Situational Aggression & Social Rules
+# Situational Hostility & Social Rules
 
 OTAB allows fine-grained control over **who can attack whom**, and **when**.
 
@@ -120,7 +120,7 @@ where its behavior changes.
 
 This allows hunger to influence:
 
-* aggression
+* hostility
 * social tolerance
 * interaction permissions
 * creature stability
@@ -206,7 +206,7 @@ All behavior systems in OTAB are designed to be:
 
 This allows combinations such as:
 
-* a creature that is tameable but socially aggressive
+* a creature that is tameable but socially hostile
 * a passive breeder that refuses to reproduce while swimming
 * a dangerous tame that requires constant feeding
 * a peaceful animal that only reproduces under strict conditions
