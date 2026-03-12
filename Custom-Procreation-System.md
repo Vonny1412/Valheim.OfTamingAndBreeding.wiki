@@ -102,7 +102,6 @@ mixing partners within a single procreation cycle would lead to unstable
 or unintuitive results.  
 
 Note: The mourning timeout is controlled per creature via `PartnerRecheckSeconds`.  
-The global setting `MourningResetsLovePoints` only controls what happens when the mourning period actually expires.  
 
 ---
 
