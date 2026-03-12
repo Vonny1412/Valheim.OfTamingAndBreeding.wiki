@@ -15,7 +15,7 @@ Common procreation parameters:
 
 A procreation cycle in OTAB consists of three phases:  
 
-1. **Partner selection & binding** (optional)
+1. **Partner-type selection & binding** (optional)
 2. **Offspring selection** (may depend on the partner)
 3. **Pregnancy → Birth** (optionally with sibling chains)
 
@@ -29,8 +29,8 @@ The selected partner and offspring are kept stable until the cycle ends.
 On each procreation update (server-side):
 
 1) If no partner is bound:
-   - Try to select a valid partner (if required)
-   - If a partner was found: bind partner and reset offspring
+   - Try to select a valid partner type (if required)
+   - If a partner type was found: bind partner type and reset offspring
 
 2) If no offspring is selected:
    - Select an offspring (optionally partner-dependent)
@@ -87,7 +87,7 @@ as a stable reference for all following decisions.
 
 ## Mourning & Partner Loss
 
-When a bonded partner is no longer available, OTAB does not immediately switch  
+When no valid creature of the bound partner type is available, OTAB does not immediately switch  
 to another partner.  
 
 Instead, a configurable mourning period is used before the bond is broken.  
@@ -110,7 +110,7 @@ The global setting `MourningResetsLovePoints` only controls what happens when th
 
 OTAB also supports reproduction without a partner.  
 
-The partner-binding system ensures that during such a no-partner procreation cycle:  
+The partner-type binding system ensures that during such a no-partner procreation cycle:  
 
 * No alternative partner search is performed
 * The selected offspring remains stable for the entire cycle
@@ -123,7 +123,7 @@ instability in environments where potential partners exist nearby.
 
 ## Design Notes
 
-### Why Partner-Type Binding Is Per Cycle
+### Why Partner-type binding is per cycle
 
 OTAB intentionally binds a partner only for the duration of a single procreation cycle.  
 
