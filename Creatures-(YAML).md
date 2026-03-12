@@ -44,6 +44,8 @@ MonsterAI:
   TamedStayNearSpawn:
 Tameable:
   TamingTime:
+  TamingSpeedMultiplierRange:
+  TamingBoostMultiplier:
   FedDuration:
   Commandable:
   Interactable:
@@ -287,6 +289,8 @@ To get a list of available animations you can use:
 ```yaml
 Tameable:
   TamingTime:
+  TamingSpeedMultiplierRange:
+  TamingBoostMultiplier:
   FedDuration:
   Commandable:
   Interactable:
@@ -304,6 +308,8 @@ Tameable:
 | Field                 | Type         | Default | Required | Description                                   |
 |-----------------------|--------------|---------|----------|-----------------------------------------------|
 | `TamingTime`          | float        | 1800.0  | no       | Time in seconds required to tame.             |
+| `TamingSpeedMultiplierRange`  | float        | 60.0  | no       | Radius in meters in which nearby players increase the taming speed. |
+| `TamingBoostMultiplier`       | float        | 2.0   | no       | Multiplier applied to taming speed for each additional player within range. |
 | `FedDuration`         | float        | 600.0   | no       | Base fed duration in seconds.                 |
 | `Commandable`         | bool         | false   | no       | Enables follow / stay commands.               |
 | `Interactable`        | string(enum) | Always  | no       | Controls when the creature can be interacted with (pet/command). |
