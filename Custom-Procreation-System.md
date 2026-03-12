@@ -71,17 +71,17 @@ After a birth occurs:
 
 ---
 
-## Partner Binding
+## Partner-Type Binding
 
-OTAB introduces an explicit partner-binding phase before reproduction.  
+OTAB introduces an explicit partner-type binding phase before reproduction.  
 
 Instead of treating all nearby creatures as interchangeable breeding partners,  
-a creature forms a temporary bond with a specific partner type.  
+a creature binds the partner prefab type for the current procreation cycle.  
 
 This bond exists for the duration of the current procreation cycle and serves  
 as a stable reference for all following decisions.  
 
-> This is not a permanent marriage; it’s a technical lock for one reproduction cycle.
+> This is not a permanent marriage, nor a bond to one specific creature instance; it is a technical lock to one partner type for a single reproduction cycle.
 
 ---
 
@@ -116,14 +116,14 @@ The partner-binding system ensures that during such a no-partner procreation cyc
 * The selected offspring remains stable for the entire cycle
 * No unintended partner-based offspring switching occurs
 
-Without explicit partner binding, self-breeding behavior would be prone to  
+Without explicit partner-type binding, self-breeding behavior would be prone to  
 instability in environments where potential partners exist nearby.  
 
 ---
 
 ## Design Notes
 
-### Why Partner Binding Is Per Cycle
+### Why Partner-Type Binding Is Per Cycle
 
 OTAB intentionally binds a partner only for the duration of a single procreation cycle.  
 
@@ -140,7 +140,7 @@ complex, fragile and hard-to-debug behavior.
 
 ### Stability Over Maximum Throughput
 
-Partner binding and mourning introduce a small reduction in total reproduction  
+Partner-Type binding and mourning introduce a small reduction in total reproduction  
 throughput compared to unrestricted partner switching.  
 
 This tradeoff is intentional.  
