@@ -43,9 +43,9 @@ MonsterAI:
   ConsumeAnimation:
   TamedStayNearSpawn:
 Tameable:
+  FedDuration:
   TamingTime:
   TamingBoostEnabled:
-  FedDuration:
   Commandable:
   Interactable:
   StarvingGraceFactor:
@@ -287,9 +287,9 @@ To get a list of available animations you can use:
 
 ```yaml
 Tameable:
+  FedDuration:
   TamingTime:
   TamingBoostEnabled:
-  FedDuration:
   Commandable:
   Interactable:
   StarvingGraceFactor:
@@ -305,9 +305,9 @@ Tameable:
 
 | Field                 | Type         | Default | Required | Description                                   |
 |-----------------------|--------------|---------|----------|-----------------------------------------------|
+| `FedDuration`         | float        | 600.0   | no       | Base fed duration in seconds.                 |
 | `TamingTime`          | float        | 1800.0  | no       | Time in seconds required to tame.             |
 | `TamingBoostEnabled`  | bool         | true    | no       | Enables the taming speed bonus when multiple players are nearby. |
-| `FedDuration`         | float        | 600.0   | no       | Base fed duration in seconds.                 |
 | `Commandable`         | bool         | false   | no       | Enables follow / stay commands.               |
 | `Interactable`        | string(enum) | Always  | no       | Controls when the creature can be interacted with (pet/command). |
 | `StarvingGraceFactor` | float        | null    | no       | Additional hungry tolerance factor.           |
