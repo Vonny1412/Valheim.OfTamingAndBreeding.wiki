@@ -143,14 +143,14 @@ Character:
 | `FactionWhenTamed`            | string       | null    | no       | Character faction after taming.                                     |
 | `TamedCanAttackPlayer`        | string(enum) | Default | no       | Controls hostility toward players.                                 |
 | `TamedCanBeAttackedByPlayer`  | string(enum) | Default | no       | Controls incoming hostility from players.                          |
-| `TamedCanAttackTamed`         | string(enum) | Default | no       | Controls hostility toward other tamed creatures.                   |
-| `TamedCanBeAttackedByTamed`   | string(enum) | Default | no       | Controls incoming hostility from tamed creatures.                  |
-| `TamedCanAttackWild`          | string(enum) | Default | no       | Controls hostility toward wild creatures.                          |
-| `TamedCanBeAttackedByWild`    | string(enum) | Default | no       | Controls incoming hostility from wild creatures.                   |
 | `TamedCanAttackGroup`         | string(enum) | Default | no       | Controls hostility toward its own group.                           |
 | `TamedCanBeAttackedByGroup`   | string(enum) | Default | no       | Controls incoming hostility from its own group.                    |
 | `TamedCanAttackFaction`       | string(enum) | Default | no       | Controls hostility toward its own faction.                         |
 | `TamedCanBeAttackedByFaction` | string(enum) | Default | no       | Controls incoming hostility from its own faction.                  |
+| `TamedCanAttackTamed`         | string(enum) | Default | no       | Controls hostility toward other tamed creatures.                   |
+| `TamedCanBeAttackedByTamed`   | string(enum) | Default | no       | Controls incoming hostility from tamed creatures.                  |
+| `TamedCanAttackWild`          | string(enum) | Default | no       | Controls hostility toward wild creatures.                          |
+| `TamedCanBeAttackedByWild`    | string(enum) | Default | no       | Controls incoming hostility from wild creatures.                   |
 
 ### FactionWhenTamed
 
