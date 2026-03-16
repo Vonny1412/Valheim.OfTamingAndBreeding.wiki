@@ -50,13 +50,14 @@ Controls how timer values are formatted.
 * `true` → uses Valheim in-game time
 * `false` → uses real-time seconds
 
-### ColorGood / ColorNormal / ColorBad
+### ColorGood / ColorNormal / ColorBad / ColorPassive
 
 Defines the colors used for hover text states.  
 
 * **Good** → positive or healthy states
 * **Normal** → neutral information
 * **Bad** → warnings or critical states
+* **Passive** → no active effect
 
 Accepted formats:
 
