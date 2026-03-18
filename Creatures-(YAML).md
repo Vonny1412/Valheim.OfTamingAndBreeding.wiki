@@ -47,7 +47,6 @@ Tameable:
   TamingTime:
   TamingBoostEnabled:
   Commandable:
-  Interactable:
   StarvingGraceFactor:
   RequireGlobalKeys:
 Procreation:
@@ -291,7 +290,6 @@ Tameable:
   TamingTime:
   TamingBoostEnabled:
   Commandable:
-  Interactable:
   StarvingGraceFactor:
   RequireGlobalKeys:
 ```
@@ -309,7 +307,6 @@ Tameable:
 | `TamingTime`          | float        | 1800.0  | no       | Time in seconds required to tame.             |
 | `TamingBoostEnabled`  | bool         | true    | no       | Enables the taming speed bonus when multiple players are nearby. |
 | `Commandable`         | bool         | false   | no       | Enables follow / stay commands.               |
-| `Interactable`        | string(enum) | Always  | no       | Controls when the creature can be interacted with (pet/command). |
 | `StarvingGraceFactor` | float        | null    | no       | Additional hungry tolerance factor.           |
 | `RequireGlobalKeys`   | string(enum) | null    | no       | Restricts taming until specific global keys are present. |
 
@@ -327,20 +324,6 @@ Negative values disable the feature without removing the component.
 
 * OTAB does not remove the `Tameable` component when values are negative. This keeps command handling and internal AI logic intact.
 * UI and interaction hints are adjusted so they match the disabled gameplay rules.
-
-### Interactable
-
-The field uses:  
-
-* `Never`
-* `WhenFed`
-* `WhenNotStarving`
-* `Always`
-
-Important Notes:  
-
-* Setting `Commandable: true` together with `Interactable: Never` will always block commanding.
-* If interaction is blocked, renaming the tame is also blocked.
 
 ### StarvingGraceFactor
 
